@@ -83,8 +83,9 @@ def main() -> None:
     tr0 = valid & (lab == sp.TRAIN) & np.isfinite(R).any((0, 2))
     stats = nw.fit_standardization(X_raw, groups, np.flatnonzero(tr0))
     saved = seen["input_stats"]
+    # equal up to rounding: numpy versions differ in the last bit of a mean
     same = set(stats) == set(saved) and all(
-        np.allclose(stats[k], saved[k], rtol=0, atol=0) for k in stats)
+        np.allclose(stats[k], saved[k], rtol=1e-9, atol=0) for k in stats)
     ok &= same
     log(f"check input statistics against the model's saved ones -> "
         f"{'match' if same else 'MISMATCH'}")

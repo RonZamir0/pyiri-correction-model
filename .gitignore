@@ -3,6 +3,8 @@
 /dist/
 # Training and evaluation outputs; reference results live in results/.
 /runs/
+# The data archive, if downloaded into the repository root.
+/pyiri-correction-data-*.tar.gz*
 
 __pycache__/
 *.py[cod]

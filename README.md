@@ -42,9 +42,15 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[test]"
 ```
 
-or `conda env create -f environment.yml`. PyIRI is pinned to 0.1.7, the
-version the model was trained against; it installs with its own coefficient
-files.
+or with conda:
+
+```bash
+conda env create -f environment.yml && conda activate pyiri-correction-model
+pip install --no-deps -e .
+```
+
+PyIRI is pinned to 0.1.7, the version the model was trained against; it
+installs with its own coefficient files.
 
 Check that the installation reproduces PyIRI exactly (about a minute):
 

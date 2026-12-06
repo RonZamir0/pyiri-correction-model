@@ -5,7 +5,7 @@ PyIRI==0.1.7
 numpy>=2.0
 pandas>=2.0
 pyarrow>=15.0          # parquet
-netCDF4>=1.7           # PyIRI's coefficient files
+netCDF4>=1.7,<1.7.5    # PyIRI's coefficient files; 1.7.5+ has no wheels
 opt_einsum>=3.3        # PyIRI's contraction
 scipy>=1.11
 torch>=2.4
