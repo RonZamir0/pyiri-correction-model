@@ -1,0 +1,13 @@
+# Pinned: the basis is verified against this exact PyIRI version
+# (python -m iricoeff.basis). PyIRI installs with its own coefficient files.
+PyIRI==0.1.7
+
+numpy>=2.0
+pandas>=2.0
+pyarrow>=15.0          # parquet
+netCDF4>=1.7           # PyIRI's coefficient files
+opt_einsum>=3.3        # PyIRI's contraction
+scipy>=1.11
+torch>=2.4
+matplotlib>=3.8        # training curves
+pytest>=8.0            # tests/

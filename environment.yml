@@ -1,0 +1,22 @@
+# Conda equivalent of requirements.txt:
+#   conda env create -f environment.yml
+#   conda activate pyiri-correction-model
+name: pyiri-correction-model
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy>=2.0
+  - pandas>=2.0
+  - pyarrow>=15.0
+  - netcdf4>=1.7
+  - opt_einsum>=3.3
+  - scipy>=1.11
+  - pytorch>=2.4
+  - matplotlib>=3.8
+  - pytest>=8.0
+  - pip
+  - pip:
+      # Pinned: the basis is verified against this exact version.
+      - PyIRI==0.1.7

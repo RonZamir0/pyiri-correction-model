@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iricoeff"
+version = "1.0.0"
+description = "A neural network that corrects PyIRI's foF2 and hmF2 from space-weather indices"
+requires-python = ">=3.11"
+dependencies = [
+    "PyIRI==0.1.7",
+    "numpy>=2.0",
+    "pandas>=2.0",
+    "pyarrow>=15.0",
+    "netCDF4>=1.7",
+    "opt_einsum>=3.3",
+    "scipy>=1.11",
+    "torch>=2.4",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

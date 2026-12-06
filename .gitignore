@@ -1,0 +1,15 @@
+# Data: download the snapshot or rebuild it (README.md, "Get the data").
+/data/
+/dist/
+# Training and evaluation outputs; reference results live in results/.
+/runs/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,92 @@
+"""Data endpoints and the shared download layer.
+
+Ionosonde characteristics come from the Global Ionospheric Radio
+Observatory (GIRO) archive as mirrored by NOAA NCEI, which serves it as
+static files. Space-weather indices come from NASA's OMNI2 hourly files.
+
+Downloads go through curl rather than Python's HTTP stack, because curl uses
+the operating system's certificate store (some networks intercept TLS with
+a root that only the OS trusts) and gives parallel transfers for free.
+"""
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import tempfile
+import time
+
+NOAA = ("https://data.ngdc.noaa.gov/instruments/remote-sensing/active"
+        "/profilers-sounders/ionosonde/data")
+OMNI = "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_{year}.dat"
+
+# The ionosonde .dat files write 0.000 for a parameter that was not scaled.
+# Loading it as a real value is the easiest way to poison training.
+DAT_MISSING = 0.0
+
+_CURL = ["curl", "-sS", "--fail", "--retry", "3", "--retry-delay", "2",
+         "--max-time", "120", "-A", "pyiri-correction-model (academic)"]
+
+RETRY_PAUSES = (15, 30, 60, 120, 240, 480)   # seconds, after HTTP 429, 5xx or no reply
+
+
+def get(url: str) -> bytes:
+    """GET one URL. Returns b'' if the server said 404 (a missing day).
+
+    A 429 or 5xx is retried with growing pauses rather than raised, since
+    NOAA throttles bursts."""
+    for pause in (*RETRY_PAUSES, None):
+        p = subprocess.run([*_CURL, url], capture_output=True)
+        if p.returncode == 0:
+            return p.stdout
+        if b"404" in p.stderr:
+            return b""
+        if pause is None:
+            raise RuntimeError(f"{url}: {p.stderr.decode()[:200]}")
+        time.sleep(pause)
+
+
+def get_many(jobs: dict[str, str], parallel: int = 16) -> dict[str, bool]:
+    """Download {url: output_path} in parallel. Returns {url: succeeded}.
+
+    Missing days return 404 and are reported as False: coverage in this
+    archive is patchy by station and year, so that is the normal case.
+    Anything else that fails (HTTP 429, 5xx, no reply) is retried with
+    growing pauses, and if it still fails a RuntimeError is raised, so a
+    throttled day is never mistaken for a missing one.
+    """
+    for path in jobs.values():
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    todo = dict(jobs)
+    for pause in (*RETRY_PAUSES, None):
+        with tempfile.NamedTemporaryFile("w", suffix=".curl", delete=False) as fh:
+            for url, path in todo.items():
+                fh.write(f'url = "{url}"\noutput = "{path}"\n')
+            cfg = fh.name
+        try:
+            p = subprocess.run([*_CURL, "--parallel", "--parallel-max", str(parallel),
+                                "--write-out", r"%{http_code} %{url_effective}\n",
+                                "--config", cfg], capture_output=True, text=True)
+        finally:
+            os.unlink(cfg)
+        code = dict(reversed(line.split(" ", 1)) for line in p.stdout.splitlines()
+                    if " " in line)
+        todo = {u: path for u, path in todo.items()
+                if code.get(u) not in ("200", "404")}
+        if not todo:
+            break
+        for path in todo.values():
+            if os.path.exists(path):
+                os.remove(path)
+        if pause is None:
+            raise RuntimeError(f"{len(todo)} downloads still failing after retries, "
+                               f"e.g. {next(iter(todo))} (HTTP {code.get(next(iter(todo)))})")
+        time.sleep(pause)
+    # a 404 leaves no file or a zero-length one, so trust the filesystem
+    return {url: os.path.exists(p) and os.path.getsize(p) > 0
+            for url, p in jobs.items()}
+
+
+def list_links(url: str, pattern: str) -> list[str]:
+    """Scrape an Apache directory listing for hrefs matching ``pattern``."""
+    return sorted(set(re.findall(pattern, get(url).decode("utf-8", "replace"))))

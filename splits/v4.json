@@ -1,0 +1,4007 @@
+{
+ "version": 4,
+ "created": "2026-12-01",
+  "event": "Kp >= 5 runs, peak the first hour of the highest block, peaks within 72 h merged",
+ "years": [
+  2010,
+  2024
+ ],
+ "gap_hours": 72,
+ "storm_window_hours": [
+  -24,
+  72
+ ],
+ "year": {
+  "val": [
+   2014,
+   2017
+  ],
+  "test": [
+   2023,
+   2024
+  ]
+ },
+ "storms": [
+  {
+   "t_min": "2010-04-05T09:00:00",
+   "kp_max": 7.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2010-04-12T00:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2010-05-02T12:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2010-05-29T06:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2010-08-03T21:00:00",
+   "kp_max": 6.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2010-10-23T12:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-01-07T00:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-02-04T21:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-02-14T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-02-18T06:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-03-01T15:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-03-11T21:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-04-06T12:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-04-12T12:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-04-20T03:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-04-29T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-05-28T06:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-06-05T00:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-07-30T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-08-05T21:00:00",
+   "kp_max": 7.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-09-09T15:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-09-17T09:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-09-26T15:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-10-25T00:00:00",
+   "kp_max": 7.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-01-23T00:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-02-15T03:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-02-19T03:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-02-27T18:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-03-09T06:00:00",
+   "kp_max": 8.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-03-12T09:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-03-15T15:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-03-27T21:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-04-13T03:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-04-24T00:00:00",
+   "kp_max": 6.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-06-03T15:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-06-11T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-06-16T21:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-07-09T12:00:00",
+   "kp_max": 6.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-07-15T18:00:00",
+   "kp_max": 7.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-08-02T15:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-09-03T12:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-10-01T00:00:00",
+   "kp_max": 6.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-10-09T00:00:00",
+   "kp_max": 6.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-10-13T06:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-11-14T03:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-03-01T09:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-03-17T06:00:00",
+   "kp_max": 6.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-03-29T15:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-04-24T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-05-01T18:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-05-18T03:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-05-24T18:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-06-01T03:00:00",
+   "kp_max": 7.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-06-07T03:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-06-29T03:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-07-15T00:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-08-16T03:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-08-27T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-10-02T03:00:00",
+   "kp_max": 7.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-10-08T21:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-11-09T06:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-12-08T00:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-01-07T09:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-02-01T21:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-02-17T21:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-02-24T00:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-03-01T06:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-03-17T12:00:00",
+   "kp_max": 7.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-03-22T06:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-04-10T00:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-04-16T21:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-05-06T12:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-05-13T03:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-05-18T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-06-08T06:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-06-22T18:00:00",
+   "kp_max": 8.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-07-04T18:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-07-13T18:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-07-23T06:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-08-07T12:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-08-15T09:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-08-23T06:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-08-27T03:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-09-07T15:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-09-11T06:00:00",
+   "kp_max": 7.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-09-20T06:00:00",
+   "kp_max": 7.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-10-07T18:00:00",
+   "kp_max": 7.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-10-12T15:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-11-07T03:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-11-10T09:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-11-18T21:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-11-30T06:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-12-10T03:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-12-14T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-12-20T18:00:00",
+   "kp_max": 6.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-01-01T00:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-01-21T03:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-02-08T00:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-02-17T21:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-03-06T21:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-03-11T12:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-03-15T18:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-04-02T15:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-04-07T21:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-04-12T21:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-05-02T03:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-05-08T03:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-06-05T12:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-06-14T18:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-07-19T21:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-08-02T21:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-08-24T00:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-09-02T00:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-09-27T15:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-09-30T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-10-04T03:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-10-13T15:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-10-16T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-10-25T12:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-10-29T03:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-11-25T03:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-12-21T15:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2018-02-27T03:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2018-03-18T21:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2018-04-20T06:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2018-05-05T21:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2018-06-25T21:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2018-08-26T06:00:00",
+   "kp_max": 7.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2018-09-11T06:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2018-10-07T15:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2018-11-05T03:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-01-05T00:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-01-31T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-05-11T00:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-05-14T06:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-06-08T18:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-07-09T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-08-05T09:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-08-31T12:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-09-27T18:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2019-10-25T06:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2020-09-24T06:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2020-09-27T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-03-01T03:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-03-14T03:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-03-20T06:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-03-25T00:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-04-16T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-04-25T00:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-05-12T12:00:00",
+   "kp_max": 7.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-05-20T12:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-06-15T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-08-28T00:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-09-17T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-10-12T09:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-11-04T09:00:00",
+   "kp_max": 7.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-11-30T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2021-12-19T21:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-01-08T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-01-14T21:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-01-19T00:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-02-03T09:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-02-10T18:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-03-05T21:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-03-13T21:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-04-10T03:00:00",
+   "kp_max": 6.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-04-14T15:00:00",
+   "kp_max": 6.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-04-27T12:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-05-27T12:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-07-07T12:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-07-21T15:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-08-07T21:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-08-17T18:00:00",
+   "kp_max": 6.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-09-04T09:00:00",
+   "kp_max": 6.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-09-27T00:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-10-03T18:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-10-22T15:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-11-03T15:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-11-07T15:00:00",
+   "kp_max": 5.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-11-28T03:00:00",
+   "kp_max": 5.3,
+   "split": "train"
+  },
+  {
+   "t_min": "2022-12-26T12:00:00",
+   "kp_max": 5.7,
+   "split": "train"
+  },
+  {
+   "t_min": "2014-02-16T00:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-02-19T06:00:00",
+   "kp_max": 6.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-02-27T18:00:00",
+   "kp_max": 5.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-04-20T12:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-05-23T21:00:00",
+   "kp_max": 5.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-06-08T06:00:00",
+   "kp_max": 6.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-08-19T21:00:00",
+   "kp_max": 5.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-09-12T21:00:00",
+   "kp_max": 6.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-10-14T21:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-10-20T15:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2014-12-22T03:00:00",
+   "kp_max": 5.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-02-01T15:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-03-01T21:00:00",
+   "kp_max": 5.7,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-03-06T18:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-03-21T18:00:00",
+   "kp_max": 5.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-03-27T18:00:00",
+   "kp_max": 6.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-04-20T03:00:00",
+   "kp_max": 5.7,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-04-23T06:00:00",
+   "kp_max": 5.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-05-28T03:00:00",
+   "kp_max": 7.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-06-11T15:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-06-16T21:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-07-09T09:00:00",
+   "kp_max": 5.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-07-16T18:00:00",
+   "kp_max": 6.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-08-20T03:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-08-31T06:00:00",
+   "kp_max": 5.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-09-08T12:00:00",
+   "kp_max": 8.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-09-15T00:00:00",
+   "kp_max": 5.7,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-09-28T06:00:00",
+   "kp_max": 6.7,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-10-13T12:00:00",
+   "kp_max": 5.7,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-11-07T18:00:00",
+   "kp_max": 6.3,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-11-21T03:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2017-12-05T12:00:00",
+   "kp_max": 5.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2023-01-15T21:00:00",
+   "kp_max": 5.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-02-15T06:00:00",
+   "kp_max": 5.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-02-27T06:00:00",
+   "kp_max": 6.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-03-15T03:00:00",
+   "kp_max": 5.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-03-24T03:00:00",
+   "kp_max": 8.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-03-30T18:00:00",
+   "kp_max": 5.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-04-23T18:00:00",
+   "kp_max": 8.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-05-06T03:00:00",
+   "kp_max": 6.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-05-10T03:00:00",
+   "kp_max": 5.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-05-20T00:00:00",
+   "kp_max": 5.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-06-16T03:00:00",
+   "kp_max": 6.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-06-25T00:00:00",
+   "kp_max": 5.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-08-05T03:00:00",
+   "kp_max": 6.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-09-02T21:00:00",
+   "kp_max": 5.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-09-12T12:00:00",
+   "kp_max": 5.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-09-19T03:00:00",
+   "kp_max": 6.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-09-24T18:00:00",
+   "kp_max": 5.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-10-05T03:00:00",
+   "kp_max": 5.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-10-21T06:00:00",
+   "kp_max": 5.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-11-05T15:00:00",
+   "kp_max": 7.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-11-13T00:00:00",
+   "kp_max": 5.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-11-22T06:00:00",
+   "kp_max": 5.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-11-25T18:00:00",
+   "kp_max": 6.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-12-01T09:00:00",
+   "kp_max": 6.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2023-12-17T12:00:00",
+   "kp_max": 5.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-03-03T18:00:00",
+   "kp_max": 6.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-03-24T15:00:00",
+   "kp_max": 8.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-04-19T18:00:00",
+   "kp_max": 7.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-04-26T15:00:00",
+   "kp_max": 5.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-05-02T15:00:00",
+   "kp_max": 6.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-05-06T00:00:00",
+   "kp_max": 5.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-05-11T00:00:00",
+   "kp_max": 9.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-05-16T06:00:00",
+   "kp_max": 6.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-06-07T12:00:00",
+   "kp_max": 6.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-06-28T12:00:00",
+   "kp_max": 7.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-07-26T03:00:00",
+   "kp_max": 5.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-07-30T03:00:00",
+   "kp_max": 5.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-08-04T15:00:00",
+   "kp_max": 7.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-08-12T12:00:00",
+   "kp_max": 8.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-08-17T15:00:00",
+   "kp_max": 6.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-08-28T00:00:00",
+   "kp_max": 5.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-09-12T18:00:00",
+   "kp_max": 7.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-09-17T00:00:00",
+   "kp_max": 7.3,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-10-10T21:00:00",
+   "kp_max": 8.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-10-19T00:00:00",
+   "kp_max": 5.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-11-10T18:00:00",
+   "kp_max": 5.7,
+   "split": "test"
+  },
+  {
+   "t_min": "2024-12-17T03:00:00",
+   "kp_max": 5.3,
+   "split": "test"
+  }
+ ],
+ "station": {
+  "basis": "leave-station-out over the folds",
+  "min_train_hours_foF2": 500,
+  "folds": [
+   [
+    "AS00Q",
+    "DB049",
+    "EB040",
+    "EG931",
+    "EI764",
+    "GU421",
+    "IC437",
+    "IS141",
+    "LL721",
+    "MG560",
+    "MM168",
+    "MQ55M",
+    "MU12K",
+    "ND61R",
+    "PE43K",
+    "PQ052",
+    "PRJ18",
+    "SAA0K",
+    "TK356"
+   ],
+   [
+    "AT138",
+    "BC840",
+    "BD840",
+    "BLJ03",
+    "BP440",
+    "EA653",
+    "FF051",
+    "GU513",
+    "HA419",
+    "JB57N",
+    "LG178",
+    "LO168",
+    "LV12P",
+    "PB671",
+    "RL052",
+    "SO147",
+    "THJ77",
+    "TO536",
+    "TUJ2O",
+    "TV51R",
+    "WI937",
+    "WP937"
+   ],
+   [
+    "AS237",
+    "AU930",
+    "BBJ3R",
+    "BR52P",
+    "BVJ03",
+    "CS31K",
+    "DI373",
+    "EA036",
+    "GM037",
+    "HE13N",
+    "HO54K",
+    "KI167",
+    "OK426",
+    "PA836",
+    "SQ67Q",
+    "WK546",
+    "YA462"
+   ],
+   [
+    "AL945",
+    "CW46O",
+    "DW41K",
+    "FZA0M",
+    "GA762",
+    "GH64L",
+    "GR13L",
+    "JJ433",
+    "LM42B",
+    "MA155",
+    "ML449",
+    "MO155",
+    "NO369",
+    "RA041",
+    "RO041",
+    "SJJ18",
+    "SMJ67",
+    "SO166",
+    "TMJ20"
+   ],
+   [
+    "09429",
+    "AC843",
+    "CAJ2M",
+    "CB53N",
+    "CL424",
+    "CN53L",
+    "GR160",
+    "IF843",
+    "IL008",
+    "IR352",
+    "JI91J",
+    "JR055",
+    "KB548",
+    "KS759",
+    "LM42J",
+    "MHJ45",
+    "MW26P",
+    "MZ152",
+    "NI135",
+    "NI63_",
+    "PSJ5J",
+    "SD266",
+    "TR169",
+    "TR170",
+    "VT139",
+    "YG431"
+   ]
+  ],
+  "stations": {
+   "09429": {
+    "lat": 29.5,
+    "lon": 106.4,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 46705,
+     "val": 11521,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "AA109": {
+    "lat": 9.0,
+    "lon": 38.7,
+    "coords": "SAO header",
+    "years": [
+     2014
+    ],
+    "foF2_hours": {
+     "train": 0,
+     "val": 150,
+     "test": 0
+    },
+    "admitted": false
+   },
+   "AC843": {
+    "lat": 43.81,
+    "lon": -112.68,
+    "coords": "inventory",
+    "years": [
+     2012
+    ],
+    "foF2_hours": {
+     "train": 3276,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "AL945": {
+    "lat": 45.07,
+    "lon": -83.56,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 49016,
+     "val": 9102,
+     "test": 13925
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "AM269": {
+    "lat": 69.6,
+    "lon": 60.2,
+    "coords": "SAO header",
+    "years": [
+     2015
+    ],
+    "foF2_hours": {
+     "train": 309,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": false
+   },
+   "AS00Q": {
+    "lat": -7.95,
+    "lon": -14.399999999999977,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 43253,
+     "val": 5075,
+     "test": 13890
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "AS237": {
+    "lat": 37.9,
+    "lon": 58.3,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 7140,
+     "val": 1866,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "AT138": {
+    "lat": 38.0,
+    "lon": 23.5,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 16844,
+     "val": 6365,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "AU930": {
+    "lat": 30.4,
+    "lon": -97.69999999999999,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 64187,
+     "val": 17091,
+     "test": 13045
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "BBJ3R": {
+    "lat": -38.7,
+    "lon": -62.30000000000001,
+    "coords": "SAO header",
+    "years": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 27237,
+     "val": 0,
+     "test": 13890
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "BC840": {
+    "lat": 40.0,
+    "lon": -105.30000000000001,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 72827,
+     "val": 16794,
+     "test": 10246
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "BD840": {
+    "lat": 39.993,
+    "lon": -105.369,
+    "coords": "SAO header",
+    "years": [
+     2012,
+     2013,
+     2014
+    ],
+    "foF2_hours": {
+     "train": 4158,
+     "val": 1593,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "BLJ03": {
+    "lat": 1.43,
+    "lon": -48.44,
+    "coords": "inventory",
+    "years": [
+     2019,
+     2020,
+     2021,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 4440,
+     "val": 0,
+     "test": 1789
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "BP440": {
+    "lat": 40.3,
+    "lon": 116.2,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 49249,
+     "val": 12000,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "BR52P": {
+    "lat": -27.06,
+    "lon": 153.06,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 62006,
+     "val": 14966,
+     "test": 8546
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "BVJ03": {
+    "lat": 2.8,
+    "lon": -60.69999999999999,
+    "coords": "inventory",
+    "years": [
+     2018
+    ],
+    "foF2_hours": {
+     "train": 2678,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "CAJ2M": {
+    "lat": -22.7,
+    "lon": -45.0,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 37557,
+     "val": 6091,
+     "test": 14119
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "CB53N": {
+    "lat": -35.32,
+    "lon": 149.0,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 62108,
+     "val": 15246,
+     "test": 8399
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "CGK21": {
+    "lat": -20.5,
+    "lon": -55.0,
+    "coords": "inventory",
+    "years": [
+     2018
+    ],
+    "foF2_hours": {
+     "train": 385,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": false
+   },
+   "CL424": {
+    "lat": 25.0,
+    "lon": 121.2,
+    "coords": "inventory",
+    "years": [
+     2013
+    ],
+    "foF2_hours": {
+     "train": 3909,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "CN53L": {
+    "lat": -34.05,
+    "lon": 150.67,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020
+    ],
+    "foF2_hours": {
+     "train": 40154,
+     "val": 14206,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "CS31K": {
+    "lat": -12.18,
+    "lon": 96.83,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 51366,
+     "val": 8698,
+     "test": 8039
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "CW46O": {
+    "lat": -66.28,
+    "lon": 110.53,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "foF2_hours": {
+     "train": 15295,
+     "val": 3306,
+     "test": 326
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "DB049": {
+    "lat": 50.1,
+    "lon": 4.6,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 43539,
+     "val": 11817,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "DI373": {
+    "lat": 73.5,
+    "lon": 80.4,
+    "coords": "SAO header",
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 8176,
+     "val": 3089,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "DW41K": {
+    "lat": -12.45,
+    "lon": 130.95,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 62275,
+     "val": 14261,
+     "test": 8313
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "EA036": {
+    "lat": 37.1,
+    "lon": -6.699999999999989,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "foF2_hours": {
+     "train": 10715,
+     "val": 6348,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "EA653": {
+    "lat": 52.73,
+    "lon": -174.08,
+    "coords": "inventory",
+    "years": [
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 23015,
+     "val": 0,
+     "test": 13610
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "EB040": {
+    "lat": 40.8,
+    "lon": 0.5,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 33805,
+     "val": 12944,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "EG931": {
+    "lat": 30.5,
+    "lon": -86.5,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 53291,
+     "val": 10288,
+     "test": 12406
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "EI764": {
+    "lat": 64.66,
+    "lon": -147.07,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 31279,
+     "val": 5446,
+     "test": 11415
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "FF051": {
+    "lat": 51.7,
+    "lon": -1.5,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 53766,
+     "val": 9241,
+     "test": 7487
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "FZA0M": {
+    "lat": -3.9,
+    "lon": -38.39999999999998,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 52721,
+     "val": 5608,
+     "test": 10293
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "GA762": {
+    "lat": 62.38,
+    "lon": -145.0,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 40529,
+     "val": 4991,
+     "test": 10618
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "GH64L": {
+    "lat": -43.42,
+    "lon": 172.34,
+    "coords": "SAO header",
+    "years": [
+     2012,
+     2013,
+     2014
+    ],
+    "foF2_hours": {
+     "train": 4196,
+     "val": 1011,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "GM037": {
+    "lat": 37.9,
+    "lon": 14.0,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 48397,
+     "val": 9884,
+     "test": 10673
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "GR13L": {
+    "lat": -33.3,
+    "lon": 26.5,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020
+    ],
+    "foF2_hours": {
+     "train": 43560,
+     "val": 16638,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "GR160": {
+    "lat": 60.27,
+    "lon": 29.38,
+    "coords": "SAO header",
+    "years": [
+     2015,
+     2016
+    ],
+    "foF2_hours": {
+     "train": 2656,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "GU421": {
+    "lat": 23.1,
+    "lon": 113.4,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 48048,
+     "val": 11601,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "GU513": {
+    "lat": 13.62,
+    "lon": 144.86,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 48147,
+     "val": 9782,
+     "test": 9183
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "HA419": {
+    "lat": 19.4,
+    "lon": 109.0,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 46814,
+     "val": 10759,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "HE13N": {
+    "lat": -34.42,
+    "lon": 19.22,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020
+    ],
+    "foF2_hours": {
+     "train": 54040,
+     "val": 16429,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "HO54K": {
+    "lat": -42.92,
+    "lon": 147.32,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 53942,
+     "val": 12538,
+     "test": 7332
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "IC437": {
+    "lat": 37.14,
+    "lon": 127.54,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 49486,
+     "val": 13611,
+     "test": 7674
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "IF843": {
+    "lat": 43.81,
+    "lon": -112.68,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 47158,
+     "val": 8008,
+     "test": 14757
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "IL008": {
+    "lat": 8.5,
+    "lon": 4.5,
+    "coords": "inventory",
+    "years": [
+     2013,
+     2019
+    ],
+    "foF2_hours": {
+     "train": 1135,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "IR352": {
+    "lat": 52.4,
+    "lon": 104.3,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012
+    ],
+    "foF2_hours": {
+     "train": 1786,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "IS141": {
+    "lat": 41.1,
+    "lon": 29.029,
+    "coords": "SAO header",
+    "years": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018
+    ],
+    "foF2_hours": {
+     "train": 21001,
+     "val": 10710,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "JB57N": {
+    "lat": -74.62,
+    "lon": 164.24,
+    "coords": "inventory",
+    "years": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 26549,
+     "val": 4649,
+     "test": 12026
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "JI91J": {
+    "lat": -12.0,
+    "lon": -76.80000000000001,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 48395,
+     "val": 12106,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "JJ433": {
+    "lat": 33.43,
+    "lon": 126.3,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 57153,
+     "val": 14908,
+     "test": 11470
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "JR055": {
+    "lat": 54.6,
+    "lon": 13.4,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 37695,
+     "val": 15171,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "KB548": {
+    "lat": 48.5,
+    "lon": 135.1,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 34344,
+     "val": 9487,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "KI167": {
+    "lat": 67.86,
+    "lon": 20.43,
+    "coords": "inventory",
+    "years": [
+     2017,
+     2018
+    ],
+    "foF2_hours": {
+     "train": 5255,
+     "val": 3520,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "KS759": {
+    "lat": 58.4,
+    "lon": -156.4,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "foF2_hours": {
+     "train": 13917,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "LG178": {
+    "lat": 78.154,
+    "lon": 16.054,
+    "coords": "SAO header",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "foF2_hours": {
+     "train": 15761,
+     "val": 5910,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "LL721": {
+    "lat": 21.43,
+    "lon": -158.15,
+    "coords": "inventory",
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 22465,
+     "val": 0,
+     "test": 13493
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "LM42B": {
+    "lat": -21.8,
+    "lon": 114.1,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 40829,
+     "val": 9384,
+     "test": 3145
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "LM42J": {
+    "lat": -22.2,
+    "lon": 114.1,
+    "coords": "SAO header",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 47016,
+     "val": 11331,
+     "test": 8812
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "LO168": {
+    "lat": 68.0,
+    "lon": 35.02,
+    "coords": "SAO header",
+    "years": [
+     2015,
+     2016
+    ],
+    "foF2_hours": {
+     "train": 3431,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "LV12P": {
+    "lat": -28.5,
+    "lon": 21.2,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ],
+    "foF2_hours": {
+     "train": 27521,
+     "val": 10629,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "MA155": {
+    "lat": 55.49,
+    "lon": 37.29,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 63012,
+     "val": 15238,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "MG560": {
+    "lat": 60.0,
+    "lon": 151.0,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 30194,
+     "val": 7348,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "MHJ45": {
+    "lat": 42.6,
+    "lon": -71.5,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 17605,
+     "val": 0,
+     "test": 15437
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "ML449": {
+    "lat": 49.6,
+    "lon": 117.5,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 49082,
+     "val": 11317,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "MM168": {
+    "lat": 69.0,
+    "lon": 33.0,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 28905,
+     "val": 8533,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "MO155": {
+    "lat": 55.47,
+    "lon": 37.3,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 33700,
+     "val": 13431,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "MQ55M": {
+    "lat": -54.5,
+    "lon": 159.0,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "foF2_hours": {
+     "train": 14153,
+     "val": 6399,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "MU12K": {
+    "lat": -22.39,
+    "lon": 30.88,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ],
+    "foF2_hours": {
+     "train": 15280,
+     "val": 6498,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "MW26P": {
+    "lat": -67.6,
+    "lon": 62.88,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 15335,
+     "val": 3565,
+     "test": 2569
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "MZ152": {
+    "lat": 52.2,
+    "lon": 21.1,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018
+    ],
+    "foF2_hours": {
+     "train": 15532,
+     "val": 4012,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "ND61R": {
+    "lat": -19.07,
+    "lon": -169.93,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 50619,
+     "val": 12352,
+     "test": 8376
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "NI135": {
+    "lat": 35.03,
+    "lon": 33.16,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 34543,
+     "val": 4909,
+     "test": 11591
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "NI63_": {
+    "lat": -29.03,
+    "lon": 167.97,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 64664,
+     "val": 14883,
+     "test": 7862
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "NO369": {
+    "lat": 69.2,
+    "lon": 88.0,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013
+    ],
+    "foF2_hours": {
+     "train": 4689,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "OK426": {
+    "lat": 26.68,
+    "lon": 128.15,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "foF2_hours": {
+     "train": 43329,
+     "val": 5324,
+     "test": 2847
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "PA836": {
+    "lat": 34.8,
+    "lon": -120.5,
+    "coords": "inventory",
+    "years": [
+     2012,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 53452,
+     "val": 8739,
+     "test": 12248
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "PB671": {
+    "lat": 70.83,
+    "lon": 170.92,
+    "coords": "SAO header",
+    "years": [
+     2015,
+     2016
+    ],
+    "foF2_hours": {
+     "train": 2244,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "PE43K": {
+    "lat": -32.0,
+    "lon": 116.13,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 63113,
+     "val": 15207,
+     "test": 9049
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "PQ052": {
+    "lat": 50.0,
+    "lon": 14.6,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 71822,
+     "val": 16126,
+     "test": 14407
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "PRJ18": {
+    "lat": 18.5,
+    "lon": -67.10000000000002,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 52755,
+     "val": 12276,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "PSJ5J": {
+    "lat": -51.6,
+    "lon": -57.89999999999998,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ],
+    "foF2_hours": {
+     "train": 37653,
+     "val": 16432,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "RA041": {
+    "lat": 41.8,
+    "lon": 12.5,
+    "coords": "SAO header",
+    "years": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 34350,
+     "val": 0,
+     "test": 15182
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "RL052": {
+    "lat": 51.5,
+    "lon": -0.6000000000000227,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 65819,
+     "val": 15763,
+     "test": 7273
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "RO041": {
+    "lat": 41.9,
+    "lon": 12.5,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 49761,
+     "val": 13824,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "SAA0K": {
+    "lat": -2.6,
+    "lon": -44.19999999999999,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 40303,
+     "val": 5616,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "SD266": {
+    "lat": 66.5,
+    "lon": 66.5,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 31327,
+     "val": 8581,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "SJJ18": {
+    "lat": 18.11,
+    "lon": -66.25,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2018,
+     2019,
+     2020
+    ],
+    "foF2_hours": {
+     "train": 24488,
+     "val": 6778,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "SMJ67": {
+    "lat": 66.98,
+    "lon": -50.94,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012
+    ],
+    "foF2_hours": {
+     "train": 5105,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "SO147": {
+    "lat": 47.7,
+    "lon": 16.6,
+    "coords": "SAO header",
+    "years": [
+     2014,
+     2015
+    ],
+    "foF2_hours": {
+     "train": 2067,
+     "val": 3318,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "SO148": {
+    "lat": 47.63,
+    "lon": 16.72,
+    "coords": "inventory",
+    "years": [
+     2023
+    ],
+    "foF2_hours": {
+     "train": 0,
+     "val": 0,
+     "test": 1729
+    },
+    "admitted": false
+   },
+   "SO166": {
+    "lat": 67.4,
+    "lon": 26.6,
+    "coords": "SAO header",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "foF2_hours": {
+     "train": 26308,
+     "val": 4269,
+     "test": 2044
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "SQ67Q": {
+    "lat": -77.85,
+    "lon": 166.78,
+    "coords": "SAO header",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "foF2_hours": {
+     "train": 21974,
+     "val": 6213,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "TAJ2O": {
+    "lat": -26.9,
+    "lon": -65.39999999999998,
+    "coords": "SAO header",
+    "years": [
+     2018
+    ],
+    "foF2_hours": {
+     "train": 448,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": false
+   },
+   "THJ77": {
+    "lat": 77.5,
+    "lon": -69.19999999999999,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "foF2_hours": {
+     "train": 17419,
+     "val": 5383,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "TK356": {
+    "lat": 56.5,
+    "lon": 84.9,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 37846,
+     "val": 10153,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 1
+   },
+   "TM308": {
+    "lat": 8.54,
+    "lon": 76.87,
+    "coords": "inventory",
+    "years": [
+     2010
+    ],
+    "foF2_hours": {
+     "train": 0,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": false
+   },
+   "TMJ20": {
+    "lat": -21.448,
+    "lon": -65.72899999999998,
+    "coords": "SAO header",
+    "years": [
+     2015,
+     2016
+    ],
+    "foF2_hours": {
+     "train": 1600,
+     "val": 0,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 4
+   },
+   "TO536": {
+    "lat": 35.7,
+    "lon": 139.5,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "foF2_hours": {
+     "train": 41549,
+     "val": 5937,
+     "test": 2463
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "TR169": {
+    "lat": 69.6,
+    "lon": 19.2,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "foF2_hours": {
+     "train": 7629,
+     "val": 206,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "TR170": {
+    "lat": 69.58,
+    "lon": 19.22,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 51475,
+     "val": 9601,
+     "test": 10251
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "TUJ2O": {
+    "lat": -26.9,
+    "lon": -65.39999999999998,
+    "coords": "inventory",
+    "years": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 28536,
+     "val": 0,
+     "test": 13706
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "TV51R": {
+    "lat": -19.63,
+    "lon": 146.85,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 58090,
+     "val": 13330,
+     "test": 8586
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "TZJ2J": {
+    "lat": -21.448,
+    "lon": -65.72899999999998,
+    "coords": "SAO header",
+    "years": [
+     2013,
+     2014
+    ],
+    "foF2_hours": {
+     "train": 53,
+     "val": 1,
+     "test": 0
+    },
+    "admitted": false
+   },
+   "VT139": {
+    "lat": 40.6,
+    "lon": 17.8,
+    "coords": "inventory",
+    "years": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 50493,
+     "val": 10549,
+     "test": 14083
+    },
+    "admitted": true,
+    "fold": 5
+   },
+   "WI937": {
+    "lat": 37.94,
+    "lon": -75.57999999999998,
+    "coords": "inventory",
+    "years": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
+    ],
+    "foF2_hours": {
+     "train": 48590,
+     "val": 11178,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "WK546": {
+    "lat": 45.4,
+    "lon": 141.7,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "foF2_hours": {
+     "train": 44720,
+     "val": 5453,
+     "test": 2765
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "WP937": {
+    "lat": 37.9,
+    "lon": -75.5,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "foF2_hours": {
+     "train": 56307,
+     "val": 10384,
+     "test": 5860
+    },
+    "admitted": true,
+    "fold": 2
+   },
+   "YA462": {
+    "lat": 62.0,
+    "lon": 129.6,
+    "coords": "inventory",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "foF2_hours": {
+     "train": 11251,
+     "val": 3652,
+     "test": 0
+    },
+    "admitted": true,
+    "fold": 3
+   },
+   "YG431": {
+    "lat": 31.2,
+    "lon": 130.6,
+    "coords": "SAO header",
+    "years": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "foF2_hours": {
+     "train": 41459,
+     "val": 4861,
+     "test": 2911
+    },
+    "admitted": true,
+    "fold": 5
+   }
+  }
+ }
+}

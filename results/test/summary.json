@@ -1,0 +1,2690 @@
+{
+ "split": "test",
+ "years": [
+  2023,
+  2024
+ ],
+ "models": "models/v1",
+ "summary": {
+  "foF2": {
+   "all": {
+    "seen": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.4304591469761858,
+      "mean": 1.615307014226639,
+      "share_removed": 0.0,
+      "median_bias": -0.4257701824175697,
+      "beats_station_offset": 9,
+      "beats_station_lt_offset": 4,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 1.3243647329782484,
+      "mean": 1.5315756053926546,
+      "share_removed": 0.06338194527922303,
+      "median_bias": -0.24357318293513244,
+      "beats_pyiri": 39,
+      "beats_station_lt_offset": 18,
+      "beats_model": 1
+     },
+     "station_lt_offset": {
+      "median": 1.2939407016772844,
+      "mean": 1.5017975714078358,
+      "share_removed": 0.09474232870685473,
+      "median_bias": -0.24319419496965994,
+      "beats_pyiri": 44,
+      "beats_station_offset": 30,
+      "beats_model": 4
+     },
+     "model": {
+      "median": 1.088132596369273,
+      "mean": 1.3566436619535676,
+      "share_removed": 0.2971038729036056,
+      "median_bias": 0.017291239658068717,
+      "beats_pyiri": 48,
+      "beats_station_offset": 47,
+      "beats_station_lt_offset": 44
+     }
+    },
+    "new site": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.4304591469761858,
+      "mean": 1.615307014226639,
+      "share_removed": 0.0,
+      "median_bias": -0.4257701824175697,
+      "beats_global_offset": 6,
+      "beats_model_new_site": 3
+     },
+     "global_offset": {
+      "median": 1.354326231379512,
+      "mean": 1.5600895857561994,
+      "share_removed": 0.07175151816853625,
+      "median_bias": -0.22106380803012227,
+      "beats_pyiri": 42,
+      "beats_model_new_site": 4
+     },
+     "model_new_site": {
+      "median": 1.1083513495196669,
+      "mean": 1.395251658639537,
+      "share_removed": 0.2688590051525404,
+      "median_bias": 0.005326837690598997,
+      "beats_pyiri": 45,
+      "beats_global_offset": 44
+     }
+    }
+   },
+   "2023": {
+    "seen": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.409483703929998,
+      "mean": 1.6006285429512097,
+      "share_removed": 0.0,
+      "median_bias": -0.4472798223299944,
+      "beats_station_offset": 11,
+      "beats_station_lt_offset": 4,
+      "beats_model": 1
+     },
+     "station_offset": {
+      "median": 1.3251041231083853,
+      "mean": 1.5181557441130986,
+      "share_removed": 0.07634364513802178,
+      "median_bias": -0.23853458628565774,
+      "beats_pyiri": 37,
+      "beats_station_lt_offset": 14,
+      "beats_model": 2
+     },
+     "station_lt_offset": {
+      "median": 1.2890307814256454,
+      "mean": 1.4840926768831093,
+      "share_removed": 0.09232003075549794,
+      "median_bias": -0.24170049378000305,
+      "beats_pyiri": 44,
+      "beats_station_offset": 34,
+      "beats_model": 6
+     },
+     "model": {
+      "median": 1.1215237506751468,
+      "mean": 1.344792071521283,
+      "share_removed": 0.295679052219894,
+      "median_bias": 0.025541616760347184,
+      "beats_pyiri": 47,
+      "beats_station_offset": 46,
+      "beats_station_lt_offset": 42
+     }
+    },
+    "new site": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.409483703929998,
+      "mean": 1.6006285429512097,
+      "share_removed": 0.0,
+      "median_bias": -0.4472798223299944,
+      "beats_global_offset": 5,
+      "beats_model_new_site": 3
+     },
+     "global_offset": {
+      "median": 1.3371391209149945,
+      "mean": 1.5422977900876678,
+      "share_removed": 0.07438851603743712,
+      "median_bias": -0.24020171857694372,
+      "beats_pyiri": 43,
+      "beats_model_new_site": 4
+     },
+     "model_new_site": {
+      "median": 1.146376238163547,
+      "mean": 1.3838884094884998,
+      "share_removed": 0.27697476780111135,
+      "median_bias": -0.006079673528137685,
+      "beats_pyiri": 45,
+      "beats_global_offset": 44
+     }
+    }
+   },
+   "2024": {
+    "seen": {
+     "scored": 41,
+     "pyiri": {
+      "median": 1.3246841211659355,
+      "mean": 1.493641419203923,
+      "share_removed": 0.0,
+      "median_bias": -0.3973626973242312,
+      "beats_station_offset": 11,
+      "beats_station_lt_offset": 12,
+      "beats_model": 1
+     },
+     "station_offset": {
+      "median": 1.2683764076276451,
+      "mean": 1.432240157605025,
+      "share_removed": 0.0558846214027211,
+      "median_bias": -0.1827858334195539,
+      "beats_pyiri": 30,
+      "beats_station_lt_offset": 21,
+      "beats_model": 1
+     },
+     "station_lt_offset": {
+      "median": 1.255621061175671,
+      "mean": 1.4168068773205045,
+      "share_removed": 0.058172672217165156,
+      "median_bias": -0.1821341658085082,
+      "beats_pyiri": 29,
+      "beats_station_offset": 20,
+      "beats_model": 3
+     },
+     "model": {
+      "median": 1.051482194223046,
+      "mean": 1.2588704391438614,
+      "share_removed": 0.2640657846519525,
+      "median_bias": 0.20717024297742118,
+      "beats_pyiri": 40,
+      "beats_station_offset": 40,
+      "beats_station_lt_offset": 38
+     }
+    },
+    "new site": {
+     "scored": 41,
+     "pyiri": {
+      "median": 1.3246841211659355,
+      "mean": 1.493641419203923,
+      "share_removed": 0.0,
+      "median_bias": -0.3973626973242312,
+      "beats_global_offset": 14,
+      "beats_model_new_site": 6
+     },
+     "global_offset": {
+      "median": 1.3023245918659965,
+      "mean": 1.4728141395276906,
+      "share_removed": 0.06121213556557947,
+      "median_bias": -0.1943028931973092,
+      "beats_pyiri": 27,
+      "beats_model_new_site": 4
+     },
+     "model_new_site": {
+      "median": 1.0789825618299094,
+      "mean": 1.298492311471109,
+      "share_removed": 0.1987359742455016,
+      "median_bias": 0.19989859358976808,
+      "beats_pyiri": 35,
+      "beats_global_offset": 37
+     }
+    }
+   },
+   "quiet": {
+    "seen": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.3323809767150632,
+      "mean": 1.5255997341967784,
+      "share_removed": 0.0,
+      "median_bias": -0.3553876945931164,
+      "beats_station_offset": 10,
+      "beats_station_lt_offset": 8,
+      "beats_model": 2
+     },
+     "station_offset": {
+      "median": 1.2174445689590037,
+      "mean": 1.4432715959103903,
+      "share_removed": 0.04797400943221303,
+      "median_bias": -0.1772096031296017,
+      "beats_pyiri": 38,
+      "beats_station_lt_offset": 16,
+      "beats_model": 1
+     },
+     "station_lt_offset": {
+      "median": 1.1627592532578093,
+      "mean": 1.4129984553204105,
+      "share_removed": 0.11573094925162936,
+      "median_bias": -0.18215835226333874,
+      "beats_pyiri": 40,
+      "beats_station_offset": 32,
+      "beats_model": 7
+     },
+     "model": {
+      "median": 1.0501850066166099,
+      "mean": 1.3037697605827665,
+      "share_removed": 0.27030153319948175,
+      "median_bias": 0.052498546262288295,
+      "beats_pyiri": 46,
+      "beats_station_offset": 47,
+      "beats_station_lt_offset": 41
+     }
+    },
+    "new site": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.3323809767150632,
+      "mean": 1.5255997341967784,
+      "share_removed": 0.0,
+      "median_bias": -0.3553876945931164,
+      "beats_global_offset": 8,
+      "beats_model_new_site": 7
+     },
+     "global_offset": {
+      "median": 1.2586991802319765,
+      "mean": 1.4778906019089924,
+      "share_removed": 0.06412828283031752,
+      "median_bias": -0.1584551558762611,
+      "beats_pyiri": 40,
+      "beats_model_new_site": 9
+     },
+     "model_new_site": {
+      "median": 1.0718200468648937,
+      "mean": 1.3431329514334545,
+      "share_removed": 0.2410173592481606,
+      "median_bias": 0.04494783905929871,
+      "beats_pyiri": 41,
+      "beats_global_offset": 39
+     }
+    }
+   },
+   "storms": {
+    "seen": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.6372728647084895,
+      "mean": 1.8351275437370766,
+      "share_removed": 0.0,
+      "median_bias": -0.7595255492529019,
+      "beats_station_offset": 10,
+      "beats_station_lt_offset": 4,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 1.5776309975217577,
+      "mean": 1.752200804422208,
+      "share_removed": 0.09498526107785227,
+      "median_bias": -0.45246093060279713,
+      "beats_pyiri": 38,
+      "beats_station_lt_offset": 16,
+      "beats_model": 1
+     },
+     "station_lt_offset": {
+      "median": 1.5599763860970364,
+      "mean": 1.7232649069078843,
+      "share_removed": 0.12309037414926449,
+      "median_bias": -0.4521978304602449,
+      "beats_pyiri": 44,
+      "beats_station_offset": 32,
+      "beats_model": 3
+     },
+     "model": {
+      "median": 1.255700693649063,
+      "mean": 1.4927510857907238,
+      "share_removed": 0.37390177875633085,
+      "median_bias": -0.15535043289508427,
+      "beats_pyiri": 48,
+      "beats_station_offset": 47,
+      "beats_station_lt_offset": 45
+     }
+    },
+    "new site": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.6372728647084895,
+      "mean": 1.8351275437370766,
+      "share_removed": 0.0,
+      "median_bias": -0.7595255492529019,
+      "beats_global_offset": 2,
+      "beats_model_new_site": 2
+     },
+     "global_offset": {
+      "median": 1.5737621830528716,
+      "mean": 1.7620476894715171,
+      "share_removed": 0.09232558731231483,
+      "median_bias": -0.5649499254273824,
+      "beats_pyiri": 46,
+      "beats_model_new_site": 2
+     },
+     "model_new_site": {
+      "median": 1.2535951569456698,
+      "mean": 1.527378610064057,
+      "share_removed": 0.3420381813839035,
+      "median_bias": -0.12696799820823318,
+      "beats_pyiri": 46,
+      "beats_global_offset": 46
+     }
+    }
+   },
+   "storms, day before peak": {
+    "seen": {
+     "scored": 47,
+     "pyiri": {
+      "median": 1.5181426681550556,
+      "mean": 1.7051761509288648,
+      "share_removed": 0.0,
+      "median_bias": -0.47793247903040215,
+      "beats_station_offset": 8,
+      "beats_station_lt_offset": 7,
+      "beats_model": 1
+     },
+     "station_offset": {
+      "median": 1.3960991478338636,
+      "mean": 1.6100083873621587,
+      "share_removed": 0.07025547278313049,
+      "median_bias": -0.1980946793004069,
+      "beats_pyiri": 39,
+      "beats_station_lt_offset": 13,
+      "beats_model": 2
+     },
+     "station_lt_offset": {
+      "median": 1.3680317675225466,
+      "mean": 1.5800187018618954,
+      "share_removed": 0.11702586612491195,
+      "median_bias": -0.19963422133500394,
+      "beats_pyiri": 40,
+      "beats_station_offset": 34,
+      "beats_model": 7
+     },
+     "model": {
+      "median": 1.182540370744413,
+      "mean": 1.4441760813016613,
+      "share_removed": 0.28608144662021406,
+      "median_bias": 0.011118931794115107,
+      "beats_pyiri": 46,
+      "beats_station_offset": 45,
+      "beats_station_lt_offset": 40
+     }
+    },
+    "new site": {
+     "scored": 47,
+     "pyiri": {
+      "median": 1.5181426681550556,
+      "mean": 1.7051761509288648,
+      "share_removed": 0.0,
+      "median_bias": -0.47793247903040215,
+      "beats_global_offset": 6,
+      "beats_model_new_site": 4
+     },
+     "global_offset": {
+      "median": 1.4530639598200183,
+      "mean": 1.6507570533669886,
+      "share_removed": 0.07293194971070105,
+      "median_bias": -0.2871272057236481,
+      "beats_pyiri": 41,
+      "beats_model_new_site": 7
+     },
+     "model_new_site": {
+      "median": 1.1789211348457858,
+      "mean": 1.4807941164560192,
+      "share_removed": 0.27453343599024704,
+      "median_bias": 0.03957080418052517,
+      "beats_pyiri": 43,
+      "beats_global_offset": 40
+     }
+    }
+   },
+   "storms, first day": {
+    "seen": {
+     "scored": 47,
+     "pyiri": {
+      "median": 2.050462951349035,
+      "mean": 2.1304600620470002,
+      "share_removed": 0.0,
+      "median_bias": -1.004216646744033,
+      "beats_station_offset": 8,
+      "beats_station_lt_offset": 3,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 1.9620674160472913,
+      "mean": 2.0274165387311696,
+      "share_removed": 0.07455243481992802,
+      "median_bias": -0.7133094915646042,
+      "beats_pyiri": 39,
+      "beats_station_lt_offset": 7,
+      "beats_model": 2
+     },
+     "station_lt_offset": {
+      "median": 1.9325636627468792,
+      "mean": 1.9893525950398914,
+      "share_removed": 0.11270043312142031,
+      "median_bias": -0.7110077649123901,
+      "beats_pyiri": 44,
+      "beats_station_offset": 40,
+      "beats_model": 3
+     },
+     "model": {
+      "median": 1.5330721541570824,
+      "mean": 1.649359401754049,
+      "share_removed": 0.3905993633543987,
+      "median_bias": -0.2467190939338644,
+      "beats_pyiri": 47,
+      "beats_station_offset": 45,
+      "beats_station_lt_offset": 44
+     }
+    },
+    "new site": {
+     "scored": 47,
+     "pyiri": {
+      "median": 2.050462951349035,
+      "mean": 2.1304600620470002,
+      "share_removed": 0.0,
+      "median_bias": -1.004216646744033,
+      "beats_global_offset": 0,
+      "beats_model_new_site": 1
+     },
+     "global_offset": {
+      "median": 1.9829081913013558,
+      "mean": 2.0438445960291585,
+      "share_removed": 0.09348953524801773,
+      "median_bias": -0.8134113734372805,
+      "beats_pyiri": 47,
+      "beats_model_new_site": 2
+     },
+     "model_new_site": {
+      "median": 1.5744278624393315,
+      "mean": 1.6927091083708214,
+      "share_removed": 0.3784231427085397,
+      "median_bias": -0.2573733762906292,
+      "beats_pyiri": 46,
+      "beats_global_offset": 45
+     }
+    }
+   },
+   "storms, recovery": {
+    "seen": {
+     "scored": 47,
+     "pyiri": {
+      "median": 1.554231653046581,
+      "mean": 1.754281982151677,
+      "share_removed": 0.0,
+      "median_bias": -0.7337112623946112,
+      "beats_station_offset": 10,
+      "beats_station_lt_offset": 8,
+      "beats_model": 1
+     },
+     "station_offset": {
+      "median": 1.460040328517218,
+      "mean": 1.6470907389127387,
+      "share_removed": 0.10426436248217463,
+      "median_bias": -0.4598876037034653,
+      "beats_pyiri": 37,
+      "beats_station_lt_offset": 21,
+      "beats_model": 2
+     },
+     "station_lt_offset": {
+      "median": 1.4271020597459494,
+      "mean": 1.6214511692471976,
+      "share_removed": 0.12622584491809108,
+      "median_bias": -0.4605305051242519,
+      "beats_pyiri": 39,
+      "beats_station_offset": 26,
+      "beats_model": 5
+     },
+     "model": {
+      "median": 1.1324712833726187,
+      "mean": 1.4364141900559912,
+      "share_removed": 0.36485152903722995,
+      "median_bias": -0.13767617157556944,
+      "beats_pyiri": 46,
+      "beats_station_offset": 45,
+      "beats_station_lt_offset": 42
+     }
+    },
+    "new site": {
+     "scored": 47,
+     "pyiri": {
+      "median": 1.554231653046581,
+      "mean": 1.754281982151677,
+      "share_removed": 0.0,
+      "median_bias": -0.7337112623946112,
+      "beats_global_offset": 4,
+      "beats_model_new_site": 2
+     },
+     "global_offset": {
+      "median": 1.4494897071972213,
+      "mean": 1.6805160895803435,
+      "share_removed": 0.10096733972411087,
+      "median_bias": -0.5330865724014965,
+      "beats_pyiri": 43,
+      "beats_model_new_site": 4
+     },
+     "model_new_site": {
+      "median": 1.1584893242392476,
+      "mean": 1.4728181468233243,
+      "share_removed": 0.33932807311684876,
+      "median_bias": -0.13430233282322074,
+      "beats_pyiri": 45,
+      "beats_global_offset": 43
+     }
+    }
+   },
+   "largest storm 2024-05-11": {
+    "seen": {
+     "scored": 19,
+     "pyiri": {
+      "median": 3.271449819188589,
+      "mean": 3.4266929492117577,
+      "share_removed": 0.0,
+      "median_bias": -2.754660809834798,
+      "beats_station_offset": 1,
+      "beats_station_lt_offset": 1,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 3.0937399546288282,
+      "mean": 3.148750131915247,
+      "share_removed": 0.13787082245002003,
+      "median_bias": -2.587506732522614,
+      "beats_pyiri": 18,
+      "beats_station_lt_offset": 13,
+      "beats_model": 0
+     },
+     "station_lt_offset": {
+      "median": 3.0908993455245377,
+      "mean": 3.1571938196918907,
+      "share_removed": 0.12318244634949604,
+      "median_bias": -2.617596780307595,
+      "beats_pyiri": 18,
+      "beats_station_offset": 6,
+      "beats_model": 0
+     },
+     "model": {
+      "median": 2.143203098636597,
+      "mean": 2.1463995122902113,
+      "share_removed": 0.6116905084368325,
+      "median_bias": -0.7824960784117381,
+      "beats_pyiri": 19,
+      "beats_station_offset": 19,
+      "beats_station_lt_offset": 19
+     }
+    },
+    "new site": {
+     "scored": 19,
+     "pyiri": {
+      "median": 3.271449819188589,
+      "mean": 3.4266929492117577,
+      "share_removed": 0.0,
+      "median_bias": -2.754660809834798,
+      "beats_global_offset": 0,
+      "beats_model_new_site": 0
+     },
+     "global_offset": {
+      "median": 3.134982571106441,
+      "mean": 3.264595811851444,
+      "share_removed": 0.08895505278215143,
+      "median_bias": -2.551586999642466,
+      "beats_pyiri": 19,
+      "beats_model_new_site": 0
+     },
+     "model_new_site": {
+      "median": 2.040122034195258,
+      "mean": 2.049075969498843,
+      "share_removed": 0.6457398963727006,
+      "median_bias": -0.748991104622331,
+      "beats_pyiri": 19,
+      "beats_global_offset": 19
+     }
+    }
+   },
+   "F10.7 < 150": {
+    "seen": {
+     "scored": 47,
+     "pyiri": {
+      "median": 1.1667114134005476,
+      "mean": 1.4447115439299383,
+      "share_removed": 0.0,
+      "median_bias": 0.09877157282329264,
+      "beats_station_offset": 33,
+      "beats_station_lt_offset": 29,
+      "beats_model": 4
+     },
+     "station_offset": {
+      "median": 1.187568007458765,
+      "mean": 1.4689632268595396,
+      "share_removed": -0.03595393573747341,
+      "median_bias": 0.3561701630447539,
+      "beats_pyiri": 14,
+      "beats_station_lt_offset": 17,
+      "beats_model": 5
+     },
+     "station_lt_offset": {
+      "median": 1.208312278124461,
+      "mean": 1.4460482078471615,
+      "share_removed": -0.04527523723062865,
+      "median_bias": 0.3533092445113497,
+      "beats_pyiri": 18,
+      "beats_station_offset": 30,
+      "beats_model": 8
+     },
+     "model": {
+      "median": 1.0870500429729286,
+      "mean": 1.3450523887714896,
+      "share_removed": 0.1377493343255688,
+      "median_bias": 0.17321981527322272,
+      "beats_pyiri": 43,
+      "beats_station_offset": 42,
+      "beats_station_lt_offset": 39
+     }
+    },
+    "new site": {
+     "scored": 47,
+     "pyiri": {
+      "median": 1.1667114134005476,
+      "mean": 1.4447115439299383,
+      "share_removed": 0.0,
+      "median_bias": 0.09877157282329264,
+      "beats_global_offset": 30,
+      "beats_model_new_site": 10
+     },
+     "global_offset": {
+      "median": 1.2023127178081612,
+      "mean": 1.461298164795324,
+      "share_removed": -0.05064262960499111,
+      "median_bias": 0.31077583384534707,
+      "beats_pyiri": 17,
+      "beats_model_new_site": 8
+     },
+     "model_new_site": {
+      "median": 1.1054289269803705,
+      "mean": 1.3759145878487826,
+      "share_removed": 0.11522343788809863,
+      "median_bias": 0.10218577915490137,
+      "beats_pyiri": 37,
+      "beats_global_offset": 39
+     }
+    }
+   },
+   "F10.7 150-200": {
+    "seen": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.408794578370307,
+      "mean": 1.6065528169854126,
+      "share_removed": 0.0,
+      "median_bias": -0.6023548337038229,
+      "beats_station_offset": 7,
+      "beats_station_lt_offset": 3,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 1.2959277904462652,
+      "mean": 1.4887640077317457,
+      "share_removed": 0.11960763077364323,
+      "median_bias": -0.36153109600027733,
+      "beats_pyiri": 41,
+      "beats_station_lt_offset": 12,
+      "beats_model": 2
+     },
+     "station_lt_offset": {
+      "median": 1.2375541244661932,
+      "mean": 1.4552278999616775,
+      "share_removed": 0.16743462566183726,
+      "median_bias": -0.36004456004938445,
+      "beats_pyiri": 45,
+      "beats_station_offset": 36,
+      "beats_model": 6
+     },
+     "model": {
+      "median": 1.0980552767586582,
+      "mean": 1.3409752826560488,
+      "share_removed": 0.3113608728910598,
+      "median_bias": -0.04668719752235054,
+      "beats_pyiri": 48,
+      "beats_station_offset": 46,
+      "beats_station_lt_offset": 42
+     }
+    },
+    "new site": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.408794578370307,
+      "mean": 1.6065528169854126,
+      "share_removed": 0.0,
+      "median_bias": -0.6023548337038229,
+      "beats_global_offset": 2,
+      "beats_model_new_site": 3
+     },
+     "global_offset": {
+      "median": 1.3353727404495852,
+      "mean": 1.5308691078662129,
+      "share_removed": 0.10441346502487342,
+      "median_bias": -0.4077792098782858,
+      "beats_pyiri": 46,
+      "beats_model_new_site": 4
+     },
+     "model_new_site": {
+      "median": 1.108190119306573,
+      "mean": 1.3805994155472536,
+      "share_removed": 0.28225462211155905,
+      "median_bias": -0.03340475951428924,
+      "beats_pyiri": 45,
+      "beats_global_offset": 44
+     }
+    }
+   },
+   "F10.7 >= 200": {
+    "seen": {
+     "scored": 46,
+     "pyiri": {
+      "median": 1.8169919512751012,
+      "mean": 1.9734284142709415,
+      "share_removed": 0.0,
+      "median_bias": -1.216701987764666,
+      "beats_station_offset": 6,
+      "beats_station_lt_offset": 5,
+      "beats_model": 1
+     },
+     "station_offset": {
+      "median": 1.6625932010425417,
+      "mean": 1.7830547782191233,
+      "share_removed": 0.18970361833903787,
+      "median_bias": -1.0057298023893597,
+      "beats_pyiri": 40,
+      "beats_station_lt_offset": 7,
+      "beats_model": 0
+     },
+     "station_lt_offset": {
+      "median": 1.6307947887606442,
+      "mean": 1.7522547049666815,
+      "share_removed": 0.21923128388814334,
+      "median_bias": -1.0001906947426409,
+      "beats_pyiri": 41,
+      "beats_station_offset": 39,
+      "beats_model": 2
+     },
+     "model": {
+      "median": 1.1997708885674367,
+      "mean": 1.4235635151135941,
+      "share_removed": 0.5250985044714009,
+      "median_bias": -0.08456744764571901,
+      "beats_pyiri": 45,
+      "beats_station_offset": 46,
+      "beats_station_lt_offset": 44
+     }
+    },
+    "new site": {
+     "scored": 46,
+     "pyiri": {
+      "median": 1.8169919512751012,
+      "mean": 1.9734284142709415,
+      "share_removed": 0.0,
+      "median_bias": -1.216701987764666,
+      "beats_global_offset": 0,
+      "beats_model_new_site": 3
+     },
+     "global_offset": {
+      "median": 1.6692759078262793,
+      "mean": 1.845161451078632,
+      "share_removed": 0.1455445511328029,
+      "median_bias": -1.0120081154781182,
+      "beats_pyiri": 46,
+      "beats_model_new_site": 3
+     },
+     "model_new_site": {
+      "median": 1.2442183164355054,
+      "mean": 1.4687390626599737,
+      "share_removed": 0.5023118635569934,
+      "median_bias": -0.02780212514798873,
+      "beats_pyiri": 43,
+      "beats_global_offset": 43
+     }
+    }
+   },
+   "day": {
+    "seen": {
+     "scored": 47,
+     "pyiri": {
+      "median": 1.5287972018264813,
+      "mean": 1.6661926474727409,
+      "share_removed": 0.0,
+      "median_bias": -0.5171363831537561,
+      "beats_station_offset": 10,
+      "beats_station_lt_offset": 6,
+      "beats_model": 1
+     },
+     "station_offset": {
+      "median": 1.4471676498041839,
+      "mean": 1.5809027171787313,
+      "share_removed": 0.07198253013247868,
+      "median_bias": -0.33399454365464004,
+      "beats_pyiri": 37,
+      "beats_station_lt_offset": 6,
+      "beats_model": 2
+     },
+     "station_lt_offset": {
+      "median": 1.3885902845578368,
+      "mean": 1.5357089681059504,
+      "share_removed": 0.13144720259848808,
+      "median_bias": -0.04812756203552429,
+      "beats_pyiri": 41,
+      "beats_station_offset": 41,
+      "beats_model": 4
+     },
+     "model": {
+      "median": 1.1966001989668487,
+      "mean": 1.3918198468689162,
+      "share_removed": 0.3490713872745991,
+      "median_bias": 0.07563175878431139,
+      "beats_pyiri": 46,
+      "beats_station_offset": 45,
+      "beats_station_lt_offset": 43
+     }
+    },
+    "new site": {
+     "scored": 47,
+     "pyiri": {
+      "median": 1.5287972018264813,
+      "mean": 1.6661926474727409,
+      "share_removed": 0.0,
+      "median_bias": -0.5171363831537561,
+      "beats_global_offset": 4,
+      "beats_model_new_site": 6
+     },
+     "global_offset": {
+      "median": 1.4458875432664526,
+      "mean": 1.605770248361168,
+      "share_removed": 0.07307902614913775,
+      "median_bias": -0.31559453957461553,
+      "beats_pyiri": 43,
+      "beats_model_new_site": 9
+     },
+     "model_new_site": {
+      "median": 1.215743677851713,
+      "mean": 1.4308273401197977,
+      "share_removed": 0.3132503237910561,
+      "median_bias": 0.05388405533681751,
+      "beats_pyiri": 41,
+      "beats_global_offset": 38
+     }
+    }
+   },
+   "night": {
+    "seen": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.1437797748755072,
+      "mean": 1.5132162175381119,
+      "share_removed": 0.0,
+      "median_bias": -0.37444529495768397,
+      "beats_station_offset": 10,
+      "beats_station_lt_offset": 16,
+      "beats_model": 6
+     },
+     "station_offset": {
+      "median": 1.0720419511784571,
+      "mean": 1.4085230906812007,
+      "share_removed": 0.07519342636992382,
+      "median_bias": -0.1943423507969299,
+      "beats_pyiri": 38,
+      "beats_station_lt_offset": 26,
+      "beats_model": 6
+     },
+     "station_lt_offset": {
+      "median": 1.1240863105286563,
+      "mean": 1.4160535833526733,
+      "share_removed": 0.05154459975974485,
+      "median_bias": -0.3987526308029413,
+      "beats_pyiri": 32,
+      "beats_station_offset": 22,
+      "beats_model": 10
+     },
+     "model": {
+      "median": 1.0117675696739528,
+      "mean": 1.2966144347298005,
+      "share_removed": 0.3066786180003513,
+      "median_bias": -0.014165214417430603,
+      "beats_pyiri": 42,
+      "beats_station_offset": 42,
+      "beats_station_lt_offset": 38
+     }
+    },
+    "new site": {
+     "scored": 48,
+     "pyiri": {
+      "median": 1.1437797748755072,
+      "mean": 1.5132162175381119,
+      "share_removed": 0.0,
+      "median_bias": -0.37444529495768397,
+      "beats_global_offset": 12,
+      "beats_model_new_site": 7
+     },
+     "global_offset": {
+      "median": 1.1386499661577874,
+      "mean": 1.4633100695130912,
+      "share_removed": 0.08133401419297182,
+      "median_bias": -0.17055393459789484,
+      "beats_pyiri": 36,
+      "beats_model_new_site": 8
+     },
+     "model_new_site": {
+      "median": 1.0642020932991805,
+      "mean": 1.3386176541931878,
+      "share_removed": 0.2589249374240043,
+      "median_bias": -0.023829987799553365,
+      "beats_pyiri": 41,
+      "beats_global_offset": 40
+     }
+    }
+   },
+   "latitude low": {
+    "seen": {
+     "scored": 4,
+     "pyiri": {
+      "median": 2.5247751667724323,
+      "mean": 2.44196964390209,
+      "share_removed": 0.0,
+      "median_bias": -1.1505062959395251,
+      "beats_station_offset": 0,
+      "beats_station_lt_offset": 0,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 2.2860010255069914,
+      "mean": 2.252975510096012,
+      "share_removed": 0.17181228617554384,
+      "median_bias": -0.2891411141951932,
+      "beats_pyiri": 4,
+      "beats_station_lt_offset": 1,
+      "beats_model": 0
+     },
+     "station_lt_offset": {
+      "median": 2.154608900126441,
+      "mean": 2.15551730799302,
+      "share_removed": 0.2045803453476409,
+      "median_bias": -0.3256797170704008,
+      "beats_pyiri": 4,
+      "beats_station_offset": 3,
+      "beats_model": 1
+     },
+     "model": {
+      "median": 2.1559293065309246,
+      "mean": 2.125967575811322,
+      "share_removed": 0.2395752809642882,
+      "median_bias": -0.5759669906343812,
+      "beats_pyiri": 4,
+      "beats_station_offset": 4,
+      "beats_station_lt_offset": 3
+     }
+    },
+    "new site": {
+     "scored": 4,
+     "pyiri": {
+      "median": 2.5247751667724323,
+      "mean": 2.44196964390209,
+      "share_removed": 0.0,
+      "median_bias": -1.1505062959395251,
+      "beats_global_offset": 0,
+      "beats_model_new_site": 0
+     },
+     "global_offset": {
+      "median": 2.438217085015367,
+      "mean": 2.3644856113574058,
+      "share_removed": 0.06731744905589243,
+      "median_bias": -0.9318178984947513,
+      "beats_pyiri": 4,
+      "beats_model_new_site": 1
+     },
+     "model_new_site": {
+      "median": 2.178382285323682,
+      "mean": 2.2141420634667535,
+      "share_removed": 0.16867573905266048,
+      "median_bias": -0.5873687456937973,
+      "beats_pyiri": 4,
+      "beats_global_offset": 3
+     }
+    }
+   },
+   "latitude mid": {
+    "seen": {
+     "scored": 37,
+     "pyiri": {
+      "median": 1.3082915611566832,
+      "mean": 1.5700202490397448,
+      "share_removed": 0.0,
+      "median_bias": -0.4231551449189552,
+      "beats_station_offset": 5,
+      "beats_station_lt_offset": 1,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 1.2109576938356044,
+      "mean": 1.4715247243738736,
+      "share_removed": 0.0673965372069325,
+      "median_bias": -0.22683370481948217,
+      "beats_pyiri": 32,
+      "beats_station_lt_offset": 15,
+      "beats_model": 1
+     },
+     "station_lt_offset": {
+      "median": 1.204032980496748,
+      "mean": 1.446312623486866,
+      "share_removed": 0.08961919739766133,
+      "median_bias": -0.22640478027537908,
+      "beats_pyiri": 36,
+      "beats_station_offset": 22,
+      "beats_model": 3
+     },
+     "model": {
+      "median": 1.0543203487538106,
+      "mean": 1.2956765929914913,
+      "share_removed": 0.3108713529917254,
+      "median_bias": 0.050929504064015335,
+      "beats_pyiri": 37,
+      "beats_station_offset": 36,
+      "beats_station_lt_offset": 34
+     }
+    },
+    "new site": {
+     "scored": 37,
+     "pyiri": {
+      "median": 1.3082915611566832,
+      "mean": 1.5700202490397448,
+      "share_removed": 0.0,
+      "median_bias": -0.4231551449189552,
+      "beats_global_offset": 5,
+      "beats_model_new_site": 1
+     },
+     "global_offset": {
+      "median": 1.2607500306657717,
+      "mean": 1.5135224121226005,
+      "share_removed": 0.08184672808648696,
+      "median_bias": -0.20932655789676236,
+      "beats_pyiri": 32,
+      "beats_model_new_site": 1
+     },
+     "model_new_site": {
+      "median": 1.0656472023364854,
+      "mean": 1.324065498244861,
+      "share_removed": 0.3150734525161064,
+      "median_bias": 0.015953021695022926,
+      "beats_pyiri": 36,
+      "beats_global_offset": 36
+     }
+    }
+   },
+   "latitude high": {
+    "seen": {
+     "scored": 7,
+     "pyiri": {
+      "median": 1.4411376931626159,
+      "mean": 1.382301270399967,
+      "share_removed": 0.0,
+      "median_bias": -0.2290259532874542,
+      "beats_station_offset": 4,
+      "beats_station_lt_offset": 3,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 1.4656295036148566,
+      "mean": 1.4367588880900073,
+      "share_removed": -0.014092241323702792,
+      "median_bias": -0.46722425978459425,
+      "beats_pyiri": 3,
+      "beats_station_lt_offset": 2,
+      "beats_model": 0
+     },
+     "station_lt_offset": {
+      "median": 1.3914324198161985,
+      "mean": 1.421521018084286,
+      "share_removed": 0.051296372883249064,
+      "median_bias": -0.4669250485640246,
+      "beats_pyiri": 4,
+      "beats_station_offset": 5,
+      "beats_model": 0
+     },
+     "model": {
+      "median": 1.2406040161020981,
+      "mean": 1.2392845042629699,
+      "share_removed": 0.14301873839729096,
+      "median_bias": -0.08700013637519773,
+      "beats_pyiri": 7,
+      "beats_station_offset": 7,
+      "beats_station_lt_offset": 7
+     }
+    },
+    "new site": {
+     "scored": 7,
+     "pyiri": {
+      "median": 1.4411376931626159,
+      "mean": 1.382301270399967,
+      "share_removed": 0.0,
+      "median_bias": -0.2290259532874542,
+      "beats_global_offset": 1,
+      "beats_model_new_site": 2
+     },
+     "global_offset": {
+      "median": 1.390182286146027,
+      "mean": 1.3465754889045327,
+      "share_removed": 0.029493272841733198,
+      "median_bias": -0.01033755584259889,
+      "beats_pyiri": 6,
+      "beats_model_new_site": 2
+     },
+     "model_new_site": {
+      "median": 1.2806581604650307,
+      "mean": 1.3035839893958436,
+      "share_removed": 0.11231109552707474,
+      "median_bias": -0.03530081018059031,
+      "beats_pyiri": 5,
+      "beats_global_offset": 5
+     }
+    }
+   },
+   "polar cap": {
+    "seen": {
+     "scored": 2,
+     "pyiri": {
+      "median": 1.3373549531858862,
+      "mean": 1.3373549531858862,
+      "share_removed": 0.0,
+      "median_bias": -0.1649234895927872,
+      "beats_station_offset": 2,
+      "beats_station_lt_offset": 2,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 1.660275094692408,
+      "mean": 1.660275094692408,
+      "share_removed": -0.5955140699798349,
+      "median_bias": -0.9467428877841386,
+      "beats_pyiri": 0,
+      "beats_station_lt_offset": 1,
+      "beats_model": 0
+     },
+     "station_lt_offset": {
+      "median": 1.6659500212648517,
+      "mean": 1.6659500212648517,
+      "share_removed": -0.6204776213996329,
+      "median_bias": -0.9508229284822931,
+      "beats_pyiri": 0,
+      "beats_station_offset": 1,
+      "beats_model": 0
+     },
+     "model": {
+      "median": 1.3052651272909908,
+      "mean": 1.3052651272909908,
+      "share_removed": 0.04907134508772526,
+      "median_bias": -0.0940340559388167,
+      "beats_pyiri": 2,
+      "beats_station_offset": 2,
+      "beats_station_lt_offset": 2
+     }
+    },
+    "new site": {
+     "scored": 2,
+     "pyiri": {
+      "median": 1.3373549531858862,
+      "mean": 1.3373549531858862,
+      "share_removed": 0.0,
+      "median_bias": -0.1649234895927872,
+      "beats_global_offset": 0,
+      "beats_model_new_site": 2
+     },
+     "global_offset": {
+      "median": 1.327595825231092,
+      "mean": 1.327595825231092,
+      "share_removed": 0.01383093613245584,
+      "median_bias": 0.03982334578301806,
+      "beats_pyiri": 2,
+      "beats_model_new_site": 2
+     },
+     "model_new_site": {
+      "median": 1.448730568238228,
+      "mean": 1.448730568238228,
+      "share_removed": -0.17025272851181428,
+      "median_bias": -0.24721463369661362,
+      "beats_pyiri": 0,
+      "beats_global_offset": 0
+     }
+    }
+   },
+   "new site, under 500 km": {
+    "new site": {
+     "scored": 16,
+     "pyiri": {
+      "median": 1.414332067138694,
+      "mean": 1.4688483167677826,
+      "share_removed": 0.0,
+      "median_bias": -0.6396907035511271,
+      "beats_global_offset": 0,
+      "beats_model_new_site": 1
+     },
+     "global_offset": {
+      "median": 1.3228599040492406,
+      "mean": 1.386810075414282,
+      "share_removed": 0.11703379341526549,
+      "median_bias": -0.4397467945894423,
+      "beats_pyiri": 16,
+      "beats_model_new_site": 1
+     },
+     "model_new_site": {
+      "median": 1.0360447063510572,
+      "mean": 1.2080335308298162,
+      "share_removed": 0.4061749168624284,
+      "median_bias": -0.12246973178921514,
+      "beats_pyiri": 15,
+      "beats_global_offset": 15
+     }
+    }
+   },
+   "new site, 500-1500 km": {
+    "new site": {
+     "scored": 23,
+     "pyiri": {
+      "median": 1.2874081037090337,
+      "mean": 1.5971483952084506,
+      "share_removed": 0.0,
+      "median_bias": -0.3787860674984202,
+      "beats_global_offset": 4,
+      "beats_model_new_site": 0
+     },
+     "global_offset": {
+      "median": 1.2131613761737574,
+      "mean": 1.5499251031488046,
+      "share_removed": 0.06552514644235041,
+      "median_bias": -0.17724422391927105,
+      "beats_pyiri": 19,
+      "beats_model_new_site": 0
+     },
+     "model_new_site": {
+      "median": 1.0663075409860872,
+      "mean": 1.377158617608263,
+      "share_removed": 0.2664935332830737,
+      "median_bias": 0.0184986251942781,
+      "beats_pyiri": 23,
+      "beats_global_offset": 23
+     }
+    }
+   },
+   "new site, over 1500 km": {
+    "new site": {
+     "scored": 9,
+     "pyiri": {
+      "median": 1.9257430477885538,
+      "mean": 1.9220833916444218,
+      "share_removed": 0.0,
+      "median_bias": -0.2762276931320531,
+      "beats_global_offset": 2,
+      "beats_model_new_site": 2
+     },
+     "global_offset": {
+      "median": 1.9006706309311139,
+      "mean": 1.8941179485829491,
+      "share_removed": 0.016561552436426763,
+      "median_bias": -0.07316788900511713,
+      "beats_pyiri": 7,
+      "beats_model_new_site": 3
+     },
+     "model_new_site": {
+      "median": 1.7099329578885163,
+      "mean": 1.7743216573811849,
+      "share_removed": 0.12278907212682066,
+      "median_bias": 0.3409277795559721,
+      "beats_pyiri": 7,
+      "beats_global_offset": 6
+     }
+    }
+   }
+  },
+  "hmF2": {
+   "all": {
+    "seen": {
+     "scored": 46,
+     "pyiri": {
+      "median": 32.11509779534914,
+      "mean": 37.14381068685729,
+      "share_removed": 0.0,
+      "median_bias": -2.6462684612824314,
+      "beats_station_offset": 14,
+      "beats_station_lt_offset": 7,
+      "beats_model": 5
+     },
+     "station_offset": {
+      "median": 31.866657210955694,
+      "mean": 36.11656267135013,
+      "share_removed": 0.014113806682222008,
+      "median_bias": -3.0757082341217723,
+      "beats_pyiri": 32,
+      "beats_station_lt_offset": 6,
+      "beats_model": 7
+     },
+     "station_lt_offset": {
+      "median": 31.20346689435801,
+      "mean": 34.95136716683735,
+      "share_removed": 0.07950766883933252,
+      "median_bias": -3.7359702541780733,
+      "beats_pyiri": 39,
+      "beats_station_offset": 40,
+      "beats_model": 14
+     },
+     "model": {
+      "median": 29.633066051736286,
+      "mean": 34.23028136118936,
+      "share_removed": 0.15754182937811717,
+      "median_bias": 0.2084176091465998,
+      "beats_pyiri": 41,
+      "beats_station_offset": 39,
+      "beats_station_lt_offset": 32
+     }
+    },
+    "new site": {
+     "scored": 46,
+     "pyiri": {
+      "median": 32.11509779534914,
+      "mean": 37.14381068685729,
+      "share_removed": 0.0,
+      "median_bias": -2.6462684612824314,
+      "beats_global_offset": 25,
+      "beats_model_new_site": 10
+     },
+     "global_offset": {
+      "median": 32.88695768274543,
+      "mean": 37.33911848041075,
+      "share_removed": -0.01737439281745845,
+      "median_bias": -5.08288603709261,
+      "beats_pyiri": 21,
+      "beats_model_new_site": 11
+     },
+     "model_new_site": {
+      "median": 30.72721625732733,
+      "mean": 35.43800065947592,
+      "share_removed": 0.1260616802133343,
+      "median_bias": -0.7583006602574579,
+      "beats_pyiri": 36,
+      "beats_global_offset": 35
+     }
+    }
+   },
+   "2023": {
+    "seen": {
+     "scored": 46,
+     "pyiri": {
+      "median": 32.568836920758855,
+      "mean": 36.79434253525287,
+      "share_removed": 0.0,
+      "median_bias": -2.8109549067529045,
+      "beats_station_offset": 14,
+      "beats_station_lt_offset": 6,
+      "beats_model": 5
+     },
+     "station_offset": {
+      "median": 32.26804792425947,
+      "mean": 35.89439006744124,
+      "share_removed": 0.013648225154645754,
+      "median_bias": -2.293952519159049,
+      "beats_pyiri": 32,
+      "beats_station_lt_offset": 5,
+      "beats_model": 8
+     },
+     "station_lt_offset": {
+      "median": 31.8299877860943,
+      "mean": 34.61717709097135,
+      "share_removed": 0.07738860542387438,
+      "median_bias": -2.5141501125244954,
+      "beats_pyiri": 40,
+      "beats_station_offset": 41,
+      "beats_model": 13
+     },
+     "model": {
+      "median": 29.096388476516132,
+      "mean": 33.68458227443477,
+      "share_removed": 0.16762140766139821,
+      "median_bias": -0.6991992863280402,
+      "beats_pyiri": 41,
+      "beats_station_offset": 38,
+      "beats_station_lt_offset": 33
+     }
+    },
+    "new site": {
+     "scored": 46,
+     "pyiri": {
+      "median": 32.568836920758855,
+      "mean": 36.79434253525287,
+      "share_removed": 0.0,
+      "median_bias": -2.8109549067529045,
+      "beats_global_offset": 25,
+      "beats_model_new_site": 8
+     },
+     "global_offset": {
+      "median": 32.99554203431313,
+      "mean": 36.99871700428497,
+      "share_removed": -0.017766807112070904,
+      "median_bias": -5.257834548449021,
+      "beats_pyiri": 21,
+      "beats_model_new_site": 10
+     },
+     "model_new_site": {
+      "median": 30.61233990610917,
+      "mean": 34.90467058943031,
+      "share_removed": 0.1438087276337378,
+      "median_bias": -1.6219594889397242,
+      "beats_pyiri": 38,
+      "beats_global_offset": 36
+     }
+    }
+   },
+   "2024": {
+    "seen": {
+     "scored": 39,
+     "pyiri": {
+      "median": 31.51898870518016,
+      "mean": 36.07118327218979,
+      "share_removed": 0.0,
+      "median_bias": -3.8820472691825554,
+      "beats_station_offset": 10,
+      "beats_station_lt_offset": 10,
+      "beats_model": 17
+     },
+     "station_offset": {
+      "median": 31.515511144458983,
+      "mean": 35.086299924889246,
+      "share_removed": 0.031192991025937866,
+      "median_bias": -1.0898829516698814,
+      "beats_pyiri": 29,
+      "beats_station_lt_offset": 9,
+      "beats_model": 16
+     },
+     "station_lt_offset": {
+      "median": 30.668271582842774,
+      "mean": 34.33822244817246,
+      "share_removed": 0.07795717429665538,
+      "median_bias": -1.532686763736416,
+      "beats_pyiri": 29,
+      "beats_station_offset": 30,
+      "beats_model": 20
+     },
+     "model": {
+      "median": 32.057243839113205,
+      "mean": 34.627662320050426,
+      "share_removed": 0.0784490021312425,
+      "median_bias": 3.3121775177135406,
+      "beats_pyiri": 22,
+      "beats_station_offset": 23,
+      "beats_station_lt_offset": 19
+     }
+    },
+    "new site": {
+     "scored": 39,
+     "pyiri": {
+      "median": 31.51898870518016,
+      "mean": 36.07118327218979,
+      "share_removed": 0.0,
+      "median_bias": -3.8820472691825554,
+      "beats_global_offset": 24,
+      "beats_model_new_site": 19
+     },
+     "global_offset": {
+      "median": 31.82676715299926,
+      "mean": 36.2898356683555,
+      "share_removed": -0.019625068375475063,
+      "median_bias": -5.879349403983965,
+      "beats_pyiri": 15,
+      "beats_model_new_site": 17
+     },
+     "model_new_site": {
+      "median": 32.80929476950739,
+      "mean": 35.80099742929843,
+      "share_removed": 0.037546491408665505,
+      "median_bias": 1.5447618500114921,
+      "beats_pyiri": 20,
+      "beats_global_offset": 22
+     }
+    }
+   },
+   "quiet": {
+    "seen": {
+     "scored": 46,
+     "pyiri": {
+      "median": 30.72131250534038,
+      "mean": 35.331447880878635,
+      "share_removed": 0.0,
+      "median_bias": -3.679087566539059,
+      "beats_station_offset": 14,
+      "beats_station_lt_offset": 7,
+      "beats_model": 8
+     },
+     "station_offset": {
+      "median": 30.319149659621857,
+      "mean": 34.332178465429614,
+      "share_removed": 0.020288870990630425,
+      "median_bias": -2.972646268213728,
+      "beats_pyiri": 32,
+      "beats_station_lt_offset": 6,
+      "beats_model": 13
+     },
+     "station_lt_offset": {
+      "median": 29.75112601859658,
+      "mean": 33.25660361990327,
+      "share_removed": 0.0870534961114971,
+      "median_bias": -3.9073432569641198,
+      "beats_pyiri": 39,
+      "beats_station_offset": 40,
+      "beats_model": 16
+     },
+     "model": {
+      "median": 28.854012344909023,
+      "mean": 32.97543384180292,
+      "share_removed": 0.14965928543157347,
+      "median_bias": 0.35426618342030874,
+      "beats_pyiri": 38,
+      "beats_station_offset": 33,
+      "beats_station_lt_offset": 30
+     }
+    },
+    "new site": {
+     "scored": 46,
+     "pyiri": {
+      "median": 30.72131250534038,
+      "mean": 35.331447880878635,
+      "share_removed": 0.0,
+      "median_bias": -3.679087566539059,
+      "beats_global_offset": 26,
+      "beats_model_new_site": 12
+     },
+     "global_offset": {
+      "median": 31.26883785726023,
+      "mean": 35.5770905634992,
+      "share_removed": -0.02235874299895213,
+      "median_bias": -5.903587734795096,
+      "beats_pyiri": 20,
+      "beats_model_new_site": 13
+     },
+     "model_new_site": {
+      "median": 30.224120811480873,
+      "mean": 34.26753615492186,
+      "share_removed": 0.09690422563313761,
+      "median_bias": -0.7974767175395148,
+      "beats_pyiri": 34,
+      "beats_global_offset": 33
+     }
+    }
+   },
+   "storms": {
+    "seen": {
+     "scored": 45,
+     "pyiri": {
+      "median": 36.373356910546775,
+      "mean": 41.236080832080305,
+      "share_removed": 0.0,
+      "median_bias": -0.05085922055816247,
+      "beats_station_offset": 19,
+      "beats_station_lt_offset": 8,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 36.9106715897575,
+      "mean": 40.550336382911354,
+      "share_removed": 0.008054977646982597,
+      "median_bias": -1.933531699525831,
+      "beats_pyiri": 26,
+      "beats_station_lt_offset": 8,
+      "beats_model": 1
+     },
+     "station_lt_offset": {
+      "median": 35.41771157507886,
+      "mean": 39.18568026985738,
+      "share_removed": 0.08095015604161326,
+      "median_bias": -1.8511710268029677,
+      "beats_pyiri": 37,
+      "beats_station_offset": 37,
+      "beats_model": 8
+     },
+     "model": {
+      "median": 32.406127715281706,
+      "mean": 36.87789904691068,
+      "share_removed": 0.1972082233520278,
+      "median_bias": -1.6373077827752904,
+      "beats_pyiri": 45,
+      "beats_station_offset": 44,
+      "beats_station_lt_offset": 37
+     }
+    },
+    "new site": {
+     "scored": 45,
+     "pyiri": {
+      "median": 36.373356910546775,
+      "mean": 41.236080832080305,
+      "share_removed": 0.0,
+      "median_bias": -0.05085922055816247,
+      "beats_global_offset": 25,
+      "beats_model_new_site": 4
+     },
+     "global_offset": {
+      "median": 37.21285374698378,
+      "mean": 41.36049063118107,
+      "share_removed": -0.002592853415740004,
+      "median_bias": -2.4874767963686284,
+      "beats_pyiri": 20,
+      "beats_model_new_site": 3
+     },
+     "model_new_site": {
+      "median": 33.35958032773916,
+      "mean": 37.914205701317286,
+      "share_removed": 0.16817098345449277,
+      "median_bias": -3.220510950742864,
+      "beats_pyiri": 41,
+      "beats_global_offset": 42
+     }
+    }
+   },
+   "storms, day before peak": {
+    "seen": {
+     "scored": 45,
+     "pyiri": {
+      "median": 36.81403894466145,
+      "mean": 40.73567729171814,
+      "share_removed": 0.0,
+      "median_bias": 0.527815443683951,
+      "beats_station_offset": 18,
+      "beats_station_lt_offset": 10,
+      "beats_model": 1
+     },
+     "station_offset": {
+      "median": 35.7505475389583,
+      "mean": 40.045029008466315,
+      "share_removed": 0.009197052813500584,
+      "median_bias": 0.13931656887836652,
+      "beats_pyiri": 27,
+      "beats_station_lt_offset": 6,
+      "beats_model": 4
+     },
+     "station_lt_offset": {
+      "median": 35.08936709328649,
+      "mean": 38.9575381234736,
+      "share_removed": 0.07017074418931357,
+      "median_bias": -0.7438763977328056,
+      "beats_pyiri": 35,
+      "beats_station_offset": 39,
+      "beats_model": 7
+     },
+     "model": {
+      "median": 32.300928870731056,
+      "mean": 35.987022634460345,
+      "share_removed": 0.23893750519088974,
+      "median_bias": 2.1322523869617642,
+      "beats_pyiri": 44,
+      "beats_station_offset": 41,
+      "beats_station_lt_offset": 38
+     }
+    },
+    "new site": {
+     "scored": 45,
+     "pyiri": {
+      "median": 36.81403894466145,
+      "mean": 40.73567729171814,
+      "share_removed": 0.0,
+      "median_bias": 0.527815443683951,
+      "beats_global_offset": 24,
+      "beats_model_new_site": 4
+     },
+     "global_offset": {
+      "median": 36.49608237576105,
+      "mean": 40.81744814127967,
+      "share_removed": -0.0011236953402611327,
+      "median_bias": -1.228217676102959,
+      "beats_pyiri": 21,
+      "beats_model_new_site": 4
+     },
+     "model_new_site": {
+      "median": 33.0565188195749,
+      "mean": 37.130212670448074,
+      "share_removed": 0.1654412111709168,
+      "median_bias": 1.8261606685001135,
+      "beats_pyiri": 41,
+      "beats_global_offset": 41
+     }
+    }
+   },
+   "storms, first day": {
+    "seen": {
+     "scored": 45,
+     "pyiri": {
+      "median": 44.33220157373234,
+      "mean": 49.26426104703882,
+      "share_removed": 0.0,
+      "median_bias": 4.821762249742677,
+      "beats_station_offset": 20,
+      "beats_station_lt_offset": 10,
+      "beats_model": 3
+     },
+     "station_offset": {
+      "median": 44.2713040628988,
+      "mean": 48.55686063245691,
+      "share_removed": 0.0024976984572375738,
+      "median_bias": 5.52859657728145,
+      "beats_pyiri": 25,
+      "beats_station_lt_offset": 13,
+      "beats_model": 2
+     },
+     "station_lt_offset": {
+      "median": 42.985851204295706,
+      "mean": 47.00094996774104,
+      "share_removed": 0.08688604250775778,
+      "median_bias": 5.672979456987477,
+      "beats_pyiri": 35,
+      "beats_station_offset": 32,
+      "beats_model": 7
+     },
+     "model": {
+      "median": 38.54218710955313,
+      "mean": 43.32723806896074,
+      "share_removed": 0.24196537045195143,
+      "median_bias": -2.512152053958582,
+      "beats_pyiri": 42,
+      "beats_station_offset": 43,
+      "beats_station_lt_offset": 38
+     }
+    },
+    "new site": {
+     "scored": 45,
+     "pyiri": {
+      "median": 44.33220157373234,
+      "mean": 49.26426104703882,
+      "share_removed": 0.0,
+      "median_bias": 4.821762249742677,
+      "beats_global_offset": 17,
+      "beats_model_new_site": 5
+     },
+     "global_offset": {
+      "median": 44.1476956332589,
+      "mean": 49.061876494712585,
+      "share_removed": 0.011107147146537821,
+      "median_bias": 2.3851446739322726,
+      "beats_pyiri": 28,
+      "beats_model_new_site": 5
+     },
+     "model_new_site": {
+      "median": 39.33522411444075,
+      "mean": 44.05493891746698,
+      "share_removed": 0.22296011937569016,
+      "median_bias": -1.7296780052658767,
+      "beats_pyiri": 40,
+      "beats_global_offset": 40
+     }
+    }
+   },
+   "storms, recovery": {
+    "seen": {
+     "scored": 45,
+     "pyiri": {
+      "median": 33.21946502130331,
+      "mean": 37.155852207719924,
+      "share_removed": 0.0,
+      "median_bias": -4.149551664079938,
+      "beats_station_offset": 17,
+      "beats_station_lt_offset": 10,
+      "beats_model": 2
+     },
+     "station_offset": {
+      "median": 33.06487338203254,
+      "mean": 36.48276642927638,
+      "share_removed": 0.00920216747765834,
+      "median_bias": -5.204456234277354,
+      "beats_pyiri": 28,
+      "beats_station_lt_offset": 5,
+      "beats_model": 5
+     },
+     "station_lt_offset": {
+      "median": 31.73814106971563,
+      "mean": 35.08362539676484,
+      "share_removed": 0.09109507289112262,
+      "median_bias": -5.443390449711377,
+      "beats_pyiri": 35,
+      "beats_station_offset": 40,
+      "beats_model": 15
+     },
+     "model": {
+      "median": 29.998890281114623,
+      "mean": 33.932251229898334,
+      "share_removed": 0.16216286150510162,
+      "median_bias": -3.668905240031365,
+      "beats_pyiri": 43,
+      "beats_station_offset": 40,
+      "beats_station_lt_offset": 30
+     }
+    },
+    "new site": {
+     "scored": 45,
+     "pyiri": {
+      "median": 33.21946502130331,
+      "mean": 37.155852207719924,
+      "share_removed": 0.0,
+      "median_bias": -4.149551664079938,
+      "beats_global_offset": 32,
+      "beats_model_new_site": 8
+     },
+     "global_offset": {
+      "median": 33.7816125985414,
+      "mean": 37.51120992331267,
+      "share_removed": -0.027003540643142365,
+      "median_bias": -6.586169239890098,
+      "beats_pyiri": 13,
+      "beats_model_new_site": 7
+     },
+     "model_new_site": {
+      "median": 30.0437811158596,
+      "mean": 35.09975102245219,
+      "share_removed": 0.11860723748858082,
+      "median_bias": -4.6503412466376055,
+      "beats_pyiri": 37,
+      "beats_global_offset": 38
+     }
+    }
+   },
+   "largest storm 2024-05-11": {
+    "seen": {
+     "scored": 16,
+     "pyiri": {
+      "median": 65.83837635948501,
+      "mean": 68.58107754236063,
+      "share_removed": 0.0,
+      "median_bias": -24.78416301670359,
+      "beats_station_offset": 6,
+      "beats_station_lt_offset": 4,
+      "beats_model": 6
+     },
+     "station_offset": {
+      "median": 65.17352236257213,
+      "mean": 67.3651224299398,
+      "share_removed": 0.02894669668684885,
+      "median_bias": -30.337777577985065,
+      "beats_pyiri": 10,
+      "beats_station_lt_offset": 3,
+      "beats_model": 5
+     },
+     "station_lt_offset": {
+      "median": 63.88213634856734,
+      "mean": 65.70466366329106,
+      "share_removed": 0.07521140356897027,
+      "median_bias": -28.353270594101055,
+      "beats_pyiri": 12,
+      "beats_station_offset": 13,
+      "beats_model": 8
+     },
+     "model": {
+      "median": 59.23667799850766,
+      "mean": 65.07296267716113,
+      "share_removed": 0.15360206440258334,
+      "median_bias": -25.835683593179706,
+      "beats_pyiri": 10,
+      "beats_station_offset": 11,
+      "beats_station_lt_offset": 8
+     }
+    },
+    "new site": {
+     "scored": 16,
+     "pyiri": {
+      "median": 65.83837635948501,
+      "mean": 68.58107754236063,
+      "share_removed": 0.0,
+      "median_bias": -24.78416301670359,
+      "beats_global_offset": 14,
+      "beats_model_new_site": 5
+     },
+     "global_offset": {
+      "median": 66.56302118656686,
+      "mean": 69.63238237092844,
+      "share_removed": -0.030616993526282332,
+      "median_bias": -26.78900546445582,
+      "beats_pyiri": 2,
+      "beats_model_new_site": 5
+     },
+     "model_new_site": {
+      "median": 59.25888764750002,
+      "mean": 65.32950696619699,
+      "share_removed": 0.054412491494905624,
+      "median_bias": -24.141617783336287,
+      "beats_pyiri": 11,
+      "beats_global_offset": 11
+     }
+    }
+   },
+   "F10.7 < 150": {
+    "seen": {
+     "scored": 45,
+     "pyiri": {
+      "median": 29.44440760562517,
+      "mean": 33.744287790024046,
+      "share_removed": 0.0,
+      "median_bias": 3.0259164208324303,
+      "beats_station_offset": 21,
+      "beats_station_lt_offset": 13,
+      "beats_model": 9
+     },
+     "station_offset": {
+      "median": 29.371595098500936,
+      "mean": 33.108459103954935,
+      "share_removed": 0.005821728196718556,
+      "median_bias": 4.3922652317234006,
+      "beats_pyiri": 24,
+      "beats_station_lt_offset": 6,
+      "beats_model": 11
+     },
+     "station_lt_offset": {
+      "median": 28.639544787052888,
+      "mean": 31.83551418295316,
+      "share_removed": 0.06582106653464814,
+      "median_bias": 4.085318912311947,
+      "beats_pyiri": 32,
+      "beats_station_offset": 39,
+      "beats_model": 21
+     },
+     "model": {
+      "median": 28.61822435246941,
+      "mean": 31.102080797819802,
+      "share_removed": 0.14368919536964242,
+      "median_bias": -1.504038625726333,
+      "beats_pyiri": 36,
+      "beats_station_offset": 34,
+      "beats_station_lt_offset": 24
+     }
+    },
+    "new site": {
+     "scored": 45,
+     "pyiri": {
+      "median": 29.44440760562517,
+      "mean": 33.744287790024046,
+      "share_removed": 0.0,
+      "median_bias": 3.0259164208324303,
+      "beats_global_offset": 19,
+      "beats_model_new_site": 12
+     },
+     "global_offset": {
+      "median": 28.892665459253447,
+      "mean": 33.624184230881376,
+      "share_removed": 0.009299673111144102,
+      "median_bias": 0.5892988450219632,
+      "beats_pyiri": 26,
+      "beats_model_new_site": 11
+     },
+     "model_new_site": {
+      "median": 28.78620261374273,
+      "mean": 32.29376314721485,
+      "share_removed": 0.1123983327306124,
+      "median_bias": -2.565787086288473,
+      "beats_pyiri": 33,
+      "beats_global_offset": 34
+     }
+    }
+   },
+   "F10.7 150-200": {
+    "seen": {
+     "scored": 46,
+     "pyiri": {
+      "median": 32.75523499584337,
+      "mean": 37.315091502460106,
+      "share_removed": 0.0,
+      "median_bias": -4.9610008473477425,
+      "beats_station_offset": 17,
+      "beats_station_lt_offset": 6,
+      "beats_model": 5
+     },
+     "station_offset": {
+      "median": 32.8178006228405,
+      "mean": 36.2878019396598,
+      "share_removed": 0.015763379086772444,
+      "median_bias": -5.339362269882779,
+      "beats_pyiri": 29,
+      "beats_station_lt_offset": 8,
+      "beats_model": 8
+     },
+     "station_lt_offset": {
+      "median": 32.48407280476843,
+      "mean": 35.193820466287846,
+      "share_removed": 0.0833436832318053,
+      "median_bias": -4.753281756196895,
+      "beats_pyiri": 40,
+      "beats_station_offset": 38,
+      "beats_model": 15
+     },
+     "model": {
+      "median": 29.643899093193962,
+      "mean": 34.1262228057582,
+      "share_removed": 0.16697905129514368,
+      "median_bias": -0.3218561783276596,
+      "beats_pyiri": 41,
+      "beats_station_offset": 38,
+      "beats_station_lt_offset": 31
+     }
+    },
+    "new site": {
+     "scored": 46,
+     "pyiri": {
+      "median": 32.75523499584337,
+      "mean": 37.315091502460106,
+      "share_removed": 0.0,
+      "median_bias": -4.9610008473477425,
+      "beats_global_offset": 29,
+      "beats_model_new_site": 12
+     },
+     "global_offset": {
+      "median": 33.66949684814742,
+      "mean": 37.64517554619592,
+      "share_removed": -0.023098933874359573,
+      "median_bias": -7.49442059250182,
+      "beats_pyiri": 17,
+      "beats_model_new_site": 10
+     },
+     "model_new_site": {
+      "median": 30.25692310963288,
+      "mean": 35.313947562404685,
+      "share_removed": 0.14368486675282438,
+      "median_bias": -1.105038657945523,
+      "beats_pyiri": 34,
+      "beats_global_offset": 36
+     }
+    }
+   },
+   "F10.7 >= 200": {
+    "seen": {
+     "scored": 44,
+     "pyiri": {
+      "median": 37.62717935279089,
+      "mean": 41.392104799551184,
+      "share_removed": 0.0,
+      "median_bias": -6.306843697555008,
+      "beats_station_offset": 22,
+      "beats_station_lt_offset": 15,
+      "beats_model": 13
+     },
+     "station_offset": {
+      "median": 36.78129115380103,
+      "mean": 41.42557183927423,
+      "share_removed": -0.0039380297868968905,
+      "median_bias": -11.467699163835544,
+      "beats_pyiri": 22,
+      "beats_station_lt_offset": 7,
+      "beats_model": 9
+     },
+     "station_lt_offset": {
+      "median": 36.60814831793499,
+      "mean": 40.32021182045947,
+      "share_removed": 0.05016942769943927,
+      "median_bias": -10.854002179539982,
+      "beats_pyiri": 29,
+      "beats_station_offset": 37,
+      "beats_model": 11
+     },
+     "model": {
+      "median": 35.41969580729862,
+      "mean": 38.75386250109892,
+      "share_removed": 0.10065918716182154,
+      "median_bias": 0.952743793389285,
+      "beats_pyiri": 31,
+      "beats_station_offset": 35,
+      "beats_station_lt_offset": 33
+     }
+    },
+    "new site": {
+     "scored": 44,
+     "pyiri": {
+      "median": 37.62717935279089,
+      "mean": 41.392104799551184,
+      "share_removed": 0.0,
+      "median_bias": -6.306843697555008,
+      "beats_global_offset": 38,
+      "beats_model_new_site": 22
+     },
+     "global_offset": {
+      "median": 38.378050886679375,
+      "mean": 41.94753958237413,
+      "share_removed": -0.030764809918647273,
+      "median_bias": -8.992351654689614,
+      "beats_pyiri": 6,
+      "beats_model_new_site": 20
+     },
+     "model_new_site": {
+      "median": 36.9407281566548,
+      "mean": 40.245387647334915,
+      "share_removed": 0.004324712434604083,
+      "median_bias": 3.2671598192821762,
+      "beats_pyiri": 22,
+      "beats_global_offset": 24
+     }
+    }
+   },
+   "day": {
+    "seen": {
+     "scored": 45,
+     "pyiri": {
+      "median": 32.34844746062999,
+      "mean": 34.73321480868594,
+      "share_removed": 0.0,
+      "median_bias": -3.251696899562206,
+      "beats_station_offset": 11,
+      "beats_station_lt_offset": 9,
+      "beats_model": 10
+     },
+     "station_offset": {
+      "median": 29.937770563080296,
+      "mean": 33.30339552982189,
+      "share_removed": 0.061073005986648665,
+      "median_bias": -3.2684760075790216,
+      "beats_pyiri": 34,
+      "beats_station_lt_offset": 13,
+      "beats_model": 19
+     },
+     "station_lt_offset": {
+      "median": 28.18689892925601,
+      "mean": 31.622057946877394,
+      "share_removed": 0.13790912177408687,
+      "median_bias": -3.1684428541509715,
+      "beats_pyiri": 36,
+      "beats_station_offset": 32,
+      "beats_model": 25
+     },
+     "model": {
+      "median": 29.301044083406325,
+      "mean": 32.26897229829379,
+      "share_removed": 0.12409532465145567,
+      "median_bias": 1.7015786738319225,
+      "beats_pyiri": 35,
+      "beats_station_offset": 26,
+      "beats_station_lt_offset": 20
+     }
+    },
+    "new site": {
+     "scored": 45,
+     "pyiri": {
+      "median": 32.34844746062999,
+      "mean": 34.73321480868594,
+      "share_removed": 0.0,
+      "median_bias": -3.251696899562206,
+      "beats_global_offset": 25,
+      "beats_model_new_site": 17
+     },
+     "global_offset": {
+      "median": 32.98713981772016,
+      "mean": 35.119175917572115,
+      "share_removed": -0.018512766126009828,
+      "median_bias": -5.248999034363623,
+      "beats_pyiri": 20,
+      "beats_model_new_site": 15
+     },
+     "model_new_site": {
+      "median": 30.162609254886455,
+      "mean": 33.73949502605482,
+      "share_removed": 0.07568928836365008,
+      "median_bias": 1.8607498620939356,
+      "beats_pyiri": 28,
+      "beats_global_offset": 30
+     }
+    }
+   },
+   "night": {
+    "seen": {
+     "scored": 45,
+     "pyiri": {
+      "median": 35.10000191144623,
+      "mean": 39.37252637716905,
+      "share_removed": 0.0,
+      "median_bias": -2.619546065045509,
+      "beats_station_offset": 21,
+      "beats_station_lt_offset": 16,
+      "beats_model": 4
+     },
+     "station_offset": {
+      "median": 35.19715077852489,
+      "mean": 39.41479580512222,
+      "share_removed": 0.002188745299403383,
+      "median_bias": -1.225689586600181,
+      "beats_pyiri": 24,
+      "beats_station_lt_offset": 20,
+      "beats_model": 7
+     },
+     "station_lt_offset": {
+      "median": 35.687060607692175,
+      "mean": 38.773924287671164,
+      "share_removed": 0.03950238219988811,
+      "median_bias": -2.9458371524591973,
+      "beats_pyiri": 29,
+      "beats_station_offset": 25,
+      "beats_model": 7
+     },
+     "model": {
+      "median": 33.39561723009892,
+      "mean": 36.287110229184016,
+      "share_removed": 0.16195743886596325,
+      "median_bias": 3.1673614597693702,
+      "beats_pyiri": 41,
+      "beats_station_offset": 38,
+      "beats_station_lt_offset": 38
+     }
+    },
+    "new site": {
+     "scored": 45,
+     "pyiri": {
+      "median": 35.10000191144623,
+      "mean": 39.37252637716905,
+      "share_removed": 0.0,
+      "median_bias": -2.619546065045509,
+      "beats_global_offset": 25,
+      "beats_model_new_site": 8
+     },
+     "global_offset": {
+      "median": 35.40995410568672,
+      "mean": 39.5303940952818,
+      "share_removed": -0.009070032325671828,
+      "median_bias": -4.631928825749007,
+      "beats_pyiri": 20,
+      "beats_model_new_site": 9
+     },
+     "model_new_site": {
+      "median": 34.002501649476095,
+      "mean": 37.52583758985947,
+      "share_removed": 0.11354644994422836,
+      "median_bias": 1.228033119281343,
+      "beats_pyiri": 37,
+      "beats_global_offset": 36
+     }
+    }
+   },
+   "latitude low": {
+    "seen": {
+     "scored": 3,
+     "pyiri": {
+      "median": 39.92637138143372,
+      "mean": 42.038677152159515,
+      "share_removed": 0.0,
+      "median_bias": -9.738142181465372,
+      "beats_station_offset": 1,
+      "beats_station_lt_offset": 0,
+      "beats_model": 0
+     },
+     "station_offset": {
+      "median": 38.966735711297616,
+      "mean": 40.496632477520876,
+      "share_removed": 0.043616861417649644,
+      "median_bias": -3.4257324021732924,
+      "beats_pyiri": 2,
+      "beats_station_lt_offset": 0,
+      "beats_model": 0
+     },
+     "station_lt_offset": {
+      "median": 37.593997878321275,
+      "mean": 37.97925375955523,
+      "share_removed": 0.2063428130870807,
+      "median_bias": -4.69704441842048,
+      "beats_pyiri": 3,
+      "beats_station_offset": 3,
+      "beats_model": 2
+     },
+     "model": {
+      "median": 38.66286242429137,
+      "mean": 39.48959578224462,
+      "share_removed": 0.06713930955853098,
+      "median_bias": -3.150884997965789,
+      "beats_pyiri": 3,
+      "beats_station_offset": 3,
+      "beats_station_lt_offset": 1
+     }
+    },
+    "new site": {
+     "scored": 3,
+     "pyiri": {
+      "median": 39.92637138143372,
+      "mean": 42.038677152159515,
+      "share_removed": 0.0,
+      "median_bias": -9.738142181465372,
+      "beats_global_offset": 3,
+      "beats_model_new_site": 1
+     },
+     "global_offset": {
+      "median": 40.88790017822166,
+      "mean": 42.69706281589716,
+      "share_removed": -0.02701420622602746,
+      "median_bias": -11.735444316266792,
+      "beats_pyiri": 0,
+      "beats_model_new_site": 1
+     },
+     "model_new_site": {
+      "median": 39.218295835967034,
+      "mean": 45.03581589478401,
+      "share_removed": 0.031228630962766624,
+      "median_bias": -6.966330409921395,
+      "beats_pyiri": 2,
+      "beats_global_offset": 2
+     }
+    }
+   },
+   "latitude mid": {
+    "seen": {
+     "scored": 36,
+     "pyiri": {
+      "median": 30.96429653359978,
+      "mean": 33.04313430884089,
+      "share_removed": 0.0,
+      "median_bias": -2.6462684612824314,
+      "beats_station_offset": 12,
+      "beats_station_lt_offset": 6,
+      "beats_model": 4
+     },
+     "station_offset": {
+      "median": 30.628948780779503,
+      "mean": 32.864650163639915,
+      "share_removed": 0.009327162874091577,
+      "median_bias": -1.5553449363000635,
+      "beats_pyiri": 24,
+      "beats_station_lt_offset": 5,
+      "beats_model": 5
+     },
+     "station_lt_offset": {
+      "median": 29.384163958420004,
+      "mean": 31.742821699283265,
+      "share_removed": 0.06544371498076318,
+      "median_bias": -1.4392493453922977,
+      "beats_pyiri": 30,
+      "beats_station_offset": 31,
+      "beats_model": 9
+     },
+     "model": {
+      "median": 28.762954019620885,
+      "mean": 30.361182548612735,
+      "share_removed": 0.15754182937811717,
+      "median_bias": 0.2084176091465998,
+      "beats_pyiri": 32,
+      "beats_station_offset": 31,
+      "beats_station_lt_offset": 27
+     }
+    },
+    "new site": {
+     "scored": 36,
+     "pyiri": {
+      "median": 30.96429653359978,
+      "mean": 33.04313430884089,
+      "share_removed": 0.0,
+      "median_bias": -2.6462684612824314,
+      "beats_global_offset": 20,
+      "beats_model_new_site": 7
+     },
+     "global_offset": {
+      "median": 31.21842536602488,
+      "mean": 33.283184918836476,
+      "share_removed": -0.01737439281745845,
+      "median_bias": -5.08288603709261,
+      "beats_pyiri": 16,
+      "beats_model_new_site": 8
+     },
+     "model_new_site": {
+      "median": 29.237169177307397,
+      "mean": 31.049761834347308,
+      "share_removed": 0.13136451588640335,
+      "median_bias": -0.14395192582739172,
+      "beats_pyiri": 29,
+      "beats_global_offset": 28
+     }
+    }
+   },
+   "latitude high": {
+    "seen": {
+     "scored": 7,
+     "pyiri": {
+      "median": 58.38966020141342,
+      "mean": 56.135203574383596,
+      "share_removed": 0.0,
+      "median_bias": 11.124708267821653,
+      "beats_station_offset": 1,
+      "beats_station_lt_offset": 1,
+      "beats_model": 1
+     },
+     "station_offset": {
+      "median": 49.949314019989274,
+      "mean": 50.963511365500885,
+      "share_removed": 0.21955145728393188,
+      "median_bias": -7.752931164366268,
+      "beats_pyiri": 6,
+      "beats_station_lt_offset": 1,
+      "beats_model": 2
+     },
+     "station_lt_offset": {
+      "median": 49.49633564507279,
+      "mean": 50.15479246023637,
+      "share_removed": 0.24004286255477492,
+      "median_bias": -5.168454495226097,
+      "beats_pyiri": 6,
+      "beats_station_offset": 6,
+      "beats_model": 3
+     },
+     "model": {
+      "median": 50.99851688345028,
+      "mean": 51.87451193113113,
+      "share_removed": 0.19321448051275147,
+      "median_bias": 12.688127043387956,
+      "beats_pyiri": 6,
+      "beats_station_offset": 5,
+      "beats_station_lt_offset": 4
+     }
+    },
+    "new site": {
+     "scored": 7,
+     "pyiri": {
+      "median": 58.38966020141342,
+      "mean": 56.135203574383596,
+      "share_removed": 0.0,
+      "median_bias": 11.124708267821653,
+      "beats_global_offset": 2,
+      "beats_model_new_site": 2
+     },
+     "global_offset": {
+      "median": 58.155639803504165,
+      "mean": 55.90194351044142,
+      "share_removed": 0.01047725329471283,
+      "median_bias": 9.127406133023046,
+      "beats_pyiri": 5,
+      "beats_model_new_site": 2
+     },
+     "model_new_site": {
+      "median": 54.5012175513549,
+      "mean": 53.892736659290954,
+      "share_removed": 0.114865321101014,
+      "median_bias": 2.9096543159533983,
+      "beats_pyiri": 5,
+      "beats_global_offset": 5
+     }
+    }
+   },
+   "polar cap": {
+    "seen": {
+     "scored": 2,
+     "pyiri": {
+      "median": 62.070551267865795,
+      "mean": 62.070551267865795,
+      "share_removed": 0.0,
+      "median_bias": 26.95577970558603,
+      "beats_station_offset": 1,
+      "beats_station_lt_offset": 1,
+      "beats_model": 1
+     },
+     "station_offset": {
+      "median": 57.34444870781058,
+      "mean": 57.34444870781058,
+      "share_removed": 0.11105936393107446,
+      "median_bias": -20.03313156526189,
+      "beats_pyiri": 1,
+      "beats_station_lt_offset": 0,
+      "beats_model": 1
+     },
+     "station_lt_offset": {
+      "median": 56.07783412538794,
+      "mean": 56.07783412538794,
+      "share_removed": 0.14898040092663223,
+      "median_bias": -15.801421199126086,
+      "beats_pyiri": 1,
+      "beats_station_offset": 2,
+      "beats_model": 1
+     },
+     "model": {
+      "median": 62.41411357526617,
+      "mean": 62.41411357526617,
+      "share_removed": -0.012065930884454512,
+      "median_bias": 29.313313977763876,
+      "beats_pyiri": 1,
+      "beats_station_offset": 1,
+      "beats_station_lt_offset": 1
+     }
+    },
+    "new site": {
+     "scored": 2,
+     "pyiri": {
+      "median": 62.070551267865795,
+      "mean": 62.070551267865795,
+      "share_removed": 0.0,
+      "median_bias": 26.95577970558603,
+      "beats_global_offset": 0,
+      "beats_model_new_site": 2
+     },
+     "global_offset": {
+      "median": 61.07957989937826,
+      "mean": 61.07957989937826,
+      "share_removed": 0.031582363359207666,
+      "median_bias": 24.738819850281487,
+      "beats_pyiri": 2,
+      "beats_model_new_site": 2
+     },
+     "model_new_site": {
+      "median": 65.48180390740774,
+      "mean": 65.48180390740774,
+      "share_removed": -0.11298783293387094,
+      "median_bias": 17.095844470023227,
+      "beats_pyiri": 0,
+      "beats_global_offset": 0
+     }
+    }
+   },
+   "new site, under 500 km": {
+    "new site": {
+     "scored": 16,
+     "pyiri": {
+      "median": 31.387397120828318,
+      "mean": 38.98415783815212,
+      "share_removed": 0.0,
+      "median_bias": -3.257732909953475,
+      "beats_global_offset": 10,
+      "beats_model_new_site": 3
+     },
+     "global_offset": {
+      "median": 32.21644820520439,
+      "mean": 39.32155919939519,
+      "share_removed": -0.02178524062273146,
+      "median_bias": -5.3738189470936675,
+      "beats_pyiri": 6,
+      "beats_model_new_site": 3
+     },
+     "model_new_site": {
+      "median": 31.470076726467198,
+      "mean": 36.54837857982402,
+      "share_removed": 0.1447010851078559,
+      "median_bias": -3.5927057653513206,
+      "beats_pyiri": 13,
+      "beats_global_offset": 13
+     }
+    }
+   },
+   "new site, 500-1500 km": {
+    "new site": {
+     "scored": 21,
+     "pyiri": {
+      "median": 31.88223896442109,
+      "mean": 33.78550106601655,
+      "share_removed": 0.0,
+      "median_bias": 3.4659653403745714,
+      "beats_global_offset": 9,
+      "beats_model_new_site": 4
+     },
+     "global_offset": {
+      "median": 31.372475196737078,
+      "mean": 33.921062091248686,
+      "share_removed": 0.006975700998478995,
+      "median_bias": 1.468663205573179,
+      "beats_pyiri": 12,
+      "beats_model_new_site": 5
+     },
+     "model_new_site": {
+      "median": 29.368113621699614,
+      "mean": 32.462047994002646,
+      "share_removed": 0.11156262399405859,
+      "median_bias": 1.1239830696058313,
+      "beats_pyiri": 17,
+      "beats_global_offset": 16
+     }
+    }
+   },
+   "new site, over 1500 km": {
+    "new site": {
+     "scored": 9,
+     "pyiri": {
+      "median": 37.53467317317336,
+      "mean": 41.708138199850424,
+      "share_removed": 0.0,
+      "median_bias": -3.8182807501792273,
+      "beats_global_offset": 6,
+      "beats_model_new_site": 3
+     },
+     "global_offset": {
+      "median": 37.89028539389263,
+      "mean": 41.79024433248323,
+      "share_removed": -0.021106215056086786,
+      "median_bias": -6.956006913785956,
+      "beats_pyiri": 3,
+      "beats_model_new_site": 3
+     },
+     "model_new_site": {
+      "median": 35.163385474457144,
+      "mean": 40.40788502051692,
+      "share_removed": 0.0928458918529651,
+      "median_bias": 1.9941007465366616,
+      "beats_pyiri": 6,
+      "beats_global_offset": 6
+     }
+    }
+   }
+  }
+ },
+ "storm_median_ci": {
+  "foF2": {
+   "pyiri": [
+    1.535283907336,
+    1.785218777121856
+   ],
+   "station_offset": [
+    1.4647248335540253,
+    1.705522906359223
+   ],
+   "station_lt_offset": [
+    1.4486514770908352,
+    1.679823950723902
+   ],
+   "model": [
+    1.167287502116073,
+    1.3487731816779076
+   ],
+   "model_new_site": [
+    1.1805193018642373,
+    1.3743616499632212
+   ],
+   "global_offset": [
+    1.4636690809188402,
+    1.6753104867493407
+   ]
+  },
+  "hmF2": {
+   "pyiri": [
+    34.71932954433686,
+    39.045628868205625
+   ],
+   "station_offset": [
+    34.683114799110584,
+    39.336520983457476
+   ],
+   "station_lt_offset": [
+    33.66198132742232,
+    37.991319914403995
+   ],
+   "model": [
+    30.78611204743265,
+    35.87495897432162
+   ],
+   "model_new_site": [
+    31.366294690497043,
+    36.31649696234116
+   ],
+   "global_offset": [
+    34.92296523540576,
+    39.535060478440855
+   ]
+  }
+ }
+}

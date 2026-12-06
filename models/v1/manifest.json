@@ -1,0 +1,325 @@
+{
+ "model_version": "1.0",
+ "pyiri_version": "0.1.7",
+ "architecture": {
+  "type": "MLP",
+  "hidden": 64,
+  "layers": 2,
+  "activation": "GELU",
+  "lmax": 8,
+  "modes_per_parameter": 81,
+  "outputs": [
+   "foF2",
+   "hmF2"
+  ]
+ },
+ "output_scale": {
+  "foF2": 1.200753959683044,
+  "hmF2": 36.19123621159285
+ },
+ "inputs": {
+  "count": 61,
+  "groups": [
+   "f107",
+   "f107",
+   "f107_81",
+   "kp",
+   "kp",
+   "kp",
+   "kp",
+   "kp",
+   "kp",
+   "kp",
+   "kp",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "dst",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "log1p_ae",
+   "doy",
+   "doy"
+  ],
+  "names": [
+   "f107 day-0",
+   "f107 day-1",
+   "f107_81 trailing",
+   "kp block-1",
+   "kp block-2",
+   "kp block-3",
+   "kp block-4",
+   "kp block-5",
+   "kp block-6",
+   "kp block-7",
+   "kp block-8",
+   "dst hour-1",
+   "dst hour-2",
+   "dst hour-3",
+   "dst hour-4",
+   "dst hour-5",
+   "dst hour-6",
+   "dst hour-7",
+   "dst hour-8",
+   "dst hour-9",
+   "dst hour-10",
+   "dst hour-11",
+   "dst hour-12",
+   "dst hour-13",
+   "dst hour-14",
+   "dst hour-15",
+   "dst hour-16",
+   "dst hour-17",
+   "dst hour-18",
+   "dst hour-19",
+   "dst hour-20",
+   "dst hour-21",
+   "dst hour-22",
+   "dst hour-23",
+   "dst hour-24",
+   "log1p_ae hour-1",
+   "log1p_ae hour-2",
+   "log1p_ae hour-3",
+   "log1p_ae hour-4",
+   "log1p_ae hour-5",
+   "log1p_ae hour-6",
+   "log1p_ae hour-7",
+   "log1p_ae hour-8",
+   "log1p_ae hour-9",
+   "log1p_ae hour-10",
+   "log1p_ae hour-11",
+   "log1p_ae hour-12",
+   "log1p_ae hour-13",
+   "log1p_ae hour-14",
+   "log1p_ae hour-15",
+   "log1p_ae hour-16",
+   "log1p_ae hour-17",
+   "log1p_ae hour-18",
+   "log1p_ae hour-19",
+   "log1p_ae hour-20",
+   "log1p_ae hour-21",
+   "log1p_ae hour-22",
+   "log1p_ae hour-23",
+   "log1p_ae hour-24",
+   "doy sin",
+   "doy cos"
+  ],
+  "standardization": {
+   "f107": {
+    "mean": 97.11708789261506,
+    "sd": 26.90809063899519
+   },
+   "f107_81": {
+    "mean": 96.66314022495192,
+    "sd": 23.866249524233076
+   },
+   "kp": {
+    "mean": 1.5802110098347584,
+    "sd": 1.2381157023922462
+   },
+   "dst": {
+    "mean": -10.304913502857396,
+    "sd": 15.903865683318049
+   },
+   "log1p_ae": {
+    "mean": 4.543733750142676,
+    "sd": 1.0188010552138436
+   }
+  },
+  "not_standardized": [
+   "doy"
+  ],
+  "source": "OMNI2 hourly (iricoeff.fetch_drivers): f107 (1 AU adjusted, daily, used from 21 UT), kp, dst, ae; trailing 81-day F10.7 mean with at least 60 days"
+ },
+ "ensemble": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "combine": "mean of coefficient corrections",
+  "files": {
+   "model_seen_seed0.pt": "c21ddfa82eef1a6a246be0480724ddb399009093255a1fd254d42f61fc0b4750",
+   "model_seen_seed1.pt": "f944b255aad0edeaa15cb0e10250acace9b087295f3ab8cd354b1a6299ccd165",
+   "model_seen_seed2.pt": "f66f840dc5f74f6c12bd17702822fb5a846666a726bab9abf7a587af33f7311a",
+   "model_seen_seed3.pt": "10c96673f9ea87f3b602c66f8138e8223024d83d8a480098ccce13bf54f4a98e",
+   "model_seen_seed4.pt": "c80837b8d11ff41f77c70d250788b50b1ece142c4b876e3452adec1efff3e850"
+  }
+ },
+ "fold_networks": {
+  "use": "scoring stations a network never saw; not for prediction",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "files": {
+   "folds/model_fold1_seed0.pt": "52e946df43c4489a0e79def7dd41f28c1a0041eac5f7c6e6ccd757d3f207f6b1",
+   "folds/model_fold1_seed1.pt": "f499c1be7b33fe59e7d3b5ed07ff8fa18475710675efaf3681a613bdfa99472e",
+   "folds/model_fold1_seed2.pt": "45b1d7d9bc65d69ac85cc99c3fea999c97d8e0c4d1e4d54bc354d3538f9162f9",
+   "folds/model_fold2_seed0.pt": "8b10405fe3ff219bcbd694b06218ddaec3a744a6dca35abb31f06496852718a5",
+   "folds/model_fold2_seed1.pt": "494d8c7fa37d22adcd3f22a14e28209d432de2bc553913ea68dff443370f568e",
+   "folds/model_fold2_seed2.pt": "fe373e42cbd6edc4b5c4a11d82acac55f2bc244071fdc2332a7969f58edc8cdb",
+   "folds/model_fold3_seed0.pt": "407d32e3a8e9240c7e8723c9e1328b7953769d0d15b5215fa31a31d235be54f6",
+   "folds/model_fold3_seed1.pt": "c74a1d7b94a15ae8c72509b2886cfcfb64a86c8dca2a7f18adb71116e9b331a7",
+   "folds/model_fold3_seed2.pt": "93fcbd8f70fcd500a37acbe3c81cb24e9bee7f8003d890213a080792370150da",
+   "folds/model_fold4_seed0.pt": "31072a15a2af3ad2531051bf6ca4be121e6da45bbb599aab1794bb3d96e88e82",
+   "folds/model_fold4_seed1.pt": "be79201f0b7253e1fcc01f66f5e87211f747f941e48948095942dcb4957d233a",
+   "folds/model_fold4_seed2.pt": "bbc53ea8074d9c1b68ff1fde012ba2018361578040ca3148fe0cc7e56d8ee454",
+   "folds/model_fold5_seed0.pt": "a8f92f13b1299fd0c3c042cab2083aa623dd6a8dd8b4ede7185261dc62133808",
+   "folds/model_fold5_seed1.pt": "e396e3b0a6a3ddd04fa3c2baef18b44f6c06fc6f1c464434ebe8899c203fb1e6",
+   "folds/model_fold5_seed2.pt": "a7845a928297c543de76dc8a70ab02e6df5f477356292bcef0c5d98fac8a4d3f"
+  }
+ },
+ "training": {
+  "splits": "splits/v4.json",
+  "splits_sha256": "f3cd2807fe41361bb0017329565aadb9b6355e60695580d3e9fd57d05ba417e2",
+  "train_years": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2015,
+   2016,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "validation_years": [
+   2014,
+   2017
+  ],
+  "test_years": [
+   2023,
+   2024
+  ],
+  "stations": 103,
+  "label_screen": "station-years with more than 20% of daytime foF2 below 2 MHz removed",
+  "f107_81_max": 157.3,
+  "data_snapshot": "pyiri-correction-data-v1.tar.gz",
+  "data_snapshot_sha256": "547e147726eac9bc5d2d420f7d605332091e96a6fcc8aeb4a0120c48d9fd0b29"
+ },
+ "hmf2_max_f107_81": 157.0,
+ "hmf2_fallback": "above this trailing 81-day F10.7 (sfu) predict returns PyIRI's hmF2 unchanged, since training reached 157.3 sfu; the limit was set after seeing the test scores",
+ "test_scores": {
+  "years": [
+   2023,
+   2024
+  ],
+  "units": {
+   "foF2": "MHz",
+   "hmF2": "km"
+  },
+  "note": "median over stations of per-station RMSE; the model is scored without the hmF2 fallback; 'station not seen' scores each station with the fold network trained without it",
+  "readouts": {
+   "foF2, all test hours": {
+    "stations": 48,
+    "pyiri_median_rmse": 1.43,
+    "model_median_rmse": 1.088,
+    "share_of_pyiri_mse_removed": 0.297,
+    "beats_pyiri_at": 48
+   },
+   "foF2, station not seen": {
+    "stations": 48,
+    "pyiri_median_rmse": 1.43,
+    "model_median_rmse": 1.108,
+    "share_of_pyiri_mse_removed": 0.269,
+    "beats_pyiri_at": 45
+   },
+   "foF2, storms": {
+    "stations": 48,
+    "pyiri_median_rmse": 1.637,
+    "model_median_rmse": 1.256,
+    "share_of_pyiri_mse_removed": 0.374,
+    "beats_pyiri_at": 48
+   },
+   "foF2, May 2024 storm": {
+    "stations": 19,
+    "pyiri_median_rmse": 3.271,
+    "model_median_rmse": 2.143,
+    "share_of_pyiri_mse_removed": 0.612,
+    "beats_pyiri_at": 19
+   },
+   "foF2, daily F10.7 200 or more": {
+    "stations": 46,
+    "pyiri_median_rmse": 1.817,
+    "model_median_rmse": 1.2,
+    "share_of_pyiri_mse_removed": 0.525,
+    "beats_pyiri_at": 45
+   },
+   "foF2, polar cap, station not seen": {
+    "stations": 2,
+    "pyiri_median_rmse": 1.337,
+    "model_median_rmse": 1.449,
+    "share_of_pyiri_mse_removed": -0.17,
+    "beats_pyiri_at": 0
+   },
+   "hmF2, all test hours": {
+    "stations": 46,
+    "pyiri_median_rmse": 32.115,
+    "model_median_rmse": 29.633,
+    "share_of_pyiri_mse_removed": 0.158,
+    "beats_pyiri_at": 41
+   },
+   "hmF2, station not seen": {
+    "stations": 46,
+    "pyiri_median_rmse": 32.115,
+    "model_median_rmse": 30.727,
+    "share_of_pyiri_mse_removed": 0.126,
+    "beats_pyiri_at": 36
+   },
+   "hmF2, 2024": {
+    "stations": 39,
+    "pyiri_median_rmse": 31.519,
+    "model_median_rmse": 32.057,
+    "share_of_pyiri_mse_removed": 0.078,
+    "beats_pyiri_at": 22
+   }
+  }
+ }
+}
