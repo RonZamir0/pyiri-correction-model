@@ -28,6 +28,26 @@ _CURL = ["curl", "-sS", "--fail", "--retry", "3", "--retry-delay", "2",
          "--max-time", "120", "-A", "pyiri-correction-model (academic)"]
 
 RETRY_PAUSES = (15, 30, 60, 120, 240, 480)   # seconds, after HTTP 429, 5xx or no reply
+CURL_PARALLEL = (7, 66)      # first curl version with --parallel
+_curl_version: tuple[int, ...] | None = None
+
+
+def curl_version() -> tuple[int, ...]:
+    """The version of the curl on the PATH. Raises RuntimeError, with what to
+    do, if there is none."""
+    global _curl_version
+    if _curl_version is None:
+        try:
+            p = subprocess.run(["curl", "--version"], capture_output=True, text=True)
+        except FileNotFoundError:
+            raise RuntimeError("curl was not found on the PATH; install it (it comes "
+                               "with macOS, Windows 10 and later, and most Linux "
+                               "distributions)") from None
+        m = re.match(r"curl (\d+)\.(\d+)", p.stdout)
+        if not m:
+            raise RuntimeError(f"cannot read the curl version from: {p.stdout[:80]!r}")
+        _curl_version = (int(m.group(1)), int(m.group(2)))
+    return _curl_version
 
 
 def get(url: str) -> bytes:
@@ -35,6 +55,7 @@ def get(url: str) -> bytes:
 
     A 429 or 5xx is retried with growing pauses rather than raised, since
     NOAA throttles bursts."""
+    curl_version()
     for pause in (*RETRY_PAUSES, None):
         p = subprocess.run([*_CURL, url], capture_output=True)
         if p.returncode == 0:
@@ -62,6 +83,11 @@ def get_many(jobs: dict[str, str], parallel: int = 16) -> dict[str, bool]:
     growing pauses, and if it still fails a RuntimeError is raised, so a
     throttled day is never mistaken for a missing one.
     """
+    if curl_version() < CURL_PARALLEL:
+        raise RuntimeError(
+            f"curl {'.'.join(map(str, curl_version()))} is too old for parallel "
+            f"downloads; {'.'.join(map(str, CURL_PARALLEL))} or later is needed "
+            "(on Windows 10, Windows Update brings a newer curl)")
     for path in jobs.values():
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     todo = dict(jobs)
@@ -76,6 +102,8 @@ def get_many(jobs: dict[str, str], parallel: int = 16) -> dict[str, bool]:
                                 "--config", cfg], capture_output=True, text=True)
         finally:
             os.unlink(cfg)
+        if p.returncode == 2 and not p.stdout:          # curl could not start at all
+            raise RuntimeError(f"curl failed to start: {p.stderr.strip()[:200]}")
         code = dict(reversed(line.split(" ", 1)) for line in p.stdout.splitlines()
                     if " " in line)
         todo = {u: path for u, path in todo.items()

@@ -116,7 +116,7 @@ def main() -> None:
         if not os.path.exists(src):          # a training run with folds alongside
             src = os.path.join(args.source, os.path.basename(name))
         dst = os.path.join(args.out, name)
-        if os.path.abspath(src) != os.path.abspath(dst):
+        if not (os.path.exists(dst) and os.path.samefile(src, dst)):
             shutil.copyfile(src, dst)
         files[name] = sha256(dst)
         assert files[name] == sha256(src)

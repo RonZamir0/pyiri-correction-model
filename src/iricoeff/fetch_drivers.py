@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import io
+import os
 
 import numpy as np
 import pandas as pd
@@ -75,6 +76,8 @@ def main() -> None:
     args = ap.parse_args()
     lo, _, hi = args.years.partition("-")
     df = fetch(range(int(lo), int(hi or lo) + 1))
+    if os.path.dirname(args.out):
+        os.makedirs(os.path.dirname(args.out), exist_ok=True)
     df.to_parquet(args.out, index=False)
     print(f"{len(df)} hourly records -> {args.out}")
     print(df.describe().round(2).to_string())

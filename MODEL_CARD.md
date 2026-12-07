@@ -45,7 +45,9 @@ Hourly OMNI2 indices, from `iricoeff.fetch_drivers`. For each hour:
 Every input is known by the hour it serves. F10.7 is OMNI2's, adjusted to
 1 AU. The driver table must start at least 120 days before the first
 predicted hour. An hour with any input missing gets no correction (NaN in
-the corrected columns, PyIRI's values kept).
+the corrected columns, PyIRI's values kept). On a day whose own F10.7 is
+missing (4 days from 2010 to 2024), PyIRI cannot run either and its
+columns are NaN too.
 
 ## Training data
 

@@ -23,11 +23,13 @@ TRIES, PAUSE = 3, 300            # per station; seconds, growing with each try
 
 
 def run(*args: str) -> bool:
-    env = {**os.environ, "PYTHONPATH": os.path.join(ROOT, "src")}
+    path = [os.path.join(ROOT, "src"), os.environ.get("PYTHONPATH", "")]
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(p for p in path if p)}
     return subprocess.run([sys.executable, "-m", *args], cwd=ROOT, env=env).returncode == 0
 
 
 def main() -> None:
+    sys.stdout.reconfigure(line_buffering=True)        # progress shows in a log file
     sys.path.insert(0, os.path.join(ROOT, "src"))
     from iricoeff import splits
 

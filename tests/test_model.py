@@ -6,6 +6,8 @@ snapshot (see README.md) and are skipped without it.
 import json
 import os
 import shutil
+import subprocess
+import sys
 
 import numpy as np
 import pandas as pd
@@ -106,3 +108,74 @@ def test_hmf2_fallback_follows_the_manifest():
     assert low.hmF2_corrected.all()
     pd.testing.assert_frame_equal(low, model.predict(ens, quiet, LAT, LON, drivers,
                                                      hmf2_max_f107_81=None))
+
+
+def test_rejects_bad_locations_and_times():
+    ens = model.load(RELEASE)
+    hours = pd.date_range("2024-05-01", periods=2, freq="h")
+    for lat, lon, match in (([95.0], [0.0], "latitude 95"),
+                            ([10.0], [200.0], "write it as -160"),
+                            ([10.0, 20.0], [0.0], "one longitude per latitude"),
+                            ([np.nan], [0.0], "finite")):
+        with pytest.raises(ValueError, match=match):
+            model.predict(ens, hours, lat, lon, flat_drivers())
+    with pytest.raises(ValueError, match="no times"):
+        model.predict(ens, hours[:0], [10.0], [0.0], flat_drivers())
+
+
+def run_cli(*args):
+    env = {**os.environ, "PYTHONPATH": os.path.join(ROOT, "src")}
+    return subprocess.run([sys.executable, "-m", "iricoeff.model", *args],
+                          capture_output=True, text=True, env=env, cwd=ROOT)
+
+
+@pytest.mark.parametrize("args, code, message", [
+    (["--time", "2024-05-11T05", "--end", "2024-05-11T00"], 2, "is before --time"),
+    (["--time", "not-a-time"], 2, "cannot read the time"),
+    (["--time", "2024-05-11T00", "--lat", "95"], 1, "outside -90 to 90"),
+    (["--time", "2024-05-11T00", "--weights", "no-such-folder"], 1, "no model_seen"),
+    (["--time", "2024-05-11T00", "--drivers", "no-such.parquet"], 1, "fetch_drivers"),
+])
+def test_cli_reports_errors_without_a_traceback(args, code, message):
+    base = {"--lat": "40", "--lon": "-105.3"}
+    for k, v in base.items():
+        if k not in args:
+            args = [*args, k, v]
+    p = run_cli(*args)
+    assert p.returncode == code and message in p.stderr and "Traceback" not in p.stderr
+
+
+@needs_drivers
+def test_cli_writes_csv(tmp_path):
+    out = tmp_path / "sub" / "pred.csv"
+    p = run_cli("--time", "2019-03-01T00", "--end", "2019-03-01T02", "--lat", "40", "50",
+                "--lon", "-105.3", "14.6", "--csv", str(out))
+    assert p.returncode == 0, p.stderr
+    df = pd.read_csv(out)
+    assert len(df) == 6 and df.hmF2_corrected.all()
+    assert b"\r\n" not in out.read_bytes()
+
+
+@needs_drivers
+def test_missing_f107_day_is_nan_and_not_flagged():
+    """2011-01-01 has no F10.7: PyIRI cannot run that day, and hours from
+    21 UT on miss an input as well; no NaN hmF2 may be flagged corrected."""
+    ens = model.load(RELEASE)
+    drivers = model.read_drivers(DRIVERS)
+    days = drivers.f107.loc["2010":"2024"].isna().groupby(lambda t: t.date()).any()
+    assert int(days.sum()) == 4                       # as README.md says
+    hours = pd.date_range("2011-01-01 18:00", "2011-01-01 23:00", freq="h")
+    out = model.predict(ens, hours, LAT, LON, drivers)
+    assert out.foF2_pyiri.isna().all() and out.hmF2.isna().all()
+    assert not out.hmF2_corrected.any()
+
+
+@needs_drivers
+def test_time_zone_aware_times_are_converted_to_ut():
+    ens = model.load(RELEASE)
+    drivers = model.read_drivers(DRIVERS)
+    naive = pd.date_range("2019-03-01 00:00", periods=3, freq="h")
+    aware = naive.tz_localize("UTC").tz_convert("America/Denver")
+    a = model.predict(ens, naive, LAT, LON, drivers)
+    b = model.predict(ens, aware, LAT, LON, drivers)
+    pd.testing.assert_frame_equal(a, b)

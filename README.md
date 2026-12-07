@@ -48,6 +48,9 @@ source .venv/bin/activate
 pip install -e ".[test]"
 ```
 
+On Debian and Ubuntu, `python3 -m venv` needs the `python3-venv` package
+first (`sudo apt install python3-venv`).
+
 On Windows (PowerShell):
 
 ```powershell
@@ -56,6 +59,9 @@ py -m venv .venv
 pip install -e ".[test]"
 ```
 
+If PowerShell refuses to run `Activate.ps1`, allow scripts for this window
+first with `Set-ExecutionPolicy -Scope Process RemoteSigned`.
+
 Or with conda:
 
 ```bash
@@ -63,6 +69,10 @@ conda env create -f environment.yml
 conda activate pyiri-correction-model
 pip install --no-deps -e .
 ```
+
+Install with `-e` (editable), as above: the package finds the model,
+the split file and the data in this repository folder, so a plain
+`pip install .` would leave it unable to find them.
 
 PyIRI is pinned to 0.1.7, the version the model was trained against. It
 installs with its own coefficient files.
@@ -78,7 +88,7 @@ The first command confirms that this package reproduces PyIRI's own
 output to machine precision.
 
 The commands below work in any of these shells, except the checksum
-check, which has a separate Windows version.
+check, which has separate Linux and Windows versions.
 
 ## Get the data
 
@@ -94,6 +104,9 @@ gh release download data-v1 --repo RonZamir0/pyiri-correction-model
 shasum -a 256 -c pyiri-correction-data-v1.tar.gz.sha256
 tar -xzf pyiri-correction-data-v1.tar.gz    # creates data/labels/ and data/drivers.parquet
 ```
+
+On Linux, if `shasum` is missing, use
+`sha256sum -c pyiri-correction-data-v1.tar.gz.sha256` instead.
 
 On Windows, check the archive in PowerShell instead of with `shasum`. This
 prints `True` when the checksum matches:
@@ -131,7 +144,9 @@ python -m iricoeff.model --time 2024-05-11T00 --end 2024-05-11T23 --lat 40 50 --
 ```
 
 This prints a table. Add `--csv out.csv` to save it instead, and see
-`python -m iricoeff.model --help` for the other options.
+`python -m iricoeff.model --help` for the other options. Latitudes run
+from -90 to 90 and longitudes from -180 to 180; write 200 degrees east as
+-160.
 
 From Python:
 
@@ -148,7 +163,9 @@ out = model.predict(ens, pd.date_range("2024-05-11", periods=24, freq="h"),
 
 `foF2` and `hmF2` are the corrected values, and the `_pyiri` columns are
 PyIRI 0.1.7 as shipped. If an index is missing for an hour, that hour's
-corrected values are NaN.
+corrected values are NaN. If the day's own F10.7 is missing, PyIRI cannot
+run either and its columns are NaN too; this happens on 4 days from 2010
+to 2024.
 
 One rule to know: when the 81-day mean of F10.7 is above 157 sfu (high
 solar activity, beyond anything in the training years), the model returns
@@ -182,6 +199,9 @@ basis at every station and hour, which takes a few minutes once.
    python scripts/train.py                            # -> runs/train/
    ```
 
+   A smoke run trains too few networks to evaluate; `evaluate.py` needs
+   a full run.
+
    Training stops early on the validation loss, and the test years are
    never loaded. Loss curves go to `runs/train/training_curves/`.
 
@@ -209,8 +229,11 @@ basis at every station and hour, which takes a few minutes once.
    `--force`.
 
    ```bash
-   python scripts/package.py --source runs/train --out models/v2 --version 2.0 --scores runs/evaluate_test/summary.json
+   python scripts/package.py --source runs/train --out models/v2 --version 2.0 --scores runs/evaluate_test/summary.json --snapshot pyiri-correction-data-v1.tar.gz
    ```
+
+   `--snapshot` records the data archive's name and sha256 in the
+   manifest, as `models/v1` does; point it at the archive you downloaded.
 
 Retraining reproduces the released weights bit for bit on the machine that
 trained them (macOS on Apple silicon, Python 3.13, PyTorch 2.14). On other

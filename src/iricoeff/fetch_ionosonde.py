@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import sys
 import tempfile
 
 import pandas as pd
@@ -118,6 +119,7 @@ def main() -> None:
     ap.add_argument("--days", help="limit to a day-of-year range, e.g. 70-80, for a "
                                    "smoke test")
     args = ap.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)        # progress shows in a log file
     doys = None
     if args.days:
         d0, _, d1 = args.days.partition("-")

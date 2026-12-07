@@ -61,6 +61,13 @@ def main() -> None:
     ap.add_argument("--out", help="default runs/evaluate_<split>")
     args = ap.parse_args()
     out = args.out or os.path.join(ROOT, "runs", f"evaluate_{args.split}")
+    n_folds = len(sp.load(data.SPLITS)["station"]["folds"])
+    missing = [n for n in ["seen"] + [f"fold{k}" for k in range(1, n_folds + 1)]
+               if not model.network_paths(args.models, n)]
+    if missing:
+        sys.exit(f"{args.models} has no networks for {', '.join(missing)}: evaluating "
+                 "needs the model and every station group's networks, as a full run "
+                 "of scripts/train.py writes them (a --smoke run trains group 1 only)")
     os.makedirs(out, exist_ok=True)
     log = lambda s: print(s, flush=True)                            # noqa: E731
     target = sp.TEST if args.split == "test" else sp.VAL
@@ -231,7 +238,11 @@ def main() -> None:
 
     pd.DataFrame(out_rows).to_csv(os.path.join(out, "per_station.csv"), index=False,
                                   lineterminator="\n")
-    models = os.path.relpath(os.path.abspath(args.models), ROOT).replace(os.sep, "/")
+    try:
+        models = os.path.relpath(os.path.abspath(args.models), ROOT)
+    except ValueError:                   # Windows: a folder on another drive
+        models = os.path.abspath(args.models)
+    models = models.replace(os.sep, "/")
     with open(os.path.join(out, "summary.json"), "w", encoding="utf-8",
               newline="\n") as fh:
         json.dump({"split": args.split, "years": spec["year"][target],

@@ -157,34 +157,57 @@ def coefficient_correction(ens: dict, X_raw: np.ndarray, groups) -> np.ndarray:
         return np.mean([net.coefficients(X).numpy() for net in ens["nets"]], 0)
 
 
+def check_locations(lat: np.ndarray, lon: np.ndarray) -> None:
+    """Raise ValueError unless lat and lon pair up, are finite and in range."""
+    if lat.shape != lon.shape or lat.ndim != 1:
+        raise ValueError(f"give one longitude per latitude ({lat.size} latitudes, "
+                         f"{lon.size} longitudes)")
+    if not (np.isfinite(lat).all() and np.isfinite(lon).all()):
+        raise ValueError("latitudes and longitudes must be finite numbers")
+    if (np.abs(lat) > 90).any():
+        raise ValueError(f"latitude {lat[np.abs(lat) > 90][0]:g} is outside -90 to 90")
+    if (np.abs(lon) > 180).any():
+        bad = lon[np.abs(lon) > 180][0]
+        raise ValueError(f"longitude {bad:g} is outside -180 to 180; east of 180 "
+                         f"write it as {(bad + 180) % 360 - 180:g}")
+
+
 def predict(ens: dict, times, lat, lon, drivers: pd.DataFrame,
             hmf2_max_f107_81: float | None | str = "manifest") -> pd.DataFrame:
     """PyIRI as shipped and the corrected foF2 (MHz) and hmF2 (km).
 
-    Every time (whole UT hours) at every location (geographic degrees, lon
-    in -180..180). Hours with a missing input get NaN for the corrected
-    values and keep PyIRI's. With ``hmf2_max_f107_81`` set, hours whose
+    Every time (whole UT hours) at every location (geographic degrees, lat
+    in -90..90, lon in -180..180). Hours with a missing input get NaN for
+    the corrected values and keep PyIRI's; on a day whose own F10.7 is
+    missing PyIRI cannot run either, so its columns are NaN too. Times with
+    a time zone are converted to UT. With ``hmf2_max_f107_81`` set, hours whose
     trailing 81-day F10.7 exceeds it return PyIRI's hmF2 unchanged, since
     the hmF2 correction does not extrapolate beyond the solar flux it was
-    trained on; the column ``hmF2_corrected`` says which hours were
-    corrected. The default, "manifest", takes the limit from a released
+    trained on; the column ``hmF2_corrected`` is True where hmF2 holds a
+    corrected value. The default, "manifest", takes the limit from a released
     folder's manifest (157 sfu for v1) and means no limit without one;
     None turns the fallback off.
     """
     if hmf2_max_f107_81 == "manifest":
         hmf2_max_f107_81 = (ens["manifest"] or {}).get("hmf2_max_f107_81")
     hours = pd.DatetimeIndex(times)
+    if hours.tz is not None:
+        hours = hours.tz_convert("UTC").tz_localize(None)
+    if hours.size == 0:
+        raise ValueError("no times given")
     if (hours != hours.floor("h")).any():
         raise ValueError("times must be whole UT hours")
     lat = np.atleast_1d(np.asarray(lat, dtype=float))
     lon = np.atleast_1d(np.asarray(lon, dtype=float))
+    check_locations(lat, lon)
     X, groups = features(drivers, hours)
+    valid = np.isfinite(X).all(1)
     dC = coefficient_correction(ens, X, groups)                 # (hour, param, mode)
-    dC[~np.isfinite(X).all(1)] = np.nan
+    dC[~valid] = np.nan
     hm_ok = np.ones(hours.size, bool)
     if hmf2_max_f107_81 is not None:
         hm_ok = X[:, list(groups).index("f107_81")] <= hmf2_max_f107_81
-        dC[~hm_ok, PARAMS.index("hmF2")] = 0.0
+        dC[valid & ~hm_ok, PARAMS.index("hmF2")] = 0.0
     daily_f107 = drivers.f107.resample("1D").first()
 
     ut = np.arange(24.0)
@@ -213,7 +236,7 @@ def predict(ens: dict, times, lat, lon, drivers: pd.DataFrame,
         for i, p in enumerate(PARAMS):
             df[f"{p}_pyiri"] = pyiri[i, :, j]
             df[p] = pyiri[i, :, j] + corr[i, :, j]
-        df["hmF2_corrected"] = hm_ok & np.isfinite(corr[0, :, j])
+        df["hmF2_corrected"] = hm_ok & np.isfinite(df["hmF2"].to_numpy())
         out.append(df)
     return pd.concat(out, ignore_index=True)
 
@@ -238,10 +261,24 @@ def main() -> None:
     args = ap.parse_args()
     if len(args.lat) != len(args.lon):
         ap.error("give one --lon per --lat")
-    times = pd.date_range(args.time, args.end or args.time, freq="h")
-    ens = load(args.weights)
-    out = predict(ens, times, args.lat, args.lon, read_drivers(args.drivers),
-                  hmf2_max_f107_81=None if args.no_hmf2_fallback else "manifest")
+    try:
+        start, end = (pd.Timestamp(t) for t in (args.time, args.end or args.time))
+    except ValueError as e:
+        ap.error(f"cannot read the time: {e}")
+    if end < start:
+        ap.error(f"--end {args.end} is before --time {args.time}")
+    times = pd.date_range(start, end, freq="h")
+    if not os.path.exists(args.drivers):
+        ap.exit(1, f"{ap.prog}: error: no driver file {args.drivers}; download the "
+                   "indices with python -m iricoeff.fetch_drivers (README.md, "
+                   "'Get the data')\n")
+    try:
+        check_locations(np.asarray(args.lat), np.asarray(args.lon))
+        ens = load(args.weights)
+        out = predict(ens, times, args.lat, args.lon, read_drivers(args.drivers),
+                      hmf2_max_f107_81=None if args.no_hmf2_fallback else "manifest")
+    except (ValueError, OSError) as e:
+        ap.exit(1, f"{ap.prog}: error: {e}\n")
     version = (ens["manifest"] or {}).get("model_version", args.weights)
     if args.csv:
         if os.path.dirname(args.csv):

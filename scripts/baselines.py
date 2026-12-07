@@ -80,6 +80,7 @@ def main() -> None:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=os.path.join(ROOT, "runs", "baselines"))
     args = ap.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)        # progress shows in a log file
     os.makedirs(args.out, exist_ok=True)
 
     hours, obs, pyiri, _, codes, lat, lon, spec = data.load(lock_test=True)

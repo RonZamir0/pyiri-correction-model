@@ -25,7 +25,8 @@ def plot_training(curves: dict, title: str, out: str) -> None:
                          "axes.edgecolor": MUTED, "axes.labelcolor": INK_2,
                          "xtick.color": INK_2, "ytick.color": INK_2})
     n = len(curves)
-    fig, axes = plt.subplots(1, n, figsize=(3.6 * n + 0.6, 3.8), sharey=True,
+    # at least 8 inches wide, so a one-panel figure still fits its title
+    fig, axes = plt.subplots(1, n, figsize=(max(3.6 * n + 0.6, 8.0), 3.8), sharey=True,
                              facecolor=SURFACE, squeeze=False)
     for ax, (label, c) in zip(axes[0], curves.items()):
         ax.set_facecolor(SURFACE)

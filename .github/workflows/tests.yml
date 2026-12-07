@@ -1,0 +1,40 @@
+# Install, check the basis against PyIRI, run the tests and the prediction
+# command line on Linux and Windows (macOS is where the model was built).
+# Run steps use each runner's default shell, so on Windows the commands
+# run in PowerShell, as README.md shows them.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e ".[test]"
+      - name: Basis reproduces PyIRI
+        run: python -m iricoeff.basis
+      - name: Download the indices (seconds; the tests that need them run too)
+        run: python -m iricoeff.fetch_drivers --years 2010-2024 --out data/drivers.parquet
+      - name: Tests
+        run: python -m pytest -q
+      # one command per step: PowerShell reports only a step's last exit code
+      - name: Predict from the command line
+        run: python -m iricoeff.model --time 2024-05-11T00 --end 2024-05-11T03 --lat 40 50 --lon -105.3 14.6
+      - name: Predict to a CSV file
+        run: python -m iricoeff.model --time 2024-05-11T00 --end 2024-05-11T03 --lat 40 --lon -105.3 --csv runs/out/pred.csv
+      - name: Download a few ionosonde days
+        run: python -m iricoeff.fetch_ionosonde --stations BC840 --years 2015 --days 70-72 --out runs/fetch_smoke
