@@ -7,12 +7,17 @@ order with their standardization, the output scale, each file's sha256,
 the data it trained on, the hmF2 fallback and the headline test scores.
 ``iricoeff.model.load`` checks the hashes and applies the fallback.
 
-    python scripts/package.py --source runs/train --out models/v1 \
-        --scores results/test/summary.json --snapshot dist/pyiri-correction-data-v1.tar.gz
+    python scripts/package.py --source runs/train --out models/v2 --version 2.0 \
+        --scores runs/evaluate_test/summary.json \
+        --snapshot pyiri-correction-data-v1.tar.gz
+
+It refuses to write over a folder that already holds a packaged model
+(such as the release, models/v1) unless --force is given.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -64,8 +69,16 @@ def training_f107_81_max(drivers) -> float:
     return float(np.nanmax(X[:, list(g).index("f107_81")]))
 
 
+def text_sha256(path: str) -> str:
+    """sha256 of a text file read with LF line endings, so a checkout with
+    CRLF (git on Windows) hashes the same as one with LF."""
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def headline(path: str) -> dict:
-    s = json.load(open(path))["summary"]
+    with open(path, encoding="utf-8") as fh:
+        s = json.load(fh)["summary"]
     out = {}
     for key, (p, readout, grp, col) in HEADLINE.items():
         r = s[p][readout][grp]
@@ -81,11 +94,17 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", default=os.path.join(ROOT, "runs", "train"))
-    ap.add_argument("--out", default=os.path.join(ROOT, "models", "v1"))
-    ap.add_argument("--version", default="1.0")
-    ap.add_argument("--scores", default=os.path.join(ROOT, "results", "test", "summary.json"))
+    ap.add_argument("--out", required=True, help="the release folder to write, e.g. models/v2")
+    ap.add_argument("--version", required=True, help="the model version, e.g. 2.0")
+    ap.add_argument("--scores", required=True,
+                    help="the test-year summary.json from scripts/evaluate.py --split test")
     ap.add_argument("--snapshot", help="the data archive the model trained on, to hash")
+    ap.add_argument("--force", action="store_true",
+                    help="write over a folder that already holds a packaged model")
     args = ap.parse_args()
+    if os.path.exists(os.path.join(args.out, "manifest.json")) and not args.force:
+        sys.exit(f"{args.out} already holds a packaged model; choose another --out "
+                 "or pass --force to replace it")
     os.makedirs(os.path.join(args.out, "folds"), exist_ok=True)
 
     names = ([f"model_seen_seed{s}.pt" for s in SEEDS]
@@ -137,7 +156,7 @@ def main() -> None:
                                  "prediction",
                           "seeds": list(FOLD_SEEDS),
                           "files": {n: files[n] for n in names if n.startswith("folds/")}},
-        "training": {"splits": "splits/v4.json", "splits_sha256": sha256(splits),
+        "training": {"splits": "splits/v4.json", "splits_sha256": text_sha256(splits),
                      "train_years": TRAIN_YEARS, "validation_years": [2014, 2017],
                      "test_years": [2023, 2024], "stations": len(ref["codes"]),
                      "label_screen": "station-years with more than 20% of daytime "
@@ -158,7 +177,8 @@ def main() -> None:
     if args.snapshot:
         manifest["training"]["data_snapshot"] = os.path.basename(args.snapshot)
         manifest["training"]["data_snapshot_sha256"] = sha256(args.snapshot)
-    with open(os.path.join(args.out, "manifest.json"), "w") as fh:
+    with open(os.path.join(args.out, "manifest.json"), "w", encoding="utf-8",
+              newline="\n") as fh:
         json.dump(manifest, fh, indent=1)
         fh.write("\n")
     print(f"wrote {args.out}: {len(files)} networks, {len(groups)} inputs, "

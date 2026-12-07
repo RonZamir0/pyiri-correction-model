@@ -34,7 +34,8 @@ def test_rejects_short_driver_history():
 
 
 def test_manifest_matches_the_inputs():
-    man = json.load(open(os.path.join(RELEASE, "manifest.json")))
+    with open(os.path.join(RELEASE, "manifest.json"), encoding="utf-8") as fh:
+        man = json.load(fh)
     _, groups = model.features(flat_drivers(), pd.DatetimeIndex(["2024-05-01 12:00"]))
     assert man["inputs"]["groups"] == list(groups) and man["inputs"]["count"] == 61
 

@@ -229,10 +229,13 @@ def main() -> None:
                 f"{s[bar]['median']:.3f}, beats it at {wins} of {n} (significant from "
                 f"{k}) -> {'better' if better else 'not shown better'}")
 
-    pd.DataFrame(out_rows).to_csv(os.path.join(out, "per_station.csv"), index=False)
-    with open(os.path.join(out, "summary.json"), "w") as fh:
+    pd.DataFrame(out_rows).to_csv(os.path.join(out, "per_station.csv"), index=False,
+                                  lineterminator="\n")
+    models = os.path.relpath(os.path.abspath(args.models), ROOT).replace(os.sep, "/")
+    with open(os.path.join(out, "summary.json"), "w", encoding="utf-8",
+              newline="\n") as fh:
         json.dump({"split": args.split, "years": spec["year"][target],
-                   "models": os.path.relpath(os.path.abspath(args.models), ROOT),
+                   "models": models,
                    "summary": summary, "storm_median_ci": cis}, fh, indent=1, default=str)
     log(f"wrote {out}/per_station.csv and summary.json")
 

@@ -70,5 +70,5 @@ def time_labels(spec: dict, axis: str, index: pd.DatetimeIndex) -> pd.Series:
 
 
 def load(path: str) -> dict:
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return json.load(f)

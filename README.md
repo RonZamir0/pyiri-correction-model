@@ -6,11 +6,11 @@ returns PyIRI's foF2 (peak plasma frequency, MHz) and hmF2 (peak height, km)
 together with corrected values.
 
 On 2023 and 2024, years held out of all training and design choices, the
-model removes about 30% of PyIRI's foF2 error at the median ionosonde
-(1.43 MHz down to 1.09 MHz), 37% during geomagnetic storms and 61% in the
-May 2024 storm. At stations it never trained on it still removes 27%. hmF2
-improves less (16%). [MODEL_CARD.md](MODEL_CARD.md) has the full scores and
-the model's limits.
+model lowers PyIRI's foF2 error at the median ionosonde from 1.43 MHz to
+1.09 MHz RMSE, removing about 30% of PyIRI's mean squared error. It removes
+37% during geomagnetic storms, 61% in the May 2024 storm and 27% at
+stations it never trained on. hmF2 improves less (16%).
+[MODEL_CARD.md](MODEL_CARD.md) has the full scores and the model's limits.
 
 ![How the model corrects PyIRI](figures/report_network.png)
 
@@ -22,63 +22,100 @@ fixed set of spherical-harmonic coefficients that depend on month and solar
 flux. They do not respond to geomagnetic storms or to the day-to-day state
 of the Sun.
 
-The network reads the recent space weather for an hour (61 numbers: solar
-flux F10.7, the geomagnetic indices Kp, Dst and AE over the past day, and
-the day of the year) and outputs a correction to those coefficients. PyIRI's
-own basis functions then turn the corrected coefficients into values at any
+For each hour, the network reads 61 numbers describing recent space
+weather: the solar flux F10.7 (today, yesterday and its 81-day mean), the
+geomagnetic indices Kp, Dst and AE over the past day, and the day of the
+year. It outputs a correction to PyIRI's coefficients, and PyIRI's own
+basis functions turn the corrected coefficients into values at any
 location. The network never sees a location, so a single model covers the
 whole globe, including places without an ionosonde.
 
-It was trained on hourly measurements from 103 ionosondes, 2010 to 2022,
-against which PyIRI's error was computed. The released model averages 5
-networks trained with different random seeds.
+It was trained on hourly foF2 and hmF2 from 103 ionosondes over 2010 to
+2022, with 2014 and 2017 kept aside for validation. The released model
+averages 5 networks trained with different random seeds.
 
 ## Install
 
-Python 3.11 or later.
+Requires Python 3.11 or later and runs on macOS, Linux and Windows. The
+download commands also need `curl`, which comes with macOS, Windows 10 and
+later, and most Linux distributions.
+
+On macOS or Linux:
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e ".[test]"
 ```
 
-or with conda:
+On Windows (PowerShell):
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[test]"
+```
+
+Or with conda:
 
 ```bash
-conda env create -f environment.yml && conda activate pyiri-correction-model
+conda env create -f environment.yml
+conda activate pyiri-correction-model
 pip install --no-deps -e .
 ```
 
-PyIRI is pinned to 0.1.7, the version the model was trained against; it
+PyIRI is pinned to 0.1.7, the version the model was trained against. It
 installs with its own coefficient files.
 
-Check that the installation reproduces PyIRI exactly (about a minute):
+To check the installation (under a minute):
 
 ```bash
-python -m iricoeff.basis       # every "max relative error" must be below 1e-10
-pytest                         # all tests pass (some need the data below)
+python -m iricoeff.basis    # every "max relative error" must be below 1e-10
+pytest                      # two tests are skipped until the data below is present
 ```
+
+The first command confirms that this package reproduces PyIRI's own
+output to machine precision.
+
+The commands below work in any of these shells, except the checksum
+check, which has a separate Windows version.
 
 ## Get the data
 
-The dataset (hourly labels at 103 stations, 2010 to 2024, and the hourly
-indices, 1999 to 2024) is a 450 MB archive attached to this repository's
-GitHub release `data-v1`. From the repository root:
+The dataset holds every ionosonde sounding at the 103 stations from 2010 to
+2024, and the hourly space-weather indices from 1999 to 2024. It is a
+450 MB archive attached to this repository's GitHub release `data-v1`.
+From the repository root, download it with the
+[GitHub CLI](https://cli.github.com/) (or from the release page), check it
+and unpack it:
 
 ```bash
 gh release download data-v1 --repo RonZamir0/pyiri-correction-model
 shasum -a 256 -c pyiri-correction-data-v1.tar.gz.sha256
-tar -xzf pyiri-correction-data-v1.tar.gz     # creates data/labels/ and data/drivers.parquet
+tar -xzf pyiri-correction-data-v1.tar.gz    # creates data/labels/ and data/drivers.parquet
 ```
 
-Or rebuild it from the public sources with `sh scripts/fetch_data.sh`
-(several hours, mostly the ionosonde downloads, which NOAA rate-limits).
-The archive is still updated, so a rebuild can differ slightly from the
-snapshot; `scripts/baselines.py` reports whether it matches.
+On Windows, check the archive in PowerShell instead of with `shasum`. This
+prints `True` when the checksum matches:
 
-To only make predictions you need just the indices, which take seconds to
-download for any years (start at least 120 days before the first hour you
-predict):
+```powershell
+(Get-FileHash pyiri-correction-data-v1.tar.gz).Hash -eq (Get-Content pyiri-correction-data-v1.tar.gz.sha256).Split()[0]
+```
+
+`tar` is built into Windows 10 and later. GNU tar (Linux, Git Bash) prints
+an "Ignoring unknown extended header keyword" warning for each file,
+because the archive was made on macOS. The warnings are harmless.
+
+You can also rebuild the dataset from its public sources with
+`python scripts/fetch_data.py`. This takes several hours, mostly for the
+ionosonde downloads, which NOAA rate-limits. The script skips files it has
+already fetched, so it can be stopped and restarted. NOAA's archive is
+still being updated, so a rebuild can differ slightly from the snapshot;
+`scripts/baselines.py` reports whether your data match it.
+
+To make predictions only, you need just the indices, which download in
+seconds. Start at least 120 days before the first hour you want to
+predict:
 
 ```bash
 python -m iricoeff.fetch_drivers --years 2023-2024 --out data/drivers.parquet
@@ -86,13 +123,15 @@ python -m iricoeff.fetch_drivers --years 2023-2024 --out data/drivers.parquet
 
 ## Make predictions
 
-From the shell, hourly, at one or more locations (geographic degrees,
-longitude east from -180 to 180):
+From the command line, for every hour in a range and at one or more
+locations (geographic degrees, longitude east from -180 to 180):
 
 ```bash
-python -m iricoeff.model --time 2024-05-11T00 --end 2024-05-11T23 \
-    --lat 40 50 --lon -105.3 14.6 [--csv out.csv]
+python -m iricoeff.model --time 2024-05-11T00 --end 2024-05-11T23 --lat 40 50 --lon -105.3 14.6
 ```
+
+This prints a table. Add `--csv out.csv` to save it instead, and see
+`python -m iricoeff.model --help` for the other options.
 
 From Python:
 
@@ -107,109 +146,120 @@ out = model.predict(ens, pd.date_range("2024-05-11", periods=24, freq="h"),
 # columns: time, lat, lon, foF2_pyiri, foF2, hmF2_pyiri, hmF2, hmF2_corrected
 ```
 
-`foF2` and `hmF2` are the corrected values; the `_pyiri` columns are PyIRI
-0.1.7 as shipped. An hour with a missing index gets NaN in the corrected
-columns.
+`foF2` and `hmF2` are the corrected values, and the `_pyiri` columns are
+PyIRI 0.1.7 as shipped. If an index is missing for an hour, that hour's
+corrected values are NaN.
 
-One rule to know: when the 81-day mean of F10.7 is above 157 sfu (high solar
-activity, beyond anything in the training years), the model returns PyIRI's
-hmF2 unchanged and `hmF2_corrected` is False, because its hmF2 correction
-does not extrapolate there. foF2 is always corrected. Pass
-`hmf2_max_f107_81=None`, or `--no-hmf2-fallback`, to turn this off.
+One rule to know: when the 81-day mean of F10.7 is above 157 sfu (high
+solar activity, beyond anything in the training years), the model returns
+PyIRI's hmF2 unchanged and sets `hmF2_corrected` to False, because its hmF2
+correction does not extrapolate there. foF2 is always corrected. To turn
+this off, pass `hmf2_max_f107_81=None` in Python or `--no-hmf2-fallback` on
+the command line.
 
 ## Reproduce the results
 
-Each step reads `data/`, prints what it checks and writes to `runs/`. The
-first one to run builds a cache of PyIRI and the basis at every station and
-hour (a few minutes, once).
+Each step reads `data/`, prints the checks it makes and writes its output
+to `runs/`. The first step you run also builds a cache of PyIRI and its
+basis at every station and hour, which takes a few minutes once.
 
-1. Baselines: PyIRI and simple per-station offsets, on the validation
-   years 2014 and 2017 (a few minutes). Its first lines check that your
-   data match the released dataset.
+1. **Baselines.** Scores PyIRI and simple per-station offsets on the
+   validation years 2014 and 2017 (a few minutes). Its first lines check
+   that your data match the released dataset.
 
    ```bash
-   python scripts/baselines.py                   # -> runs/baselines/
+   python scripts/baselines.py                       # -> runs/baselines/
    ```
 
-2. Train: the 5 networks of the model, plus 15 networks that each leave
-   out one fifth of the stations, used to score stations a network never
-   saw. About 30 minutes on a laptop CPU; no GPU needed.
+2. **Train.** Trains the 5 networks of the model, plus 15 networks that
+   each leave out one fifth of the stations; those are used to score
+   stations a network never saw. This takes about 30 minutes on a laptop
+   CPU, and no GPU is needed. The smoke test trains 2 networks for 3 epochs
+   in under a minute, to check the setup first.
 
    ```bash
-   python scripts/train.py                       # -> runs/train/
-   python scripts/train.py --smoke --out /tmp/smoke   # a 1-minute test first
+   python scripts/train.py --smoke --out runs/smoke   # quick check
+   python scripts/train.py                            # -> runs/train/
    ```
 
-   Loss curves go to `runs/train/training_curves/`. Training stops early on
-   the validation loss; the test years are never loaded.
+   Training stops early on the validation loss, and the test years are
+   never loaded. Loss curves go to `runs/train/training_curves/`.
 
-3. Evaluate on the validation years, the released model or your own:
+3. **Evaluate on the validation years**, for the released model or one you
+   trained:
 
    ```bash
-   python scripts/evaluate.py                    # models/v1 -> runs/evaluate_validation/
+   python scripts/evaluate.py                         # models/v1 -> runs/evaluate_validation/
    python scripts/evaluate.py --models runs/train
    ```
 
-4. Evaluate on the test years 2023 and 2024:
+4. **Evaluate on the test years** 2023 and 2024:
 
    ```bash
-   python scripts/evaluate.py --split test       # -> runs/evaluate_test/
+   python scripts/evaluate.py --split test            # -> runs/evaluate_test/
    ```
 
    The released model was scored on the test years once, after every
-   choice was made; that scorecard is in `results/test/`. Use the test
-   years to reproduce it or to score a finished model, never to choose
-   between versions, or they stop measuring anything.
+   design choice had been made; that scorecard is in `results/test/`. Use
+   the test years only to reproduce it or to score a finished model, never
+   to choose between versions, or they stop being an independent test.
 
-5. Package a trained model like `models/v1`:
+5. **Package** a trained model as a release folder like `models/v1`. The
+   script will not write over an existing release unless you pass
+   `--force`.
 
    ```bash
-   python scripts/package.py --source runs/train --out models/v2 --version 2.0 \
-       --scores runs/evaluate_test/summary.json
+   python scripts/package.py --source runs/train --out models/v2 --version 2.0 --scores runs/evaluate_test/summary.json
    ```
 
-Retraining reproduces the released weights bit for bit on the setup that
+Retraining reproduces the released weights bit for bit on the machine that
 trained them (macOS on Apple silicon, Python 3.13, PyTorch 2.14). On other
-hardware or library versions expect differences in the last digits of the
-weights, not in the scores.
+hardware or library versions, expect the weights and scores to differ in
+their last digits. For example, evaluating the released model on Windows
+(x86, PyTorch 2.15) reproduces the scores in `results/` to within 0.002%.
 
 The reference outputs in `results/` are what these steps produce for the
 released model:
 
-| Folder | What | Made by |
+| Folder | Contents | Made by |
 |---|---|---|
 | `results/baselines/` | PyIRI and offset baselines, validation years | `baselines.py` |
 | `results/validation/` | the model, validation years | `evaluate.py` |
 | `results/test/` | the model, test years (the scorecard) | `evaluate.py --split test` |
 | `results/training_curves/` | loss by epoch for all 20 networks | `train.py` |
 
-In `summary.json`, `summary[param][readout][group][model]` holds the median
-and mean RMSE across stations, the median share of PyIRI's error removed,
-the median bias, and `beats_<other>`, the number of stations where that
-model's RMSE is lower. `group` is "seen" (stations the model trained on) or
-"new site" (each station scored by the network that never saw it).
-`per_station.csv` has every station's RMSE, bias and hour count.
+In each `summary.json`, `summary[param][readout][group][model]` holds:
+
+- the median and mean RMSE across stations,
+- the median share of PyIRI's mean squared error removed,
+- the median bias (observed minus predicted),
+- `beats_<other>`: the number of stations where this model's RMSE is lower
+  than `<other>`'s.
+
+`group` is "seen" (stations the model trained on) or "new site" (each
+station scored by the network that never saw it). `per_station.csv` has
+every station's RMSE, bias and hour count.
 
 ## Repository layout
 
 ```
 src/iricoeff/
-  model.py           load the model and predict anywhere; the 61 inputs
-  network.py         the network and its training loop
-  data.py            labels, PyIRI as shipped, the basis, the cache, the test-year lock
-  basis.py           PyIRI's coefficients and basis as plain arrays (verified against PyIRI)
-  baselines.py       PyIRI plus fitted offsets
-  scoring.py         per-station scores, summaries, storm windows, latitude bands
-  splits.py          train, validation and test labels for every hour
-  plots.py           loss curves
-  fetch_drivers.py   download OMNI2 indices
-  fetch_ionosonde.py download ionosonde labels from the NOAA mirror
-  sources.py         download helpers
-scripts/             baselines, train, evaluate, package, fetch_data.sh
-splits/v4.json       the frozen split: years, storms, stations and their groups
-models/v1/           the released model: 5 networks, 15 fold networks, manifest
-results/             reference outputs (see above)
-figures/             summary figures
+  model.py            load the model and predict anywhere; the 61 inputs
+  network.py          the network and its training loop
+  data.py             labels, PyIRI as shipped, the basis, the cache, the test-year lock
+  basis.py            PyIRI's coefficients and basis as plain arrays (verified against PyIRI)
+  baselines.py        PyIRI plus fitted offsets
+  scoring.py          per-station scores, summaries, storm windows, latitude bands
+  splits.py           train, validation and test labels for every hour
+  plots.py            loss curves
+  fetch_drivers.py    download the OMNI2 indices
+  fetch_ionosonde.py  download ionosonde soundings from the NOAA mirror
+  sources.py          download helpers
+scripts/              baselines.py, train.py, evaluate.py, package.py, fetch_data.py
+splits/v4.json        the frozen split: years, storms, stations and their groups
+models/v1/            the released model: 5 networks, 15 fold networks, manifest
+results/              reference outputs (see above)
+figures/              summary figures
 tests/
 ```
 
@@ -218,10 +268,11 @@ tests/
 - PyIRI's basis is in quasi-dipole latitude and magnetic local time, not
   geographic latitude and UT, so the basis at a station changes with the
   hour. `basis.py` explains how the correction plugs into it.
-- In the raw ionosonde files a missing value is `0.000`, not NaN; the
-  fetcher masks it. Autoscaled outliers such as foF2 = 110 MHz occur in
-  about 0.2% of records; the loader keeps foF2 1 to 20 MHz and hmF2 150 to
-  600 km.
+- In the raw ionosonde files a missing value is written as `0.000`, not
+  NaN; the fetcher masks it. Autoscaled outliers such as foF2 = 110 MHz
+  also occur, so the loader keeps only foF2 from 1 to 20 MHz and hmF2 from
+  150 to 600 km. In the released dataset that drops 0.07% of foF2 values
+  and 0.5% of hmF2 values.
 - Never split hourly ionosonde data at random: neighbouring hours are
   nearly identical, so a random split overstates skill. This repository
   splits by year and, for new sites, by station group.

@@ -46,6 +46,13 @@ def get(url: str) -> bytes:
         time.sleep(pause)
 
 
+def _quote(s: str) -> str:
+    """Escape a value for a double-quoted string in a curl config file, where
+    backslash is an escape character: unescaped, a Windows path such as
+    C:\\Users\\...\\tmp\\070.dat loses its separators and \\t becomes a tab."""
+    return s.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def get_many(jobs: dict[str, str], parallel: int = 16) -> dict[str, bool]:
     """Download {url: output_path} in parallel. Returns {url: succeeded}.
 
@@ -61,7 +68,7 @@ def get_many(jobs: dict[str, str], parallel: int = 16) -> dict[str, bool]:
     for pause in (*RETRY_PAUSES, None):
         with tempfile.NamedTemporaryFile("w", suffix=".curl", delete=False) as fh:
             for url, path in todo.items():
-                fh.write(f'url = "{url}"\noutput = "{path}"\n')
+                fh.write(f'url = "{_quote(url)}"\noutput = "{_quote(path)}"\n')
             cfg = fh.name
         try:
             p = subprocess.run([*_CURL, "--parallel", "--parallel-max", str(parallel),

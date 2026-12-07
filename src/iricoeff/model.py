@@ -120,11 +120,12 @@ def load(folder: str = DEFAULT_WEIGHTS, name: str = "seen") -> dict:
         raise FileNotFoundError(f"no model_{name}_seed*.pt in {folder}")
     manifest = None
     if os.path.exists(os.path.join(folder, "manifest.json")):
-        with open(os.path.join(folder, "manifest.json")) as fh:
+        with open(os.path.join(folder, "manifest.json"), encoding="utf-8") as fh:
             manifest = json.load(fh)
         files = {**manifest["ensemble"]["files"],
                  **manifest.get("fold_networks", {}).get("files", {})}
-        rel = [os.path.relpath(p, folder) for p in paths]
+        # manifest keys use "/" (folds/model_...), whatever the OS
+        rel = [os.path.relpath(p, folder).replace(os.sep, "/") for p in paths]
         if name == "seen" and sorted(rel) != sorted(manifest["ensemble"]["files"]):
             raise ValueError(f"{folder}: networks differ from the manifest's list")
         for p, r in zip(paths, rel):
@@ -243,7 +244,9 @@ def main() -> None:
                   hmf2_max_f107_81=None if args.no_hmf2_fallback else "manifest")
     version = (ens["manifest"] or {}).get("model_version", args.weights)
     if args.csv:
-        out.to_csv(args.csv, index=False)
+        if os.path.dirname(args.csv):
+            os.makedirs(os.path.dirname(args.csv), exist_ok=True)
+        out.to_csv(args.csv, index=False, lineterminator="\n")
         print(f"wrote {len(out)} rows to {args.csv} (model {version})")
         return
     with pd.option_context("display.max_rows", None, "display.width", 120):

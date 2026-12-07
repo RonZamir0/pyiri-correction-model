@@ -1,0 +1,10 @@
+# Check text files out with LF on every OS. splits/v4.json is hashed into
+# each model's manifest (training.splits_sha256), and a CRLF checkout on
+# Windows would change that hash.
+* text=auto eol=lf
+
+*.pt binary
+*.png binary
+*.parquet binary
+*.npy binary
+*.gz binary

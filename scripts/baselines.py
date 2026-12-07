@@ -163,8 +163,10 @@ def main() -> None:
         print_summary(f"validation, stations held out of the fit, {p}", s, new_keys,
                       UNITS[p])
 
-    pd.DataFrame(rows).to_csv(os.path.join(args.out, "per_station.csv"), index=False)
-    with open(os.path.join(args.out, "summary.json"), "w") as fh:
+    pd.DataFrame(rows).to_csv(os.path.join(args.out, "per_station.csv"), index=False,
+                              lineterminator="\n")
+    with open(os.path.join(args.out, "summary.json"), "w", encoding="utf-8",
+              newline="\n") as fh:
         json.dump({"split": "validation", "summary": summary}, fh, indent=1, default=str)
     print(f"wrote {args.out}/per_station.csv and summary.json")
 

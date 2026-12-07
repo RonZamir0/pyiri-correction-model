@@ -11,7 +11,7 @@ the archive holds for it:
 
     python -m iricoeff.fetch_ionosonde --out data/labels
     python -m iricoeff.fetch_ionosonde --stations BC840 --years 2015 --days 70-80 \
-        --out /tmp/smoke                       # a quick test first
+        --out runs/fetch_smoke                 # a quick test first
 
 NOAA throttles bursts with HTTP 429; downloads are retried with growing
 pauses. Fetching one station at a time with ``--parallel 4`` is gentlest.
@@ -96,8 +96,11 @@ def fetch_year(ursi: str, year: int, parallel: int = 16,
         jobs = {f"{NOAA}/{ursi}/{year}/daily/{d}/misc/{ursi}_{year}{d}.dat":
                 os.path.join(tmp, f"{d}.dat") for d in days}
         ok = get_many(jobs, parallel=parallel)
-        frames = [parse_dat(open(jobs[u], errors="replace").read(), ursi)
-                  for u, good in ok.items() if good]
+        frames = []
+        for u, good in ok.items():
+            if good:
+                with open(jobs[u], encoding="utf-8", errors="replace") as fh:
+                    frames.append(parse_dat(fh.read(), ursi))
     frames = [f for f in frames if not f.empty]
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
@@ -119,7 +122,7 @@ def main() -> None:
     if args.days:
         d0, _, d1 = args.days.partition("-")
         doys = range(int(d0), int(d1 or d0) + 1)
-    with open(args.splits) as fh:
+    with open(args.splits, encoding="utf-8") as fh:
         spec = json.load(fh)
     st = spec["station"]["stations"]
     y0, y1 = spec["years"]

@@ -15,7 +15,7 @@ never read. Loss curves are written to <out>/curves/ (CSV) and
 few minutes the first time to build the data cache.
 
     python scripts/train.py                          # writes runs/train/
-    python scripts/train.py --smoke --out /tmp/smoke # 1 seed, 3 epochs, a quick test
+    python scripts/train.py --smoke --out runs/smoke # 1 seed, 3 epochs, a quick test
 
 Then score the result with ``scripts/evaluate.py --models runs/train``.
 """
@@ -136,7 +136,8 @@ def main() -> None:
                                            log, monitor={"train": tr})
             curves[f"seed {seed}"] = pd.DataFrame(curve)
             curves[f"seed {seed}"].to_csv(
-                os.path.join(args.out, "curves", f"{name}_seed{seed}.csv"), index=False)
+                os.path.join(args.out, "curves", f"{name}_seed{seed}.csv"), index=False,
+                lineterminator="\n")
             torch.save({"state_dict": net.state_dict(), "input_stats": stats,
                         "groups": groups.tolist(), "codes": codes, "scale": sd.tolist(),
                         "held_out": [codes[c] for c in np.flatnonzero(held)],

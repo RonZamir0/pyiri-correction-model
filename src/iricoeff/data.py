@@ -182,7 +182,8 @@ def load(splits=SPLITS, labels=LABELS, drivers=DRIVERS, cache=CACHE,
         np.save(os.path.join(path, "obs.npy"), obs.astype(np.float32))
         np.save(os.path.join(path, "pyiri.npy"), pyiri.astype(np.float32))
         np.save(os.path.join(path, "fsh.npy"), fsh)
-        with open(os.path.join(path, "manifest.json"), "w") as fh:
+        with open(os.path.join(path, "manifest.json"), "w", encoding="utf-8",
+                  newline="\n") as fh:
             json.dump({"splits": splits, "labels": labels, "drivers": drivers,
                        "codes": codes, "years": [years[0], years[-1]]}, fh, indent=1)
         log(f"built in {(time.time() - t0) / 60:.1f} min")
