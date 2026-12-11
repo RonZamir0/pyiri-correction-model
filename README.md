@@ -306,3 +306,9 @@ Ionosonde data: the Global Ionospheric Radio Observatory (GIRO, Lowell
 DIDBase), through the NOAA NCEI mirror, and each station's data provider.
 GIRO asks that the provider of each station be acknowledged. Indices: NASA
 GSFC OMNIWeb (OMNI2). Background model: PyIRI 0.1.7 (Forsythe et al.).
+
+The ionosonde data are licensed CC BY-NC-SA 4.0
+(https://creativecommons.org/licenses/by-nc-sa/4.0/) under the GIRO Rules of
+the Road. The data archive in the `data-v1` release contains that data
+filtered and converted to parquet; it is shared under the same license.
+Please acknowledge each station's data provider.
