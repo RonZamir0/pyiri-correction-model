@@ -174,6 +174,25 @@ correction does not extrapolate there. foF2 is always corrected. To turn
 this off, pass `hmf2_max_f107_81=None` in Python or `--no-hmf2-fallback` on
 the command line.
 
+## Explore in the viewer
+
+A local app shows the model in three views: a global map of PyIRI, the
+corrected values and their difference for any hour; observed, PyIRI and
+corrected at any of the 103 ionosondes; and the space-weather indices the
+model reads. It opens on the May 2024 storm, has four more featured
+periods, and accepts any period of up to 7 days the driver file covers.
+
+```bash
+pip install -e ".[app]"
+python -m iricoeff.app               # opens http://localhost:8501
+python -m iricoeff.app.precompute    # optional: build the featured maps ahead (about 10 s each)
+```
+
+It needs `data/drivers.parquet`, and `data/labels/` for observations at
+the stations. Each new period's global map takes about 10 seconds once and
+is then cached under `data/cache/app/`. `docs/app-spec.md` describes what
+each view shows.
+
 ## Reproduce the results
 
 Each step reads `data/`, prints the checks it makes and writes its output
@@ -278,11 +297,13 @@ src/iricoeff/
   fetch_drivers.py    download the OMNI2 indices
   fetch_ionosonde.py  download ionosonde soundings from the NOAA mirror
   sources.py          download helpers
+  app/                the viewer (python -m iricoeff.app); docs/app-spec.md
 scripts/              baselines.py, train.py, evaluate.py, package.py, fetch_data.py
 splits/v4.json        the frozen split: years, storms, stations and their groups
 models/v1/            the released model: 5 networks, 15 fold networks, manifest
 results/              reference outputs (see above)
 figures/              summary figures
+docs/                 the viewer's specification and test matrix
 tests/
 ```
 

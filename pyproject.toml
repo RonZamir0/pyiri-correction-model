@@ -21,9 +21,13 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8.0"]
+app = ["streamlit>=1.61", "plotly>=7.2"]   # the versions tested
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"iricoeff.app" = ["*.geojson"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
