@@ -9,9 +9,11 @@ from __future__ import annotations
 import functools
 import json
 import os
+import re
 
 import numpy as np
 import pandas as pd
+from plotly import colors as _plotly_colors
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 COASTLINE_FILE = os.path.join(HERE, "ne_110m_coastline.geojson")   # Natural Earth, public domain
@@ -36,7 +38,33 @@ SEQUENTIAL = "Viridis"
 DIVERGING = "RdBu_r"          # blue = model lowers the value, red = raises it
 
 LAYERS = {"pyiri": "PyIRI", "corrected": "Corrected",
-          "difference": "Difference (corrected − PyIRI)"}
+          "difference": "Difference (corrected − PyIRI)", "spread": "Network spread"}
+
+
+def theme_safe_scale(name) -> list:
+    """A Plotly colour scale as a list, with any colour that Streamlit's chart
+    theme uses as a placeholder (#000001 to #000040, swapped for theme
+    colours in the browser) nudged off it: Magma starts at #000004, which
+    Streamlit draws as pink."""
+    out = []
+    for pos, c in _plotly_colors.get_colorscale(name):
+        if re.fullmatch(r"#0000[0-9a-f]{2}", c.lower()):
+            c = "#01" + c[3:]
+        out.append([pos, c])
+    return out
+
+
+SPREAD_SCALE = theme_safe_scale("Magma")   # sequential, distinct from the value layers' Viridis
+SKILL_SCALE = "RdBu"          # skill map: blue = the model removes error, red = adds it
+UNSCORED = "#8a8984"          # hollow markers for stations with too few hours
+
+# Map overlays: each drawn over a dark halo so it reads on any colour scale.
+HALO = "rgba(20, 20, 20, 0.75)"
+TERMINATOR = "#f4f1e8"        # day/night line, dashed
+DIP_EQUATOR = "#ff5ad1"       # magnetic equator, dotted
+DIP_EQUATOR_ON_SPREAD = "#3fe0ff"   # on the Magma spread layer, where pink hides
+SUN = "#ffc21a"               # subsolar point marker
+SELECTED = "#ffffff"          # outline of the selected cell (over a dark halo)
 
 
 def unit(param: str) -> str:
@@ -59,17 +87,19 @@ def fmt_value(v: float, param: str) -> str:
 
 
 def fmt_lat(lat: float) -> str:
-    """'40.0°N', '35.3°S', '0.0°'."""
-    if lat == 0:
-        return "0.0°"
-    return f"{abs(lat):.1f}°{'N' if lat > 0 else 'S'}"
+    """'40.0°N', '35.3°S', '0.0°' (also for values that round to it)."""
+    text = f"{abs(lat):.1f}°"
+    if text == "0.0°":
+        return text
+    return f"{text}{'N' if lat > 0 else 'S'}"
 
 
 def fmt_lon(lon: float) -> str:
-    """'105.3°W', '14.6°E', '0.0°', '180.0°'."""
-    if lon == 0 or abs(lon) == 180:
-        return f"{abs(lon):.1f}°"
-    return f"{abs(lon):.1f}°{'E' if lon > 0 else 'W'}"
+    """'105.3°W', '14.6°E', '0.0°', '180.0°' (also for values that round to them)."""
+    text = f"{abs(lon):.1f}°"
+    if text in ("0.0°", "180.0°"):
+        return text
+    return f"{text}{'E' if lon > 0 else 'W'}"
 
 
 def fmt_place(lat: float, lon: float) -> str:

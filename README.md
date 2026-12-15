@@ -176,11 +176,18 @@ the command line.
 
 ## Explore in the viewer
 
-A local app shows the model in three views: a global map of PyIRI, the
-corrected values and their difference for any hour; observed, PyIRI and
-corrected at any of the 103 ionosondes; and the space-weather indices the
-model reads. It opens on the May 2024 storm, has four more featured
-periods, and accepts any period of up to 7 days the driver file covers.
+A local app shows the model in four views:
+
+- a global map of PyIRI, the corrected values, their difference and the
+  spread of the ensemble's five networks for any hour, with the day/night
+  line and the magnetic equator, an animation through the period, and
+  the time series of any cell you click;
+- observed, PyIRI and corrected at any of the 103 ionosondes;
+- each station's skill in the released evaluation (`results/`);
+- the space-weather indices the model reads.
+
+It opens on the May 2024 storm, has four more featured periods, and
+accepts any period of up to 7 days the driver file covers.
 
 ```bash
 pip install -e ".[app]"

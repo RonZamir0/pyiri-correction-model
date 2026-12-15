@@ -28,7 +28,7 @@ needs_labels = pytest.mark.skipif(not (HAVE_DRIVERS and HAVE_LABELS),
                                   reason="data/labels not present")
 
 CUSTOM = "Custom period"
-MAP, STATION, DRIVERS = 0, 1, 2          # tab positions
+MAP, STATION, SKILL, DRIVERS = 0, 1, 2, 3          # tab positions
 BACK, FWD = "◀ hour", "hour ▶"
 HELD_OUT = "held out: never used to train or tune the model"
 
@@ -200,7 +200,7 @@ def test_first_load():                                                       # A
     assert at.session_state["period_label"] == MAY.label
     assert at.session_state["param"] == "foF2"
     assert hour_of(at) == MAY.start
-    assert [t.label for t in at.tabs] == ["Global map", "Station", "Space weather"]
+    assert [t.label for t in at.tabs] == ["Global map", "Station", "Station skill", "Space weather"]
     assert at.select_slider(key="hour").options[0] == style.fmt_hour(MAY.start)
     assert len(at.select_slider(key="hour").options) == 97
     assert at.radio(key="param").value == "foF2"
@@ -219,8 +219,8 @@ def test_each_featured_period(period):                                       # A
     ok(at)
     assert hour_of(at) == period.start
     assert len(at.select_slider(key="hour").options) == period.hours.size
-    assert len(at.tabs) == 3
-    for i in range(3):                                   # every view drew something
+    assert len(at.tabs) == 4
+    for i in range(4):                                   # every view drew something
         assert texts(at.tabs[i]) or at.tabs[i].get("plotly_chart")
         assert "being built" not in tab_text(at, i)
 
@@ -233,7 +233,7 @@ def test_custom_period_valid(days):                                          # A
     assert at.session_state["period_label"] == CUSTOM
     assert len(at.select_slider(key="hour").options) == 24 * days
     assert hour_of(at) == pd.Timestamp("2024-05-10")
-    assert len(at.tabs) == 3
+    assert len(at.tabs) == 4
     assert f"{24 * days} hours" in text_of(at.main)
 
 
@@ -280,7 +280,7 @@ def test_custom_period_invalid_recovers():                                   # A
     assert len(at.error) == 1 and len(at.tabs) == 0
     at.date_input(key="custom_start").set_value(dt.date(2024, 5, 10)).run()
     ok(at)
-    assert len(at.tabs) == 3
+    assert len(at.tabs) == 4
 
 
 @needs_drivers
@@ -352,7 +352,7 @@ def test_switch_parameter_every_view_follows():                              # A
     at = set_hour(set_period(fresh(), SEP17.label), SEP17.start + pd.Timedelta(hours=30))
     hour = hour_of(at)
     for i in (MAP, STATION):                              # foF2: MHz, no km on the figures
-        s = " ".join(fig_strings(charts(at.tabs[i])[0]))
+        s = " ".join(fig_strings(charts(at.tabs[i])[0])).replace("IGRF, 300 km", "")   # legend name of the equator
         assert re.search(r"\bMHz\b", s) and not re.search(r"\bkm\b", s), (i, s[:300])
     at = pick(at, "radio", "param", "hmF2")
     ok(at)
@@ -389,7 +389,7 @@ def test_split_badge(period, held_out, word):                                # A
     if word != "train":
         assert not any(o in n for n in notes for o in others if o != "train"), notes
     # the badge sits once, above the tabs: not in any tab
-    for i in range(3):
+    for i in range(4):
         assert HELD_OUT not in tab_text(at, i)
 
 
@@ -437,11 +437,11 @@ def test_map_defaults_and_layers():                                          # M
     assert at.radio(key="map_layer").value == "difference"
     assert at.checkbox(key="map_stations").value is True
     assert list(at.radio(key="map_layer").options) == list(style.LAYERS.values())
-    assert len(charts(at.tabs[MAP])) == 1
-    for kind in ("pyiri", "corrected", "difference"):
+    assert len(charts(at.tabs[MAP])) == 2             # the map and the cell chart
+    for kind in ("pyiri", "corrected", "difference", "spread"):
         at = pick(at, "radio", "map_layer", kind)
         ok(at)
-        assert len(charts(at.tabs[MAP])) == 1
+        assert len(charts(at.tabs[MAP])) == 2
 
 
 @needs_drivers
@@ -486,7 +486,9 @@ def test_all_nan_hour_shows_reason_not_empty_map():                          # M
     hit = [v for v in infos if v.startswith("No values for this hour")]
     assert hit, infos
     assert len(hit[0]) > len("No values for this hour:") + 10       # says why
-    assert not at.tabs[MAP].get("plotly_chart")
+    # no map, but the cell chart is still drawn (spec: cell section drawn without values)
+    assert len(charts(at.tabs[MAP])) == 1
+    assert not any(t.get("type") == "heatmap" for f in charts(at.tabs[MAP]) for t in f["data"])
     for kind in ("corrected", "difference"):
         at = pick(at, "radio", "map_layer", kind)
         ok(at)
@@ -759,8 +761,8 @@ def test_values_table_follows_the_hour_buttons():                            # D
 @needs_drivers
 def test_tab_order_and_no_placeholders():                                    # spec: three tabs
     at = fresh()
-    assert [t.label for t in at.tabs] == ["Global map", "Station", "Space weather"]
-    for i in range(3):
+    assert [t.label for t in at.tabs] == ["Global map", "Station", "Station skill", "Space weather"]
+    for i in range(4):
         assert "being built" not in tab_text(at, i)
 
 

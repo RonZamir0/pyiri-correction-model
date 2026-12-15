@@ -360,3 +360,148 @@ def test_stations_with_obs(param):                                           # C
     assert codes and set(codes) <= {s.code for s in core.stations()}
     for c in codes:
         assert core.observed(c, p)[f"{param}_obs"].notna().any()
+
+
+# ---------------------------------------------------------------- round 2: spread
+
+@needs_drivers
+def test_spread_matches_each_network_through_predict(quiet_grid):           # C22
+    """Recompute with model.predict, one network at a time, at sample cells."""
+    g, ens = quiet_grid, core._ensemble()
+    assert len(ens["nets"]) == core.N_NETWORKS
+    ii, jj = np.array([0, 17, 30, 35]), np.array([3, 36, 60, 71])
+    per = [model.predict({**ens, "nets": [net]}, g.hours, g.lat[ii], g.lon[jj], core.drivers())
+           for net in ens["nets"]]
+    for k, (i, j) in enumerate(zip(ii, jj)):
+        rows = slice(k * g.hours.size, (k + 1) * g.hours.size)
+        for p in ("foF2", "hmF2"):
+            vals = np.stack([o[p].to_numpy()[rows] for o in per])        # (net, hour)
+            np.testing.assert_allclose(vals.mean(0), g.values[p]["corrected"][:, i, j],
+                                       rtol=1e-6, atol=1e-6)
+            np.testing.assert_allclose(vals.std(0), g.values[p]["spread"][:, i, j],
+                                       rtol=1e-5, atol=1e-6)
+
+
+@needs_drivers
+def test_spread_edge_hours(storm_grid):                                      # C23
+    hm = storm_grid.values["hmF2"]["spread"]
+    assert np.all(hm[np.isfinite(hm)] == 0)                     # every hour is a limit hour
+    assert np.nanmax(storm_grid.values["foF2"]["spread"]) > 0
+    gap = core.global_grid(core.check_period("2011-01-01", 2))
+    for p in ("foF2", "hmF2"):
+        v = gap.values[p]
+        np.testing.assert_array_equal(np.isnan(v["spread"]), np.isnan(v["corrected"]))
+        assert np.isnan(v["spread"][:21]).all()                 # 2011-01-01 has no F10.7
+        assert (v["spread"][np.isfinite(v["spread"])] >= 0).all()
+
+
+@needs_drivers
+def test_spread_color_range(storm_grid, quiet_grid):                         # C27
+    for g in (storm_grid, quiet_grid):
+        for p in ("foF2", "hmF2"):
+            lo, hi = core.color_range(g, p, "spread")
+            sp = g.values[p]["spread"]
+            assert lo == 0
+            assert hi == (np.nanmax(sp) if np.nanmax(sp) > 0 else 1.0)
+
+
+def test_cell_index():                                                       # C24
+    lat, lon = core.grid_axes()
+    g = core.Grid(pd.DatetimeIndex([]), lat, lon, {}, np.array([], bool))
+    for i in (0, 7, 35):
+        for j in (0, 40, 71):
+            assert core.cell_index(g, lat[i], lon[j]) == (i, j)
+    assert core.cell_index(g, -90, -180) == (0, 0)
+    assert core.cell_index(g, 90, 180) == (35, 71)
+    assert core.cell_index(g, 0, 0) == (18, 36)                 # an edge goes north / east
+    assert core.cell_index(g, -0.01, -0.01) == (17, 35)
+    assert core.cell_index(g, 10, 182.5) == core.cell_index(g, 10, -177.5) == (20, 0)
+    for s in core.stations():
+        i, j = core.cell_index(g, s.lat, s.lon)
+        assert lat[i] - 2.5 <= s.lat <= lat[i] + 2.5 and lon[j] - 2.5 <= s.lon <= lon[j] + 2.5
+
+
+# ---------------------------------------------------------------- round 2: skill
+
+def _summary(years):
+    with open(os.path.join(ROOT, "results", years, "summary.json"), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+@pytest.mark.parametrize("years", ["test", "validation"])
+def test_skill_table_rows_equal_the_results_file(years):                    # C25
+    assert tuple(_summary(years)["years"]) == core.SKILL_YEARS[years]
+    csv = pd.read_csv(os.path.join(ROOT, "results", years, "per_station.csv"),
+                      dtype={"station": str})
+    for p, readout, name, col in (("foF2", "all", "seen", "model"),
+                                  ("hmF2", "storms", "unseen", "model_new_site"),
+                                  ("foF2", "new site, under 500 km", "unseen", "model_new_site")):
+        t = core.skill_table(years, p, readout, name)
+        assert list(t.code) == [s.code for s in core.stations()]
+        sel = csv[(csv.param == p) & (csv.readout == readout)]
+        for _, r in t.sample(10, random_state=0).iterrows():
+            b = sel[(sel.station == r.code) & (sel.model == "pyiri")].iloc[0]
+            m = sel[(sel.station == r.code) & (sel.model == col)].iloc[0]
+            assert r.n == b.n
+            np.testing.assert_equal([r.rmse_pyiri, r.rmse_model, r.bias_model],
+                                    [b.rmse, m.rmse, m.bias])
+            if np.isfinite(b.rmse):
+                assert r.error_removed == pytest.approx(1 - (m.rmse / b.rmse) ** 2)
+            assert r.scored == (b.n >= (50 if readout.startswith("storms") else 100))
+    with pytest.raises(ValueError):
+        core.skill_table(years, "foF2", "new site, under 500 km", "seen")
+
+
+@pytest.mark.parametrize("years", ["test", "validation"])
+def test_skill_summary_equals_summary_json(years):                          # C26
+    summary = _summary(years)["summary"]
+    for p in ("foF2", "hmF2"):
+        for readout in core.skill_readouts(years):
+            for name, (group, key) in {"seen": ("seen", "model"),
+                                       "unseen": ("new site", "model_new_site")}.items():
+                if readout.startswith("new site") and name == "seen":
+                    continue
+                want = summary[p][readout][group]
+                got = core.skill_summary(core.skill_table(years, p, readout, name))
+                assert got["scored"] == want["scored"], (p, readout, name)
+                if want["scored"]:
+                    assert got["median_error_removed"] == pytest.approx(
+                        want[key]["share_removed"], abs=1e-12)
+                    assert got["beats_pyiri"] == want[key]["beats_pyiri"]
+
+
+@needs_drivers
+def test_spread_across_a_month_and_year_boundary():                          # C22
+    """2016-12-30 to 2017-01-01: two months' bases; checked against predict."""
+    g = core.global_grid(core.check_period("2016-12-30", 3))
+    ens = core._ensemble()
+    ii, jj = np.array([5, 20]), np.array([10, 50])
+    per = [model.predict({**ens, "nets": [net]}, g.hours, g.lat[ii], g.lon[jj], core.drivers())
+           for net in ens["nets"]]
+    for k, (i, j) in enumerate(zip(ii, jj)):
+        rows = slice(k * g.hours.size, (k + 1) * g.hours.size)
+        for p in ("foF2", "hmF2"):
+            vals = np.stack([o[p].to_numpy()[rows] for o in per])
+            np.testing.assert_allclose(vals.std(0), g.values[p]["spread"][:, i, j],
+                                       rtol=1e-5, atol=1e-6)
+
+
+def test_old_cache_formats_are_removed(tmp_path, monkeypatch):               # C7
+    monkeypatch.setitem(core.paths, "cache", str(tmp_path))
+    old = [tmp_path / "grid_0123456789abcdef0123.npz", tmp_path / "grid_v2_abc.npz"]
+    for f in old:
+        f.write_bytes(b"x")
+    current = tmp_path / f"grid_v{core.GRID_FORMAT}_abc.npz"
+    other = tmp_path / "notes.txt"
+    current.write_bytes(b"x")
+    other.write_text("keep")
+    core._remove_old_formats()
+    assert not any(f.exists() for f in old)
+    assert current.exists() and other.exists()
+
+
+@needs_drivers
+def test_new_grid_file_carries_the_format(tmp_cache):                        # C7
+    core.global_grid(core.check_period(DAY_STORM, 1))
+    names = [n for n in os.listdir(tmp_cache) if n.endswith(".npz")]
+    assert names and all(n.startswith(f"grid_v{core.GRID_FORMAT}_") for n in names)

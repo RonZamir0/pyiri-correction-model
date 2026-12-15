@@ -17,25 +17,26 @@ import threading
 import numpy as np
 import pandas as pd
 
-from .. import data, model
+from .. import basis, data, model
 from .. import splits as sp
 from ..network import PARAMS
 
 MAX_DAYS = 7
 GRID_STEP = 5.0
-KINDS = ("pyiri", "corrected", "difference")
+KINDS = ("pyiri", "corrected", "difference", "spread")
 CACHE_DIR = os.path.join(model.ROOT, "data", "cache", "app")
-GRID_FORMAT = 2                      # bump to invalidate cached grids
+GRID_FORMAT = 3                      # bump to invalidate cached grids (3: spread)
 _SPLIT_NAMES = {sp.TRAIN: "train", sp.VAL: "validation", sp.TEST: "test"}
 
 # Paths, overridable for tests (call clear_caches() after changing them).
 paths = {"weights": model.DEFAULT_WEIGHTS, "drivers": model.DEFAULT_DRIVERS,
-         "labels": data.LABELS, "splits": data.SPLITS, "cache": CACHE_DIR}
+         "labels": data.LABELS, "splits": data.SPLITS, "cache": CACHE_DIR,
+         "results": os.path.join(model.ROOT, "results")}
 
 
 def clear_caches() -> None:
     for f in (_load_drivers, _ensemble, _spec, stations, _station_year,
-              _stations_with_obs, _global_grid):
+              _stations_with_obs, _global_grid, _per_station):
         f.cache_clear()
 
 
@@ -166,6 +167,37 @@ def hmf2_limit() -> float:
 
 
 HMF2_LIMIT = 157.0                    # models/v1; test_core checks it against the manifest
+N_NETWORKS = 5                        # networks in the released ensemble (checked in test_core)
+
+
+def _network_corrections(hours: pd.DatetimeIndex, lat: np.ndarray,
+                         lon: np.ndarray) -> np.ndarray:
+    """Each network's correction (corrected − PyIRI), (network, param, hour,
+    location). The steps of ``model.predict`` with one network at a time:
+    NaN where an input is missing, 0 for hmF2 above the F10.7 limit. Their
+    mean is predict's correction, which test_core checks."""
+    ens = _ensemble()
+    X, groups = model.features(drivers(), hours)
+    valid = np.isfinite(X).all(1)
+    limit = (ens["manifest"] or {}).get("hmf2_max_f107_81")
+    hm_ok = (np.ones(hours.size, bool) if limit is None
+             else X[:, list(groups).index("f107_81")] <= limit)
+    days = hours.floor("D")
+    F = {}                                                   # (mode, 24, loc) per month
+    for ym in sorted({(d.year, d.month) for d in days.unique()}):
+        # only the degrees the network corrects: rows equal F_SH[:N_MODES] of the full basis
+        F[ym] = basis.build(*ym, np.arange(24.0), lat, lon, params=PARAMS,
+                            lmax=model.LMAX).F_SH
+    out = np.full((len(ens["nets"]), len(PARAMS), hours.size, lat.size), np.nan)
+    for k, net in enumerate(ens["nets"]):
+        dC = model.coefficient_correction({**ens, "nets": [net]}, X, groups)
+        dC[~valid] = np.nan
+        dC[valid & ~hm_ok, PARAMS.index("hmF2")] = 0.0
+        for day in days.unique():
+            rows = np.flatnonzero(days == day)
+            Fh = F[(day.year, day.month)][:, hours.hour[rows]]   # (mode, row, loc)
+            out[k][:, rows] = np.einsum("rpk,krs->prs", dC[rows], Fh)
+    return out
 
 
 # ---------------------------------------------------------------- global grid
@@ -207,7 +239,7 @@ def _global_grid(start, end, step, key) -> Grid:
     period = Period(start, end, "")
     lat, lon = grid_axes(step)
     hours = period.hours
-    path = os.path.join(paths["cache"], f"grid_{key}.npz")
+    path = os.path.join(paths["cache"], f"grid_v{GRID_FORMAT}_{key}.npz")
     if os.path.exists(path):
         z = np.load(path)
         raw = {k: z[k] for k in z.files}
@@ -222,23 +254,45 @@ def _global_grid(start, end, step, key) -> Grid:
         raw = {f"{p}_{k}": cube(f"{p}_pyiri" if k == "pyiri" else p)
                for p in PARAMS for k in ("pyiri", "corrected")}
         raw["hmf2_corrected"] = cube("hmF2_corrected").reshape(hours.size, -1).all(1)
+        nets = _network_corrections(hours, LA.ravel(), LO.ravel())   # (net, p, h, loc)
+        for i, p in enumerate(PARAMS):
+            sd = nets[:, i].std(0).reshape(hours.size, *LA.shape)
+            raw[f"{p}_spread"] = np.where(np.isfinite(raw[f"{p}_corrected"]), sd, np.nan)
         os.makedirs(paths["cache"], exist_ok=True)
         tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp.npz"   # safe in parallel
         np.savez(tmp, **raw)
         os.replace(tmp, path)
+        _remove_old_formats()
     values = {}
     for p in PARAMS:
         pyiri, corr = raw[f"{p}_pyiri"], raw[f"{p}_corrected"]
-        values[p] = {"pyiri": pyiri, "corrected": corr, "difference": corr - pyiri}
+        values[p] = {"pyiri": pyiri, "corrected": corr, "difference": corr - pyiri,
+                     "spread": raw[f"{p}_spread"]}
     return Grid(hours, lat, lon, values, raw["hmf2_corrected"].astype(bool))
+
+
+def _remove_old_formats() -> None:
+    """Delete cached grids of earlier formats: no key can reach them again."""
+    keep = f"grid_v{GRID_FORMAT}_"
+    for name in os.listdir(paths["cache"]):
+        if name.startswith("grid_") and name.endswith(".npz") and not name.startswith(keep):
+            try:
+                os.remove(os.path.join(paths["cache"], name))
+            except OSError:
+                pass                       # another process removed it, or it is in use
 
 
 def color_range(grid: Grid, param: str, kind: str) -> tuple[float, float]:
     """One colour range for every hour of the grid. PyIRI and corrected
-    share theirs; the difference's is symmetric about 0."""
+    share theirs; the difference's is symmetric about 0; the spread's runs
+    from 0 to its largest value."""
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {KINDS}")
     v = grid.values[param]
+    if kind == "spread":
+        sp = v["spread"]
+        m = float(np.nanmax(sp)) if np.isfinite(sp).any() else 0.0
+        return 0.0, (m if m > 0 else 1.0)
     if kind == "difference":
         d = v["difference"]
         m = float(np.nanmax(np.abs(d))) if np.isfinite(d).any() else 0.0
@@ -250,6 +304,16 @@ def color_range(grid: Grid, param: str, kind: str) -> tuple[float, float]:
         return 0.0, 1.0
     lo, hi = float(both.min()), float(both.max())
     return (lo, hi) if hi > lo else (lo - 1.0, hi + 1.0)
+
+
+def cell_index(grid: Grid, lat: float, lon: float) -> tuple[int, int]:
+    """(i, j) of the grid cell containing (lat, lon); a point on an edge
+    goes to the cell north / east of it, ±90° and ±180° to the edge cells."""
+    step = float(grid.lat[1] - grid.lat[0])
+    lon = (float(lon) + 180.0) % 360.0 - 180.0 if abs(float(lon)) != 180.0 else float(lon)
+    i = int(np.clip(np.floor((float(lat) + 90.0) / step), 0, grid.lat.size - 1))
+    j = int(np.clip(np.floor((lon + 180.0) / step), 0, grid.lon.size - 1))
+    return i, j
 
 
 # ---------------------------------------------------------------- stations
@@ -391,3 +455,64 @@ def hour_summary(hour) -> dict:
           and bool(row.f107_81 <= HMF2_LIMIT))
     return {k: float(row[k]) for k in ("kp", "dst", "ae", "f107", "f107_81")} | {
         "hmf2_corrected": ok}
+
+
+# ---------------------------------------------------------------- skill
+
+SKILL_YEARS = {"validation": (2014, 2017), "test": (2023, 2024)}
+_SKILL_MODEL = {"seen": "model", "unseen": "model_new_site"}
+MIN_N, MIN_N_STORM = 100, 50          # as scripts/evaluate.py
+
+
+def _min_hours(readout: str) -> int:
+    return MIN_N_STORM if readout.startswith(("storms", "largest storm")) else MIN_N
+
+
+@functools.lru_cache(maxsize=2)
+def _per_station(years: str) -> pd.DataFrame:
+    if years not in SKILL_YEARS:
+        raise ValueError(f"years must be one of {list(SKILL_YEARS)}")
+    path = os.path.join(paths["results"], years, "per_station.csv")
+    return pd.read_csv(path, dtype={"station": str, "readout": str})
+
+
+def skill_readouts(years: str) -> list[str]:
+    """Readout names in the results file's order."""
+    return list(dict.fromkeys(_per_station(years)["readout"]))
+
+
+def skill_table(years: str, param: str, readout: str, model_name: str = "seen") -> pd.DataFrame:
+    """Each admitted station's scores in the released evaluation
+    (results/<years>/per_station.csv): hours, RMSE of PyIRI and of the
+    model, the share of PyIRI's mean squared error removed, the model's
+    bias, and whether it has enough hours to be scored."""
+    if model_name not in _SKILL_MODEL:
+        raise ValueError("model_name must be 'seen' or 'unseen'")
+    if readout.startswith("new site") and model_name != "unseen":
+        raise ValueError("the 'new site' readouts score only the unseen model")
+    d = _per_station(years)
+    d = d[(d.param == param) & (d.readout == readout)]
+    if d.empty:
+        raise ValueError(f"no {param} scores for {readout!r} in {years}")
+    base = d[d.model == "pyiri"].set_index("station")
+    mod = d[d.model == _SKILL_MODEL[model_name]].set_index("station")
+    rows = []
+    for s in stations():
+        if s.code not in base.index:
+            continue
+        b, m = base.loc[s.code], mod.loc[s.code]
+        n = int(b.n)
+        rows.append(dict(code=s.code, lat=s.lat, lon=s.lon, n=n, rmse_pyiri=b.rmse,
+                         rmse_model=m.rmse, error_removed=1 - (m.rmse / b.rmse) ** 2,
+                         bias_model=m.bias, scored=n >= _min_hours(readout)))
+    return pd.DataFrame(rows)
+
+
+def skill_summary(table: pd.DataFrame) -> dict:
+    """Stations scored, the median share of PyIRI's error removed and the
+    number of stations where the model's RMSE is below PyIRI's, over the
+    scored stations (as results/<years>/summary.json)."""
+    ok = table[table.scored]
+    return {"scored": int(len(ok)),
+            "median_error_removed": float(np.median(ok.error_removed)) if len(ok) else np.nan,
+            "beats_pyiri": int((ok.rmse_model < ok.rmse_pyiri).sum())}

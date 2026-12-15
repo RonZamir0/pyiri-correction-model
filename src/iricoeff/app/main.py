@@ -1,4 +1,4 @@
-"""The viewer's Streamlit page: sidebar, shared state and the three tabs.
+"""The viewer's Streamlit page: sidebar, shared state and the four tabs.
 
     python -m iricoeff.app        (or: streamlit run src/iricoeff/app/main.py)
 
@@ -9,7 +9,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from iricoeff.app import core, style, view_drivers, view_map, view_station
+from iricoeff.app import core, style, view_drivers, view_map, view_skill, view_station
 
 CUSTOM = "Custom period"
 SPLIT_NOTES = {
@@ -23,7 +23,8 @@ SPLIT_NOTES = {
 # Widget keys whose values must survive a run in which their widget is not
 # drawn (Streamlit drops those), e.g. while the custom period is invalid.
 KEPT = ("period_label", "custom_start", "custom_days", "param", "hour", "map_layer",
-        "map_stations", "station_code", "station_model")
+        "map_stations", "map_overlays", "map_animate", "map_cell_lat", "map_cell_lon",
+        "station_code", "station_model", "skill_years", "skill_model", "skill_readout")
 
 
 def _years(split: str) -> str:
@@ -88,7 +89,8 @@ def sidebar() -> core.Context | None:
     sb.caption(
         "Ionosonde data: GIRO (Lowell DIDBase) through NOAA NCEI, CC BY-NC-SA 4.0; "
         "please acknowledge each station's provider. Indices: NASA GSFC OMNIWeb "
-        "(OMNI2). Background model: PyIRI 0.1.7. Coastlines: Natural Earth.")
+        "(OMNI2). Background model: PyIRI 0.1.7 (its IGRF for the magnetic equator). "
+        "Coastlines: Natural Earth.")
     return core.Context(period, st.session_state.param, pd.Timestamp(st.session_state.hour))
 
 
@@ -116,8 +118,8 @@ def main() -> None:
     if ctx is None:
         return
     header(ctx)
-    tabs = st.tabs(["Global map", "Station", "Space weather"])
-    for tab, view in zip(tabs, (view_map, view_station, view_drivers)):
+    tabs = st.tabs(["Global map", "Station", "Station skill", "Space weather"])
+    for tab, view in zip(tabs, (view_map, view_station, view_skill, view_drivers)):
         with tab:
             view.render(ctx)
 
