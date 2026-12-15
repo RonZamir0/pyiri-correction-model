@@ -317,7 +317,14 @@ to the end of the period: from a fresh draw it starts at the sidebar's
 hour, after moving the slider it continues from there (from the sidebar's
 hour if the slider is before it), and at the last hour it plays again from
 the sidebar's hour. "❚❚ Pause" stops. "⏮ From start" plays the whole
-period from its first hour. Play never wraps around. Each frame updates the
+period from its first hour. Play never wraps around. Frames must change the
+picture in place, with no blank between hours: the animated map draws
+each cell as a bar (one Plotly bar per cell, sized in degrees, slightly
+overlapping its neighbours so no seams show). Each frame recolours
+the bars with a redraw (`redraw: true`; bars do not recolour without
+one in plotly.js 3.7), which keeps the same 2592 bar shapes and creates no
+image. A Plotly heatmap cannot do this: it is redrawn as a new image each
+frame and flashes. Each frame updates the
 heatmap and the day/night line and subsolar point; colour range, stations,
 coastlines and the magnetic equator stay fixed. Hover in a frame shows
 place and value with unit. A frame whose hour has no values is blank and

@@ -35,6 +35,7 @@ CELL_CAPTION = ("Click a cell on the map, or pick one here. The band is ±1 stan
 DEFAULT_CELL = (2.5, 2.5)            # (lat, lon) when the hour has no non-zero difference
 PLAY_LABEL, PAUSE_LABEL, FROM_START_LABEL = "▶ Play", "❚❚ Pause", "⏮ From start"
 FRAME_MS = 300                       # animation speed, per hour
+BAR_OVERLAP = 0.03                   # degrees each animated cell bar spills over its edges
 TERMINATOR_POINTS = 181              # 2° steps: smooth, and light in every frame
 MAP_HEIGHT = 450
 
@@ -243,6 +244,16 @@ def _value_strings(z: np.ndarray, param: str) -> np.ndarray:
                      for row in z], dtype=object)
 
 
+def bar_geometry(grid: core.Grid) -> dict:
+    """x, base, height and width of one bar per cell (row-major, as the cell
+    points), each ``BAR_OVERLAP`` degrees larger than the cell on every side
+    so neighbours overlap and no seam shows."""
+    LA, LO = np.meshgrid(grid.lat, grid.lon, indexing="ij")
+    half = float(grid.lat[1] - grid.lat[0]) / 2 + BAR_OVERLAP
+    return dict(x=LO.ravel().astype(np.float32), base=(LA.ravel() - half).astype(np.float32),
+                height=2 * half, width=2 * half)
+
+
 def animation_figure(grid: core.Grid, param: str, kind: str, hour,
                      show_stations: bool = True, overlays: bool = False,
                      cell: tuple[float, float] | None = None) -> go.Figure:
@@ -250,14 +261,25 @@ def animation_figure(grid: core.Grid, param: str, kind: str, hour,
 
     One frame per hour (named by ``style.fmt_hour``), starting at ``hour``:
     the initial data and ``sliders[0].active`` are that hour; Play runs from
-    it to the end, From start runs the whole period, neither wraps. Frames carry
-    only the heatmap and, with overlays, the day/night line and subsolar
-    point (``frame.traces`` names their indices); colour range, coastlines,
-    magnetic equator, outline and stations stay fixed. The heatmap hover is
-    '52.5°N 2.5°E: 8.31 MHz': the place is the static ``text``; the value is
-    Plotly's ``%{z}``, or, for a layer with negative values, a per-frame
-    ``customdata`` string, because Plotly's number format writes a hyphen,
-    not the real minus sign. No cell-centre trace: no selection here.
+    it to the end, From start runs the whole period, neither wraps.
+
+    The cells are one ``go.Bar`` trace, a bar per cell, not a heatmap: a
+    heatmap is redrawn as a new image each frame, blank until it paints, so
+    it flashes; the bars are SVG paths that Plotly keeps and recolours.
+    Animate calls use ``redraw: true`` because Plotly (3.7, Streamlit's
+    bundle) does not restyle bar colours in a ``redraw: false`` transition:
+    the data changes but the paths keep the first frame's fill. With a
+    redraw the same 2592 paths are reused; only axis ticks, titles and the
+    colourbar gradient are rebuilt. A NaN cell has height 0 (blank). Frames carry only the
+    bars' colours (and heights, if the NaN cells change within the period)
+    and, with overlays, the day/night line and subsolar point
+    (``frame.traces`` names their indices); colour range, coastlines,
+    magnetic equator, outline and stations stay fixed. The hover is
+    '52.5°N 2.5°E: 8.31 MHz': the place is the static ``hovertext``; the
+    value is Plotly's ``%{marker.color}``, or, for a layer with negative
+    values, a per-frame ``customdata`` string, because Plotly's number
+    format writes a hyphen, not the real minus sign. No cell-centre trace:
+    no selection here.
     """
     hours = grid.hours
     k = hours.get_loc(hour)
@@ -265,21 +287,40 @@ def animation_figure(grid: core.Grid, param: str, kind: str, hour,
     cube = grid.values[param][kind]
     negative = bool((cube[np.isfinite(cube)] < 0).any())
     if negative:
-        template = f"%{{text}}: %{{customdata}} {u}<extra></extra>"
+        template = f"%{{hovertext}}: %{{customdata}} {u}<extra></extra>"
     else:
-        template = f"%{{text}}: %{{z:.{style.DECIMALS[param]}f}} {u}<extra></extra>"
+        template = (f"%{{hovertext}}: %{{marker.color:.{style.DECIMALS[param]}f}} {u}"
+                    "<extra></extra>")
+    geom = bar_geometry(grid)
+    masks = np.isfinite(cube).reshape(hours.size, -1)
+    heights_move = not (masks == masks[0]).all()      # NaN cells change within the period
 
-    def heat_update(h):
+    def heights(h):
+        ok = np.isfinite(layer_at(grid, param, kind, h)).ravel()
+        return np.where(ok, geom["height"], 0.0).astype(np.float32)
+
+    def bar_update(h, first=False):
         z = layer_at(grid, param, kind, h).astype(np.float32)
-        upd = dict(type="heatmap", z=z)
+        upd = dict(type="bar", marker=dict(color=z.ravel()))
+        if heights_move or first:
+            upd["y"] = heights(h)
         if negative:
-            upd["customdata"] = _value_strings(z, param)
+            upd["customdata"] = _value_strings(z, param).ravel()
         return upd
 
+    zmin, zmax = core.color_range(grid, param, kind)
+    first = bar_update(hours[k], first=True)
     fig = go.Figure()
-    first = heat_update(hours[k])
-    fig.add_trace(_heatmap(grid, param, kind, first["z"], text=place_text(grid),
-                           customdata=first.get("customdata"), hovertemplate=template))
+    fig.add_trace(go.Bar(
+        x=geom["x"], base=geom["base"], y=first["y"], width=geom["width"],
+        customdata=first.get("customdata"), hovertext=place_text(grid).ravel(),
+        hovertemplate=template, textposition="none", showlegend=False,
+        name=style.LAYERS[kind],
+        marker=dict(color=first["marker"]["color"], colorscale=colorscale(kind),
+                    cmin=zmin, cmax=zmax, cmid=0 if kind == "difference" else None,
+                    line=dict(width=0), showscale=True,
+                    colorbar=dict(title=dict(text=colorbar_title(param, kind), side="right"),
+                                  len=0.85, lenmode="fraction", y=0.5, yanchor="middle"))))
     fig.add_traces(_coast_traces())
     moving = [0]
     if overlays:
@@ -295,7 +336,7 @@ def animation_figure(grid: core.Grid, param: str, kind: str, hour,
     names = [style.fmt_hour(h) for h in hours]
     frames = []
     for h, name in zip(hours, names):
-        data = [heat_update(h)]
+        data = [bar_update(h)]
         if overlays:
             halo, line = terminator_traces(h)
             sun = sun_trace(h)
@@ -323,6 +364,7 @@ def animation_figure(grid: core.Grid, param: str, kind: str, hour,
                  transition=dict(duration=0))
     _layout(fig, overlays, height=MAP_HEIGHT + 90, bottom=130 if overlays else 100)
     fig.update_layout(
+        barmode="overlay", bargap=0,
         legend=dict(y=-0.33),
         updatemenus=[dict(type="buttons", direction="left", showactive=False,
                           x=0, xanchor="left", y=-0.12, yanchor="top", pad=dict(t=0, r=10),

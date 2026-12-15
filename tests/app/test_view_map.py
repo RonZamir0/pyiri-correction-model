@@ -335,8 +335,9 @@ def test_m14_spread_scale_from_zero_with_unit(grid, param):  # M14
     assert [a for a, _ in stops(h)] == [float(a) for a, _ in magma]
     assert stops(h)[-1][1] == magma[-1][1] and stops(h)[0][1] != "#000004"
     assert not any(c.lower() in {f"#0000{k:02x}" for k in range(1, 0x41)} for _, c in stops(h))
-    anim = heat(view_map.animation_figure(grid, param, "spread", grid.hours[30]))
+    anim = heat(view_map.animation_figure(grid, param, "spread", grid.hours[30])).marker
     assert stops(anim) == stops(h)            # the animated figure carries the same list
+    assert (anim.cmin, anim.cmax) == (lo, hi)
     z = np.asarray(h.z, float)
     want = grid.values[param]["spread"][30]
     assert np.array_equal(np.isnan(z), np.isnan(want)) and np.allclose(z, want, equal_nan=True)
@@ -462,14 +463,25 @@ def test_m16_frames_slider_and_start(grid):  # M16
     assert sl.active == k
     assert [s.label for s in sl.steps] == [h.strftime("%m-%d %H:%M") for h in grid.hours]
     assert [s.args[0][0] for s in sl.steps] == [f.name for f in fig.frames]
-    z0 = np.asarray(heat(fig).z, float)
+    bars = heat(fig)
+    assert bars.type == "bar"
     want = view_map.layer_at(grid, "foF2", "difference", grid.hours[k])
-    np.testing.assert_allclose(z0, want, rtol=1e-6, equal_nan=True)
+    np.testing.assert_allclose(np.asarray(bars.marker.color, float), want.ravel(), rtol=1e-6,
+                               equal_nan=True)
     tx, _ = geo.terminator(grid.hours[k], n=view_map.TERMINATOR_POINTS)
     np.testing.assert_allclose(np.asarray(trace(fig, view_map.TERMINATOR_NAME).x, float), tx,
                                atol=1e-4)
     labels = [b.label for b in fig.layout.updatemenus[0].buttons]
     assert labels == ["▶ Play", "❚❚ Pause", "⏮ From start"]
+    # every call that shows a frame redraws (Plotly restyles bar colours only
+    # on a redraw; the bar paths are kept, so nothing flashes); Pause does not
+    pause = fig.layout.updatemenus[0].buttons[1].args[1]
+    calls = [s.args[1] for s in sl.steps] + [b.args[1] for b in fig.layout.updatemenus[0].buttons
+                                             if b.label != "❚❚ Pause"]
+    assert len(calls) == len(grid.hours) + 2
+    assert all(c["frame"]["redraw"] is True for c in calls)
+    assert pause["frame"]["redraw"] is False
+    assert all(s.method == "animate" for s in sl.steps)
     # no cell selection on the animated figure
     assert view_map.CELLS_NAME not in names(fig)
 
@@ -508,10 +520,14 @@ def test_m16_frames_update_only_moving_traces(grid):  # M16
               n.index(view_map.SUN_NAME)]
     for f in fig.frames:
         assert list(f.traces) == moving
-        assert [d.type for d in f.data] == ["heatmap", "scatter", "scatter", "scatter"]
-        assert f.data[0].zmin is None and f.data[0].zmax is None      # range stays fixed
+        assert [d.type for d in f.data] == ["bar", "scatter", "scatter", "scatter"]
+        m = f.data[0].marker
+        assert m.cmin is None and m.cmax is None and m.colorscale is None   # range stays fixed
+        assert f.data[0].x is None and f.data[0].base is None    # geometry stays fixed
+        assert f.data[0].y is None             # no NaN cells move in May: heights stay too
     lo, hi = core.color_range(grid, "foF2", "difference")
-    assert (heat(fig).zmin, heat(fig).zmax) == (lo, hi)
+    m = heat(fig).marker
+    assert (m.cmin, m.cmax, m.cmid) == (lo, hi, 0)
     # frames move the day/night line and the sun
     for k in (0, 12, 50):
         f = fig.frames[k]
@@ -520,13 +536,13 @@ def test_m16_frames_update_only_moving_traces(grid):  # M16
         np.testing.assert_allclose(np.asarray(f.data[2].y, float), ty, atol=1e-4)
         lat, lon = geo.subsolar_point(grid.hours[k])
         assert f.data[3].x[0] == lon and f.data[3].y[0] == lat
-        np.testing.assert_allclose(
-            np.asarray(f.data[0].z, float),
-            view_map.layer_at(grid, "foF2", "difference", grid.hours[k]), rtol=1e-6,
+        np.testing.assert_allclose(          # bar colours = the layer at the frame's hour
+            np.asarray(f.data[0].marker.color, float),
+            view_map.layer_at(grid, "foF2", "difference", grid.hours[k]).ravel(), rtol=1e-6,
             equal_nan=True)
     assert not np.allclose(np.asarray(fig.frames[0].data[2].y, float),
                            np.asarray(fig.frames[12].data[2].y, float), equal_nan=True)
-    # without overlays only the heatmap moves
+    # without overlays only the cell bars move
     plain = view_map.animation_figure(grid, "foF2", "difference", grid.hours[0], True, False)
     assert all(list(f.traces) == [0] and len(f.data) == 1 for f in plain.frames)
 
@@ -534,21 +550,23 @@ def test_m16_frames_update_only_moving_traces(grid):  # M16
 def test_m16_frame_hover_real_minus(grid, neg_hour):  # M16
     fig = view_map.animation_figure(grid, "foF2", "difference", neg_hour, True, True)
     h = heat(fig)
-    assert h.hovertemplate == "%{text}: %{customdata} MHz<extra></extra>"
-    place = np.asarray(h.text, dtype=object)
+    assert h.hovertemplate == "%{hovertext}: %{customdata} MHz<extra></extra>"
+    place = np.asarray(h.hovertext, dtype=object).reshape(grid.lat.size, grid.lon.size)
     assert place[0][0] == style.fmt_place(grid.lat[0], grid.lon[0])
+    assert place[5][17] == style.fmt_place(grid.lat[5], grid.lon[17])
+    assert h.textposition == "none"
     k = 7
     z = view_map.layer_at(grid, "foF2", "difference", grid.hours[k])
-    cd = np.asarray(fig.frames[k].data[0].customdata, dtype=object)
+    cd = np.asarray(fig.frames[k].data[0].customdata, dtype=object).reshape(z.shape)
     i, j = np.unravel_index(np.nanargmin(z), z.shape)
     assert z[i, j] < 0 and cd[i, j] == f"{MINUS}{abs(z[i, j]):.2f}"
     i, j = np.unravel_index(np.nanargmax(z), z.shape)
     assert cd[i, j] == f"{z[i, j]:.2f}"
     assert not any("-" in s or "nan" in s for s in cd.ravel())
-    assert fig.frames[k].data[0].text is None               # the place text is static
+    assert fig.frames[k].data[0].hovertext is None          # the place text is static
     # a layer without negatives uses Plotly's own number format
     pos = view_map.animation_figure(grid, "hmF2", "pyiri", neg_hour)
-    assert heat(pos).hovertemplate == "%{text}: %{z:.1f} km<extra></extra>"
+    assert heat(pos).hovertemplate == "%{hovertext}: %{marker.color:.1f} km<extra></extra>"
     assert pos.frames[0].data[0].customdata is None
 
 
@@ -558,7 +576,38 @@ def test_m16_empty_hour_label(grid):  # M16
     labels = [s.label for s in fig.layout.sliders[0].steps]
     assert labels[4] == g.hours[4].strftime("%m-%d %H:%M") + " (no values)"
     assert sum(lab.endswith("(no values)") for lab in labels) == 1
-    assert np.isnan(np.asarray(fig.frames[4].data[0].z, float)).all()
+    assert np.isnan(np.asarray(fig.frames[4].data[0].marker.color, float)).all()
+    # the empty hour's bars have height 0 (blank); every frame then sets heights
+    full = view_map.bar_geometry(g)["height"]
+    assert (np.asarray(fig.frames[4].data[0].y, float) == 0).all()
+    for kk in (0, 3, 5):
+        assert np.allclose(np.asarray(fig.frames[kk].data[0].y, float), full)
+
+
+def test_m16_bar_geometry_overlaps(grid):  # M16: one bar per cell, no seams
+    fig = view_map.animation_figure(grid, "foF2", "difference", grid.hours[0], True, True)
+    b = heat(fig)
+    n = grid.lat.size * grid.lon.size
+    LA, LO = np.meshgrid(grid.lat, grid.lon, indexing="ij")
+    x, base, y = (np.asarray(v, float) for v in (b.x, b.base, b.y))
+    assert x.size == base.size == y.size == n
+    step = float(grid.lat[1] - grid.lat[0])
+    assert b.width > step and np.allclose(y, b.width)          # square, slightly larger cells
+    over = (b.width - step) / 2
+    assert 0 < over <= 0.05
+    np.testing.assert_allclose(x, LO.ravel(), atol=1e-4)        # centred on the cell
+    np.testing.assert_allclose(base + y / 2, LA.ravel(), atol=1e-4)
+    np.testing.assert_allclose(base, LA.ravel() - step / 2 - over, atol=1e-4)
+    assert b.marker.line.width == 0 and b.showlegend is False
+    assert fig.layout.barmode == "overlay" and fig.layout.bargap == 0
+    # NaN cells are blank: height 0
+    g = _with_nan_hour(grid, 4)
+    vals = {p: {kk: v.copy() for kk, v in d.items()} for p, d in g.values.items()}
+    vals["foF2"]["corrected"][0, 3, 5] = np.nan
+    g = dataclasses.replace(g, values=vals)
+    hb = heat(view_map.animation_figure(g, "foF2", "corrected", g.hours[0]))
+    yy = np.asarray(hb.y, float).reshape(grid.lat.size, grid.lon.size)
+    assert yy[3, 5] == 0 and (np.delete(yy.ravel(), 3 * grid.lon.size + 5) > step).all()
 
 
 def test_m16_payload_seven_days():  # M16: a 7-day period stays a reasonable size
